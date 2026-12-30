@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Northside Auto Repair</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sign:#FFC61A;--road:#2C3033;--grey:#E9EAE6;--red:#C8321F;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--road);font:400 17px/1.55 Saira,sans-serif}
+h1,h2,.brand,summary{font-family:"Saira Extra Condensed",sans-serif;font-weight:800;line-height:.95;margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero{background:var(--sign);padding:0 var(--pad);position:relative;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0}.brand{font-size:2rem;overflow-wrap:anywhere}header a{font-weight:600;white-space:nowrap}
+h1{font-size:clamp(4.2rem,12.4vw,10.6rem);letter-spacing:-.01em;padding-top:20px}
+.low{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:end}.low p{font-size:1.2rem;max-width:34ch;margin:0 0 24px}.low>div{padding-bottom:48px}
+.btn{display:inline-block;background:var(--road);color:#fff;font-weight:600;text-decoration:none;padding:16px 28px;border-radius:4px}
+.low svg{display:block;width:100%}
+main section{padding:80px var(--pad)}h2{font-size:clamp(2.8rem,6vw,4.6rem)}
+.ask{display:grid;grid-template-columns:1fr 1.6fr;gap:32px 72px}
+details{border-bottom:3px solid var(--grey)}summary{font-size:2rem;font-weight:700;padding:18px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--red)}details[open] summary::after{content:"\2212"}
+details p{margin:0 0 22px;max-width:60ch}
+.where{background:var(--road);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:40px}.where dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 32px}.where dt{font-weight:600}.where dd{margin:0}.where .btn{background:var(--sign);color:var(--road)}.where :focus-visible{outline-color:var(--sign)}
+@media(max-width:760px){.low{grid-template-columns:1fr;gap:0}.low>div{padding:20px 0 8px}.ask,.where{grid-template-columns:1fr}main section{padding-block:56px}}
+</style>
+</head>
+<body>
+<div class="hero">
+<header><div class="brand" data-name>Northside Auto Repair</div><a href="tel:+13125550168">(312) 555-0168</a></header>
+<h1>What’s that noise?</h1>
+<div class="low"><div><p>Bring it in. We find the problem, show you, and give you a price before we touch it.</p><a class="btn" href="tel:+13125550168">Call the shop</a></div>
+<svg viewBox="0 0 760 300" aria-hidden="true">
+<path d="M40 190c0-34 14-46 52-52l92-14c42-42 82-66 150-66h84c62 0 102 26 146 68l84 14c40 8 58 24 58 56v14c0 10-8 18-18 18H58c-10 0-18-8-18-18z" fill="#C8321F"/>
+<path d="M222 124c30-28 62-42 112-42h18v42zM374 82h42c44 0 74 14 106 42H374z" fill="#E9EAE6"/>
+<path d="M362 130v90M414 150h34M250 150h34" stroke="#8E1F12" stroke-width="6" stroke-linecap="round"/>
+<path d="M674 156h28v20h-22zM42 168h26v18H40z" fill="#FFF3C4"/>
+<g fill="#2C3033"><circle cx="186" cy="226" r="52"/><circle cx="566" cy="226" r="52"/></g><g fill="#E9EAE6"><circle cx="186" cy="226" r="25"/><circle cx="566" cy="226" r="25"/></g>
+<rect x="0" y="278" width="760" height="22" fill="#2C3033"/></svg></div></div>
+<main>
+<section class="ask"><h2>What is your car doing?</h2><div>
+<details open><summary>It squeals when I brake</summary><p>Usually worn pads. We check pads and discs on all four wheels. New pads start at $150 per axle.</p></details>
+<details><summary>A warning light is on</summary><p>We read the code and explain what it means. The check is $60, and we take it off the bill if we do the repair.</p></details>
+<details><summary>It won’t start</summary><p>Often the battery, sometimes the starter. Call us first and we will talk you through a quick test.</p></details>
+<details><summary>It just needs a service</summary><p>Oil, filter and a full look-over from $75. Most cars are done while you wait.</p></details></div></section>
+<section class="where"><div><h2>Drop it off before work</h2><p>We open early in <span data-city>Chicago</span> and call you when it is ready.</p><a class="btn" href="tel:+13125550168">Call (312) 555-0168</a></div>
+<dl><dt>Monday to Friday</dt><dd>7 am to 6 pm</dd><dt>Saturday</dt><dd>8 am to 1 pm</dd><dt>Sunday</dt><dd>Closed</dd></dl></section>
+</main>
+<script src="../sample.js"></script>
+</body></html>

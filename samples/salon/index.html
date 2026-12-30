@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Juniper Hair Room</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3B1638;--lilac:#E8DDF0;--gold:#E9A13B;--rose:#C4506B;--pad:clamp(22px,6vw,96px)}
+*{box-sizing:border-box}body{margin:0;background:#FBF9FC;color:var(--plum);font:400 18px/1.6 Karla,sans-serif}
+h1,h2,.brand{font-family:"Yeseva One",serif;font-weight:400;line-height:1.06;margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.hero{background:var(--lilac);position:relative;overflow:hidden;min-height:680px;display:flex;flex-direction:column}
+#hair{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px var(--pad)}
+.brand{font-size:1.5rem;overflow-wrap:anywhere}header a{font-weight:600;background:#FBF9FC;padding:9px 20px;border-radius:99px;text-decoration:none}
+.say{position:relative;margin:auto 0;padding:20px var(--pad) 70px;max-width:820px}
+h1{font-size:clamp(3rem,7.4vw,6.2rem)}.say p{font-size:1.2rem;max-width:34ch;margin:22px 0 30px}
+.book{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;font-weight:600;padding:17px 32px;border-radius:99px}
+main section{padding:96px var(--pad)}h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.menu{display:grid;grid-template-columns:1fr 1.5fr;gap:48px 80px}
+table{width:100%;border-collapse:collapse;font-size:1.15rem}td{padding:16px 0;border-bottom:1px solid #d9cade}td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+td small{display:block;color:#75556f;font-size:.95rem}
+.visit{background:var(--plum);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:48px 80px;align-items:center}
+.visit .book{background:var(--gold);color:var(--plum)}.visit td{border-color:#69456a}.visit :focus-visible{outline-color:var(--gold)}
+@media(max-width:760px){.hero{min-height:0;padding-bottom:210px}#hair{inset:auto 0 0 auto;width:200%;height:230px}.say{margin:0;padding:26px var(--pad) 40px}.menu,.visit{grid-template-columns:1fr}main section{padding-block:68px}}
+</style>
+</head>
+<body>
+<div class="hero"><svg id="hair" viewBox="0 0 1280 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" fill="none" stroke-linecap="round"></svg>
+<header><div class="brand" data-name>Juniper Hair Room</div><a href="#prices">Prices</a></header>
+<div class="say"><h1>Hair that still looks good in week six</h1><p>Cuts and color in <span data-city>Austin</span>, planned around how much time you want to spend on it.</p><a class="book" href="#visit">Book a visit</a></div></div>
+<main>
+<section class="menu" id="prices"><div><h2>Prices</h2><p>Every cut includes a wash and dry. Long or thick hair can take more time, and we tell you before we start.</p></div>
+<table><tr><td>Cut and finish<small>45 minutes</small></td><td>$65</td></tr><tr><td>Short cut<small>30 minutes</small></td><td>$40</td></tr><tr><td>Root color<small>90 minutes</small></td><td>$95</td></tr><tr><td>Highlights<small>2 to 3 hours</small></td><td>from $160</td></tr><tr><td>Blow-dry<small>40 minutes</small></td><td>$45</td></tr></table></section>
+<section class="visit" id="visit"><div><h2>Come and see us</h2><p>Call or text to book. New here? Come in for a free ten-minute chat about your hair first.</p><a class="book" href="tel:+15125550117">Call (512) 555-0117</a></div>
+<table><tr><td>Tuesday to Friday</td><td>9 am to 7 pm</td></tr><tr><td>Saturday</td><td>9 am to 4 pm</td></tr><tr><td>Sunday and Monday</td><td>Closed</td></tr></table></section>
+</main>
+<script>
+// One lock of hair, drawn strand by strand along the right side.
+const colors = ["#3B1638", "#6B2A4F", "#C4506B", "#E9A13B", "#F3C27A"], n = 58;
+document.getElementById("hair").innerHTML = Array.from({length: n}, (_, i) => {
+  const t = i / (n - 1), a = 860 + t * 400, w = Math.sin(t * Math.PI);
+  return `<path d="M${a + 60} -20C${a + 190 - 90 * t} 170 ${a - 210 + 60 * t} 300 ${a - 30} 440S${a + 120 - 170 * t} 640 ${a - 190 + 90 * t + 40 * w} 730" stroke="${colors[Math.min(4, Math.floor((t * .92 + (i % 3) * .04) * 5))]}" stroke-width="${3 + (i * 7 % 5)}"/>`;
+}).join("");
+</script>
+<script src="../sample.js"></script>
+</body></html>

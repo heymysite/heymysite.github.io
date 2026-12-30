@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Fernhill Gardens</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Gloock";src:url(../fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{--sky:#DCEBC8;--leaf:#4F8A3C;--leaf2:#2F6231;--bloom:#E8709A;--ground:#23402B;background:#F7FAF1;color:#1D3323;font-family:"Hanken Grotesk",sans-serif}
+[data-season=summer]{--sky:#BFE6EE;--leaf:#3E8E41;--leaf2:#1F6B37;--bloom:#FFC531}
+[data-season=fall]{--sky:#F7D9A8;--leaf:#C8641E;--leaf2:#8F3B17;--bloom:#E3A21A}
+[data-season=winter]{--sky:#DDE6EE;--leaf:#6F8E86;--leaf2:#3F625E;--bloom:#fff}
+h1,h2,.b{font-family:Gloock,serif;font-weight:400}
+.hero{background:var(--sky);transition:background .8s;position:relative;overflow:clip;min-height:760px;text-align:center}
+.b{font-size:1.5rem}
+h1{font-size:clamp(3rem,8vw,7.4rem);padding-top:26px;position:relative;z-index:2}
+.hero p{font-size:1.2rem;max-width:42ch;margin:16px auto 24px;position:relative;z-index:2}
+.sea{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#ffffffb8;border-radius:99px;padding:6px;position:relative;z-index:2}
+.sea button{border:0;background:none;border-radius:99px;padding:11px 20px;font-weight:600}.sea button[aria-pressed=true]{background:var(--ground);color:#fff}
+#bed{position:absolute;left:0;right:0;bottom:0;width:100%;height:360px}
+#bed .p{transform-box:fill-box;transform-origin:50% 100%;animation:wv 6s ease-in-out infinite alternate}
+@keyframes wv{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+#bed path,#bed circle,#bed ellipse{transition:fill .8s,stroke .8s}
+.now{background:var(--ground);color:#EAF4DC;padding:72px 0}.now .w{display:grid;grid-template-columns:1fr 1.4fr;gap:40px 72px}.now h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+.now li{padding:14px 0;border-bottom:1px solid #54745a;font-size:1.2rem}
+.pr{padding:100px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.pr h3{font:400 1.9rem Gloock}.pr p{margin:10px 0 14px}.pr b{font-size:1.2rem;color:var(--leaf2)}
+.end{padding:0 0 100px;text-align:center}.go{display:inline-block;background:#1D3323;color:#fff;font-weight:600;text-decoration:none;border-radius:99px;padding:18px 34px;margin-top:20px}
+@media(max-width:760px){.hero{min-height:720px}.sea button{padding:10px 14px}.now .w,.pr{grid-template-columns:1fr;gap:32px}.pr{padding:64px 0}}
+</style></head><body data-season="spring">
+<div class="hero"><div class="w nav"><span class="b" data-name>Fernhill Gardens</span><a href="tel:+19165550118">(916) 555-0118</a></div>
+<h1>A yard for every season</h1><p>Planting, mowing and tree care in <span data-city>Sacramento</span>. Pick a season and see what we would be doing in your yard.</p>
+<div class="sea" id="sea"><button value="spring">Spring</button><button value="summer">Summer</button><button value="fall">Fall</button><button value="winter">Winter</button></div>
+<svg id="bed" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+<section class="now"><div class="w"><h2 id="nh"></h2><ul id="nl"></ul></div></section>
+<section class="w pr"><div><h3>Weekly care</h3><p>Mowing, edging and leaves, on the same day each week.</p><b>from $45 a visit</b></div><div><h3>New planting</h3><p>We choose plants that like your soil and your sun.</p><b>from $300</b></div><div><h3>Trees</h3><p>Pruning, shaping and safe removal.</p><b>from $180</b></div></section>
+<section class="w end"><h2 style="font-size:clamp(2rem,4.4vw,3.4rem)">Walk the yard with us</h2><a class="go" href="tel:+19165550118">Ask for a visit</a></section>
+<script>
+const N=46,plant=i=>{const x=(i*331)%1440,hh=110+(i*73)%190,k=i%4,y=350;
+const stem=`<path d="M${x} ${y}Q${x+10} ${y-hh/2} ${x} ${y-hh}" stroke="var(--leaf2)" stroke-width="5" fill="none"/>`;
+const lv=(n,r)=>Array.from({length:n},(_,j)=>{const ly=y-20-j*(hh-30)/n,s=j%2?1:-1;return`<path d="M${x} ${ly}q${s*r} ${-r*.9} ${s*r*1.7} ${-r*.2}q${-s*r*.7} ${r*.7} ${-s*r*1.7} ${r*.2}" fill="var(--leaf${j%3?"":"2"})"/>`}).join("");
+const top=k===0?Array.from({length:7},(_,j)=>`<ellipse cx="${x}" cy="${y-hh-17}" rx="9" ry="18" fill="var(--bloom)" transform="rotate(${j*51} ${x} ${y-hh})"/>`).join("")+`<circle cx="${x}" cy="${y-hh}" r="10" fill="#7A3B12"/>`:k===1?Array.from({length:9},(_,j)=>`<circle cx="${x+(j%2?9:-9)}" cy="${y-hh+j*11}" r="8" fill="var(--bloom)"/>`).join(""):"";
+return`<g class="p" style="animation-delay:-${i%7}s">${stem}${lv(k===2?9:5,k===3?26:15)}${top}</g>`};
+bed.innerHTML=Array.from({length:N},(_,i)=>plant(i)).join("")+`<path d="M0 336q360-26 720 0t720 0v24H0z" fill="var(--ground)"/>`;
+const T={spring:["In spring we wake it up",["Feed the lawn and fill the bare spots","Plant beds while the ground is soft","Check the sprinklers before the heat"]],summer:["In summer we keep it alive",["Mow higher so roots stay cool","Water early, before the sun is up","Trim hedges and pull weeds"]],fall:["In fall we tidy and prepare",["Clear leaves before they smother the grass","Plant trees and bulbs","Cut back what is finished"]],winter:["In winter we shape it",["Prune trees while they sleep","Repair paths, fences and edging","Plan what to plant next"]]};
+const bs=[...sea.children],set=v=>{document.body.dataset.season=v;bs.forEach(b=>b.setAttribute("aria-pressed",b.value===v));nh.textContent=T[v][0];nl.innerHTML=T[v][1].map(t=>`<li>${t}</li>`).join("")};
+bs.forEach(b=>b.onclick=()=>set(b.value));set("spring");
+</script>
+<script src="../sample.js"></script>
+</body></html>

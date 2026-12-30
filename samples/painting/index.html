@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Second Coat Painting</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/bricolage-grotesque.woff2) format("woff2");font-weight:300 800;font-stretch:75% 100%;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{--c:#E4634A;--d:#5a1c10;background:#fff;color:#222;font-family:"Bricolage Grotesque",sans-serif}
+.b,h1,h2{font-weight:800;font-stretch:80%;letter-spacing:-.02em}.b{font-size:1.5rem}
+.hero{background:var(--c);transition:background .6s;color:#fff}
+.room{position:relative;min-height:690px;display:grid;align-items:start;overflow:clip}
+.room svg{position:absolute;inset:auto 0 0;width:100%;height:440px}
+h1{font-size:clamp(3.4rem,11.4vw,11rem);line-height:.82;color:var(--d);transition:color .6s;padding-top:20px}
+.room .in{position:relative}
+.sw{background:#fff;color:#222;padding:26px 0}
+.sw .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{width:62px;height:62px;border:0;border-radius:10px;background:var(--k);box-shadow:inset 0 -16px 0 #fff,0 2px 10px #0002}.chips button[aria-pressed=true]{outline:4px solid #222;outline-offset:3px}
+#nm{font-weight:800;font-size:1.3rem}
+.two{padding:96px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:64px}
+h2{font-size:clamp(2.3rem,5vw,4.4rem);line-height:.92}
+.two li{display:flex;justify-content:space-between;gap:16px;font-size:1.3rem;padding:18px 0;border-bottom:8px solid color-mix(in srgb,var(--c) 28%,#fff);transition:border-color .6s}
+.end{background:var(--d);color:#fff;transition:background .6s;padding:80px 0}.go{display:inline-block;background:#fff;color:#222;font-weight:800;text-decoration:none;padding:18px 30px;margin-top:26px;border-radius:10px}
+@media(max-width:760px){.room{min-height:600px}.room svg{height:330px}.two{grid-template-columns:1fr;padding:64px 0;gap:36px}.chips button{width:48px;height:56px}}
+</style></head><body>
+<div class="hero"><div class="room"><svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 372h1440v68H0z" fill="#C99A6B"/><path d="M0 356h1440v18H0z" fill="#fff"/><path d="M930 40h270v316H930z" fill="#fff"/><path d="M948 58h112v138H948zM1072 58h112v138h-112zM948 208h112v130H948zM1072 208h112v130h-112z" fill="#CFE9F7"/><g><path d="M420 236h430c22 0 34 14 34 34v92H386v-92c0-20 12-34 34-34z" fill="#F6F1E9"/><path d="M350 276c0-18 46-18 46 0v52h478v-52c0-18 46-18 46 0v96H350z" fill="#fff"/><path d="M372 372v18M898 372v18" stroke="#6b4a2c" stroke-width="12"/><path d="M450 252h84v74h-84z" fill="var(--c)" transform="rotate(-9 490 290)" style="transition:fill .6s"/></g><path d="M236 388V130" stroke="#333" stroke-width="7"/><path d="M176 130l26-84h70l26 84z" fill="#FFE9A6"/><path d="M196 390h80" stroke="#333" stroke-width="10" stroke-linecap="round"/><path d="M1290 372v-60h66v60z" fill="#fff"/><path d="M1322 312c-50-40-40-100-30-120 20 30 30 60 30 120zM1322 312c50-30 66-80 60-110-30 20-50 50-60 110zM1322 312c-4-70 4-110 14-140 16 40 10 90-14 140z" fill="#2F7D4F"/></svg>
+<div class="w in"><div class="nav" style="color:var(--d)"><span class="b" data-name>Second Coat Painting</span><a href="tel:+15855550146"><b>(585) 555-0146</b></a></div><h1>Try it on the wall first</h1></div></div></div>
+<div class="sw"><div class="w"><div class="chips" id="ch"></div><span>You picked <span id="nm"></span></span></div></div>
+<section class="w two"><h2>One room or the whole house, in <span data-city>Rochester</span></h2><ul><li>One room, walls <b>from $280</b></li><li>Ceiling <b>from $120</b></li><li>Doors and trim <b>from $60 each</b></li><li>Outside of the house <b>we come and look</b></li><li>Kitchen cabinets <b>from $900</b></li></ul></section>
+<section class="end"><div class="w"><h2>We move the sofa.<br>We put it back.</h2><a class="go" href="tel:+15855550146">Ask for a price</a></div></section>
+<script>
+const C=[["Tomato soup","#E4634A","#5a1c10"],["Deep pool","#1F7A8C","#CFF3F2"],["Morning toast","#F2B950","#5b3500"],["Quiet moss","#8FA876","#22331a"],["Plum jam","#6D3B66","#FBD9EE"],["Clear sky","#8CC7EE","#0d3350"]];
+ch.innerHTML=C.map((c,i)=>`<button style="--k:${c[1]}" aria-label="${c[0]}" data-i="${i}"></button>`).join("");
+const set=i=>{const s=document.body.style;s.setProperty("--c",C[i][1]);s.setProperty("--d",C[i][2]);nm.textContent=C[i][0];[...ch.children].forEach((b,n)=>b.setAttribute("aria-pressed",n==i));document.querySelector(".end").style.color=[1,4].includes(+i)?"#222":"#fff"};
+ch.onclick=e=>e.target.dataset.i&&set(e.target.dataset.i);set(0);
+</script>
+<script src="../sample.js"></script>
+</body></html>

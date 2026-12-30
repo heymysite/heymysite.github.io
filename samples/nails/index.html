@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Pinky Promise Nails</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Syne";src:url(../fonts/syne.woff2) format("woff2");font-weight:700 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{--p:#C1121F;background:#D9C9F7;color:#3A0F2B;font-family:"DM Sans",sans-serif}
+h1,h2,.b{font-family:Syne,sans-serif;font-weight:800;letter-spacing:-.03em}.b{font-size:1.4rem}
+.hero{position:relative;overflow:clip}
+.g{display:grid;grid-template-columns:1fr 1fr;min-height:720px;gap:24px}
+.t{align-self:center;padding:20px 0 60px;position:relative;z-index:2}
+h1{font-size:clamp(3rem,7vw,6.4rem);line-height:.9}
+.t p{font-size:1.2rem;margin:22px 0 26px;max-width:34ch}
+.go{display:inline-block;background:#3A0F2B;color:#fff;font-weight:600;text-decoration:none;padding:18px 30px;border-radius:99px}
+.hand{align-self:end;position:relative}.hand svg{width:100%;height:auto}
+.nail{fill:var(--p);transition:fill .4s,d .4s}
+.pick{display:grid;gap:18px;margin-bottom:30px}
+.bot{display:flex;gap:12px;flex-wrap:wrap}
+.bot button{width:52px;height:78px;border:0;background:none;padding:0;transition:translate .25s}
+.bot button[aria-pressed=true]{translate:0 -10px}
+.bot svg{width:100%;height:100%}
+.shape{display:flex;gap:8px;flex-wrap:wrap}.shape button{border:2px solid #3A0F2B;background:none;border-radius:99px;padding:9px 18px;font-weight:600}.shape button[aria-pressed=true]{background:#3A0F2B;color:#fff}
+.menu{background:var(--p);color:#fff;transition:background .4s;padding:92px 0}
+.menu .w{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}
+h2{font-size:clamp(2.2rem,4.6vw,4rem);line-height:.95}
+.menu li{display:grid;grid-template-columns:1fr auto auto;gap:28px;font-size:1.3rem;padding:18px 0;border-bottom:2px solid #ffffff70}.menu b{min-width:3em;text-align:right}
+.end{padding:92px 0;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
+@media(max-width:820px){.g{grid-template-columns:1fr;min-height:0}.t{padding:14px 0 0}.menu .w{grid-template-columns:1fr;gap:28px}.menu li{gap:14px;font-size:1.1rem}.menu,.end{padding:64px 0}}
+</style></head><body>
+<div class="hero"><div class="w"><div class="nav"><span class="b" data-name>Pinky Promise Nails</span><a href="tel:+17135550181"><b>(713) 555-0181</b></a></div>
+<div class="g"><div class="t"><h1>Which red are you today?</h1><p>Manicures, gel and nail art in <span data-city>Houston</span>. Choose a bottle and try it on.</p><div class="pick"><div class="bot" id="bot"></div><div class="shape" id="sh"><button value="r">Round</button><button value="a">Almond</button><button value="s">Square</button></div></div><a class="go" href="tel:+17135550181">Book this color</a></div>
+<div class="hand"><svg viewBox="0 0 600 640" aria-hidden="true"><g id="hd"></g></svg></div></div></div></div>
+<section class="menu"><div class="w"><h2>Prices, before you sit down</h2><ul><li>Classic manicure <span>30 min</span><b>$28</b></li><li>Gel manicure <span>45 min</span><b>$42</b></li><li>Full set <span>75 min</span><b>$60</b></li><li>Pedicure <span>50 min</span><b>$45</b></li><li>Art, per nail <span>5 min</span><b>$5</b></li></ul></div></section>
+<section class="w end"><h2>Chipped in a week?<br>We fix it free.</h2><a class="go" href="tel:+17135550181">Call (713) 555-0181</a></section>
+<script>
+const C=[["Cherry","#C1121F"],["Persimmon","#D9480F"],["Rose","#CF2E74"],["Fig","#6A1B5D"],["Midnight","#23347A"],["Pine","#17614B"]];
+bot.innerHTML=C.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}"><svg viewBox="0 0 52 78"><rect x="16" width="20" height="38" rx="5" fill="#3A0F2B"/><rect x="2" y="34" width="48" height="44" rx="13" fill="${c[1]}"/><path d="M11 44v20" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg></button>`).join("");
+const F=[[118,250,74,-20,330],[214,150,80,-7,400],[318,120,82,2,430],[418,160,76,11,400]];
+const N={r:(w)=>`M${-w} 46V6Q${-w}-34 0-34T${w} 6V46Q0 66 ${-w} 46z`,a:(w)=>`M${-w} 46V4Q${-w*.7}-44 0-66Q${w*.7}-44 ${w} 4V46Q0 66 ${-w} 46z`,s:(w)=>`M${-w} 46V-30Q${-w}-40 ${-w+9}-40H${w-9}Q${w}-40 ${w}-30V46Q0 66 ${-w} 46z`};
+let shp="a",col=0;
+const nail=(x,y,w,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path class="nail" d="${N[shp](w)}"/><path d="M${-w*.5}-14V30" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/></g>`;
+function draw(){hd.innerHTML=`<path d="M112 640C70 540 96 430 150 400H440C500 430 560 420 520 520L480 640z" fill="#B9764F"/>`+F.map(([x,y,w,r,l])=>`<g transform="rotate(${r} ${x} ${y+l})"><rect x="${x-w/2}" y="${y}" width="${w}" height="${l}" rx="${w/2}" fill="#B9764F"/><path d="M${x-16} ${y+150}q16 8 32 0M${x-14} ${y+162}q14 7 28 0" stroke="#8F5434" stroke-width="4" fill="none" stroke-linecap="round"/>${nail(x,y+38,w*.33,0)}</g>`).join("")+`<g transform="rotate(38 500 500)"><rect x="452" y="300" width="88" height="320" rx="44" fill="#B9764F"/>${nail(496,342,31,0)}</g>`;
+document.body.style.setProperty("--p",C[col][1]);[...bot.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===col));[...sh.children].forEach(b=>b.setAttribute("aria-pressed",b.value===shp))}
+bot.onclick=e=>{const b=e.target.closest("button");if(b){col=+b.dataset.i;draw()}};sh.onclick=e=>{if(e.target.value){shp=e.target.value;draw()}};draw();
+</script>
+<script src="../sample.js"></script>
+</body></html>

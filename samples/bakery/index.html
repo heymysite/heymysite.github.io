@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Blue Door Bakery</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Caprasimo";src:url(../fonts/caprasimo.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Mulish";src:url(../fonts/mulish.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{--sky:#FFD98E;background:#343A86;color:#fff;font-family:Mulish,sans-serif}
+h1,h2,.b{font-family:Caprasimo,serif;font-weight:400}.b{font-size:1.5rem}
+.hero{background:var(--sky);color:#262B6B;transition:background .7s;padding-bottom:0}
+.t{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end;padding:36px 0 40px}
+h1{font-size:clamp(2.9rem,6.8vw,6.2rem);line-height:.95}
+.t p{font-size:1.15rem;margin-bottom:20px}
+.go{display:inline-block;background:#262B6B;color:#fff;font-weight:700;text-decoration:none;padding:17px 28px;border-radius:14px 14px 14px 0}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:0 18px;align-items:end;min-height:230px;border-bottom:26px solid #A8622B;padding:0 clamp(8px,2vw,30px)}
+.shelf figure{text-align:center;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .4s}
+.shelf svg{width:100%;height:auto;max-height:180px}
+.shelf .no{opacity:.16;transform:translateY(8px) scale(.94)}
+.tm{background:#343A86;color:#fff;padding:26px 0 34px}.tm .w{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:center}
+.tm output{font:400 clamp(2rem,4vw,3.4rem)/1 Caprasimo;min-width:4.6em}.tm input{accent-color:#FFC94D}.tm p{grid-column:1/-1;font-size:1.15rem;min-height:1.6em}
+.list{background:#fff;color:#262B6B;padding:92px 0}.list .w{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+h2{font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1}
+.list li{display:flex;justify-content:space-between;font-size:1.25rem;padding:13px 0;border-bottom:2px solid #D9DBF4}
+.cake{background:#F79BB0;color:#262B6B;padding:84px 0}.cake .w{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}.cake p{max-width:46ch;margin-top:12px;font-size:1.15rem}
+@media(max-width:760px){.t,.list .w{grid-template-columns:1fr;gap:22px}.shelf{grid-template-columns:repeat(3,1fr);gap:18px;padding-top:0}.tm .w{grid-template-columns:1fr}.list,.cake{padding:64px 0}}
+</style></head><body>
+<div class="hero"><div class="w"><div class="nav"><span class="b" data-name>Blue Door Bakery</span><a href="tel:+14015550166"><b>(401) 555-0166</b></a></div><div class="t"><h1>What’s still warm?</h1><div><p>Move the clock and see what is on the shelf in <span data-city>Newport</span>.</p><a class="go" href="tel:+14015550166">Save me a loaf</a></div></div><div class="shelf" id="sf" aria-hidden="true"></div></div></div>
+<div class="tm"><div class="w"><output id="to" for="hr"></output><input id="hr" type="range" min="6" max="16" value="9" aria-label="Time of day"><p id="ts" aria-live="polite"></p></div></div>
+<section class="list"><div class="w"><h2>Baked at four in the morning. Gone by four in the afternoon.</h2><ul><li>Sourdough loaf <b>$8</b></li><li>Butter croissant <b>$4</b></li><li>Cinnamon roll <b>$4.50</b></li><li>Baguette <b>$4</b></li><li>Blueberry muffin <b>$3.75</b></li><li>Cherry pie <b>$24</b></li></ul></div></section>
+<section class="cake"><div class="w"><div><h2>Birthday coming up?</h2><p>Cakes from $45. Tell us two days before and spell the name slowly.</p></div><a class="go" href="tel:+14015550166">Order a cake</a></div></section>
+<script>
+const I=[["croissants",6,11,`<path d="M14 116Q10 62 58 46Q100 26 142 46Q190 62 186 116Q172 122 160 104Q148 84 100 84T40 104Q28 122 14 116z" fill="#D98A34"/><path d="M58 46Q52 70 62 92M88 36Q84 60 86 84M114 36Q118 60 114 84M142 46Q148 70 138 92" stroke="#A65A17" stroke-width="7" fill="none" stroke-linecap="round"/>`],["muffins",6,12,`<path d="M54 74h92l-14 56H68z" fill="#6C73D6"/><path d="M76 76l6 52M100 76v52M124 76l-6 52" stroke="#4A50AE" stroke-width="5"/><path d="M42 74Q36 26 100 26T158 74Q158 84 146 84H54Q42 84 42 74z" fill="#E2A24B"/><g fill="#343A86"><circle cx="76" cy="54" r="8"/><circle cx="108" cy="44" r="8"/><circle cx="130" cy="64" r="8"/></g>`],["sourdough",7,15,`<path d="M10 104Q10 34 100 34T190 104Q190 130 160 130H40Q10 130 10 104z" fill="#B96A25"/><path d="M52 60Q66 84 58 112M90 48Q104 78 96 112M130 50Q146 78 138 112" stroke="#F6D9A6" stroke-width="10" fill="none" stroke-linecap="round"/>`],["baguettes",8,16,`<g transform="rotate(-16 100 90)"><rect x="4" y="68" width="192" height="40" rx="20" fill="#CF8431"/><path d="M34 76l18 24M68 76l18 24M102 76l18 24M136 76l18 24" stroke="#F8DFB0" stroke-width="8" stroke-linecap="round"/></g>`],["cinnamon rolls",9,13,`<circle cx="100" cy="82" r="50" fill="#D08A3E"/><path d="M100 82c0-10 14-10 14 2s-20 18-30 4 4-38 26-34 36 34 20 54-54 18-68-4" fill="none" stroke="#7C3E14" stroke-width="7" stroke-linecap="round"/><path d="M58 66q12 14 26 4t28 6 30-8" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>`],["cherry pies",11,16,`<path d="M20 88h160l-22 42H42z" fill="#9AA3C7"/><path d="M12 88Q30 44 100 44T188 88z" fill="#C2203A"/><path d="M36 88L72 48M72 88l36-44M108 88l34-38M144 88l22-24M164 88l-36-40M128 88L92 44M92 88L58 52M56 88L34 66" stroke="#E9B15E" stroke-width="9"/><rect x="8" y="82" width="184" height="14" rx="7" fill="#E9B15E"/>`]];
+sf.innerHTML=I.map(i=>`<figure><svg viewBox="0 0 200 134">${i[3]}</svg></figure>`).join("");
+const S=["#FFB59B","#FFC593","#FFD98E","#FFE7A3","#FFF0B8","#E9F3D5","#CDEBF5","#CDEBF5","#D9E6F5","#F3D9D0","#F7BFA3"];
+function up(){const h=+hr.value;to.textContent=(h%12||12)+(h<12?" am":" pm");document.body.style.setProperty("--sky",S[h-6]);const a=I.filter(i=>h>=i[1]&&h<i[2]);[...sf.children].forEach((f,n)=>f.classList.toggle("no",!a.includes(I[n])));const w=I.filter(i=>i[1]===h).map(i=>i[0]);ts.textContent=!a.length?"Sold out. The oven is on again at four tomorrow morning.":w.length?"Just out of the oven: "+w.join(" and ")+".":"On the shelf: "+a.map(i=>i[0]).join(", ")+"."}
+hr.oninput=up;up();
+</script>
+<script src="../sample.js"></script>
+</body></html>

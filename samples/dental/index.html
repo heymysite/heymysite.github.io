@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Maple Row Dental</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Outfit";src:url(../fonts/outfit.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#fff;color:#0C3B3F;font-family:Outfit,sans-serif}
+.b{font-weight:700;font-size:1.4rem}h1,h2{font-weight:700;letter-spacing:-.03em}
+.hero{background:#F9675F;color:#fff;border-radius:0 0 50% 50%/0 0 130px 130px;padding-bottom:60px;text-align:center;overflow:clip}
+h1{font-size:clamp(2.7rem,6.6vw,6rem);padding-top:28px;color:#4A0D14}
+.hero p{font-size:1.2rem;color:#4A0D14;margin:14px auto 0;max-width:42ch}
+.mouth{margin:26px auto 0;max-width:900px}.mouth svg{width:100%;height:auto;overflow:visible}
+.th{cursor:pointer;outline-offset:4px}.th path{fill:#F2E3B8;transition:fill .5s}.th.ok path{fill:#fff}.th .sp{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:.4s cubic-bezier(.2,2,.4,1)}.th.ok .sp{opacity:1;transform:none}
+.say{background:#fff;color:#0C3B3F;display:inline-block;border-radius:99px;padding:14px 28px;font-weight:600;margin-top:24px;min-width:min(340px,100%)}
+.go{display:inline-block;background:#0C3B3F;color:#fff;font-weight:600;text-decoration:none;padding:18px 32px;border-radius:99px}
+.first{padding:104px 0;display:grid;grid-template-columns:1fr 1.3fr;gap:64px}
+h2{font-size:clamp(2.1rem,4.4vw,3.7rem);line-height:1}
+.first ol{counter-reset:m}.first li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-bottom:2px solid #CFEDEA;font-size:1.15rem}.first li b{color:#C5342D;font-size:1.3rem}
+.pr{background:#CFEDEA;padding:88px 0;border-radius:50% 50% 0 0/90px 90px 0 0}.pr .w{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.pr strong{display:block;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1}
+.end{background:#CFEDEA;padding:0 0 92px;text-align:center}
+@media(max-width:800px){.first{grid-template-columns:1fr;gap:28px;padding:72px 0}.pr .w{grid-template-columns:1fr 1fr}.first li{grid-template-columns:78px 1fr}}
+</style></head><body>
+<div class="hero"><div class="w"><div class="nav" style="color:#4A0D14"><span class="b" data-name>Maple Row Dental</span><a href="tel:+19165550122"><b>(916) 555-0122</b></a></div><h1>Nothing to be scared of</h1><p>A gentle family dentist in <span data-city>Sacramento</span>. Tap the teeth to clean them.</p>
+<div class="mouth"><svg viewBox="0 0 900 330" id="ms" aria-label="A smile with ten teeth"></svg></div><div class="say" id="sy" aria-live="polite">Ten to go</div></div></div>
+<section class="w first"><div><h2>Your first visit, minute by minute</h2><p style="margin:20px 0 28px;font-size:1.15rem">You can stop us at any time. Raise a hand and we stop.</p><a class="go" href="tel:+19165550122">Book a first visit</a></div><ol><li><b>0 min</b>You sit down with a glass of water and tell us what bothers you.</li><li><b>10 min</b>We look, and take pictures you can see on the screen.</li><li><b>25 min</b>Cleaning. It tickles more than it hurts.</li><li><b>50 min</b>You get a written price for anything that needs doing.</li></ol></section>
+<section class="pr"><div class="w"><div><strong>$89</strong>First visit, with pictures</div><div><strong>$110</strong>Cleaning</div><div><strong>$160</strong>Filling, from</div><div><strong>$0</strong>To ask a question</div></div></section>
+<section class="end"><h2 style="padding-bottom:26px">In pain today? Call now.</h2><a class="go" href="tel:+19165550122">(916) 555-0122</a></section>
+<script>
+const NS=10;let h=`<path d="M20 30Q450 130 880 30Q800 326 450 326T20 30z" fill="#7A1420"/><path d="M250 280Q450 190 650 280Q560 326 450 326T250 280z" fill="#FF9C94"/>`;
+for(let i=0;i<NS;i++){const x=88+i*73,m=Math.abs(i-4.5),y=48+(1-Math.pow(m/5.4,2))*32,H=112-m*10;h+=`<g class="th" tabindex="0" role="button" aria-label="Tooth ${i+1}" transform="translate(${x} ${y})"><path d="M0 6Q34-4 68 6V${H-24}Q66 ${H} 34 ${H}T0 ${H-24}z"/><path class="sp" style="fill:#FFD84D" d="M50 14l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>`}
+ms.innerHTML=h+`<path d="M20 30Q450 130 880 30Q800 326 450 326T20 30z" fill="none" stroke="#C5342D" stroke-width="18" stroke-linejoin="round"/>`;
+const t=[...ms.querySelectorAll(".th")],up=()=>{const l=t.filter(e=>!e.classList.contains("ok")).length;sy.textContent=l?`${l} to go`:"That is a good smile"};
+const cl=e=>{const g=e.target.closest(".th");if(g){g.classList.add("ok");up()}};ms.onclick=cl;ms.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cl(e)}};
+[3,4,5].forEach((i,k)=>setTimeout(()=>{t[i].classList.add("ok");up()},700+k*350));up();
+</script>
+<script src="../sample.js"></script>
+</body></html>

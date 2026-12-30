@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Corner Table Coffee</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Albert Sans";src:url(../fonts/albert-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-weight:400;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#F7C6CB;color:#7A0F1C;font-family:"Albert Sans",sans-serif}
+h1,h2,.b{font-family:"Young Serif",serif;font-weight:400}.b{font-size:1.45rem}
+.g{display:grid;grid-template-columns:1fr 1fr;min-height:730px;gap:20px}
+.cup{position:relative;display:grid;place-items:center}
+.cup svg{width:min(100%,520px);height:auto;overflow:visible}
+.cup rect{transition:y .8s cubic-bezier(.3,1,.4,1),height .8s cubic-bezier(.3,1,.4,1),fill .5s}
+.st{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;animation:st 4s ease-in-out infinite;opacity:.8}.st:nth-of-type(2){animation-delay:-1.4s}@keyframes st{50%{transform:translate(8px,-14px);opacity:.25}}
+.cold .st{display:none}
+.t{align-self:center;padding-bottom:50px}
+h1{font-size:clamp(2.7rem,5.8vw,5.2rem);line-height:1}
+.t>p{font-size:1.15rem;margin:18px 0 24px;max-width:36ch}
+.dr button{display:flex;justify-content:space-between;width:100%;max-width:460px;border:0;border-bottom:2px solid #7A0F1C;background:none;text-align:left;font:400 1.55rem "Young Serif";padding:11px 0;transition:padding .25s}
+.dr button[aria-pressed=true]{background:#7A0F1C;color:#F7C6CB;padding:11px 18px}
+#wh{min-height:3.2em;margin-top:18px;max-width:42ch}
+.go{display:inline-block;background:#7A0F1C;color:#fff;font-weight:600;text-decoration:none;padding:17px 28px;border-radius:99px;margin-top:8px}
+.day{background:#7A0F1C;color:#FBDFE1;padding:96px 0}.day .w{display:grid;grid-template-columns:repeat(3,1fr);gap:52px}.day h2{font-size:clamp(1.7rem,3vw,2.6rem);margin-bottom:12px}
+.end{padding:92px 0;text-align:center}.end h2{font-size:clamp(2.2rem,5vw,4.4rem)}
+@media(max-width:820px){.g{grid-template-columns:1fr}.cup{order:2;padding-bottom:40px}.cup svg{width:min(100%,360px)}.t{padding:10px 0 20px}.day .w{grid-template-columns:1fr}.day,.end{padding:64px 0}}
+</style></head><body>
+<div class="w"><div class="nav"><span class="b" data-name>Corner Table Coffee</span><a href="tel:+17165550102"><b>(716) 555-0102</b></a></div>
+<div class="g"><div class="cup" id="cp"><svg viewBox="0 0 520 520" aria-hidden="true"><path class="st" d="M200 110q-20-26 0-50t0-48"/><path class="st" d="M280 110q-20-26 0-50t0-48"/><defs><clipPath id="c"><path d="M96 146H384L358 430Q354 460 326 460H154Q126 460 122 430z"/></clipPath></defs><path d="M380 200h36q50 0 50 56t-60 62h-34" fill="none" stroke="#fff" stroke-width="26"/><path d="M96 146H384L358 430Q354 460 326 460H154Q126 460 122 430z" fill="#fff"/><g clip-path="url(#c)" id="ly"></g><path d="M96 146H384L358 430Q354 460 326 460H154Q126 460 122 430z" fill="none" stroke="#fff" stroke-width="16"/><ellipse cx="240" cy="488" rx="220" ry="18" fill="#7A0F1C"/></svg></div>
+<div class="t"><h1>See what is in your cup</h1><p>A small coffee shop in <span data-city>Buffalo</span>. Good chairs, slow mornings, no rush to leave.</p><div class="dr" id="dr"></div><p id="wh" aria-live="polite"></p><a class="go" href="tel:+17165550102">Order ahead</a></div></div></div>
+<section class="day"><div class="w"><div><h2>Mornings</h2>From 6:30. Eggs on toast, oats, and the first pot of the day.</div><div><h2>Afternoons</h2>Soup, sandwiches, and tables with plugs.</div><div><h2>Fridays</h2>Open until 10, with someone playing guitar in the corner.</div></div></section>
+<section class="w end"><h2>The table by the window is free</h2></section>
+<script>
+const E="#3B1A0E",M="#E9C9A4",F="#FFF6EA",W="#7B3F1D",I="#BFE6F2",D=[["Espresso","$3",[[E,24]],"One short, strong shot."],["Americano","$3.50",[[E,24],[W,56]],"Espresso with hot water. Long and simple."],["Latte","$4.75",[[E,22],[M,54],[F,10]],"Mostly warm milk. The gentle one."],["Cappuccino","$4.50",[[E,24],[M,26],[F,34]],"Equal parts coffee, milk and foam."],["Iced coffee","$4.25",[[W,66],[I,18]],"Brewed cold overnight, poured over ice."]];
+dr.innerHTML=D.map((d,i)=>`<button data-i="${i}"><span>${d[0]}</span><span>${d[1]}</span></button>`).join("");
+ly.innerHTML=`<rect x="80" width="320" y="460" height="0"/>`.repeat(3);
+const set=i=>{let y=460;[...ly.children].forEach((r,n)=>{const l=D[i][2][n],h=l?l[1]*3.2:0;y-=h;r.setAttribute("style",`y:${y}px;height:${h+1}px;${l?"fill:"+l[0]:""}`)});wh.textContent=D[i][3];cp.classList.toggle("cold",i==4);[...dr.children].forEach((b,n)=>b.setAttribute("aria-pressed",n==i))};
+dr.onclick=e=>{const b=e.target.closest("button");b&&set(+b.dataset.i)};set(0);setTimeout(set,500,3);
+</script>
+<script src="../sample.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Iron Avenue Gym</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Anton";src:url(../fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:400 700;font-stretch:100%;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#FF5A1F;color:#1B1030;font-family:Archivo,sans-serif}
+h1,h2,h3,.b{font-family:Anton,sans-serif;font-weight:400}.b{font-size:1.6rem}
+.hero{min-height:760px;display:flex;flex-direction:column;overflow:clip}
+h1{font-size:clamp(4rem,15.5vw,15rem);line-height:.94;text-align:center;white-space:nowrap}
+.bar{position:relative;margin:auto 0 0}
+.bar svg{width:100%;height:auto;overflow:visible}
+#bg{transition:transform .5s cubic-bezier(.2,1.6,.4,1);transform-box:fill-box}
+.pl{animation:on .4s cubic-bezier(.2,1.4,.4,1)}@keyframes on{from{transform:translateX(var(--f));opacity:0}}
+.ctl{background:#1B1030;color:#fff;padding:24px 0}.ctl .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.ctl output{font:400 3.4rem/1 Anton}.ctl button,.go{background:#FFD9C8;color:#1B1030;border:0;font-weight:700;padding:16px 24px;text-decoration:none;display:inline-block}
+.ctl p{max-width:30ch}
+.pl3{padding:96px 0;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;align-items:end}
+.pl3 div{background:#fff;padding:32px}.pl3 div:first-child{padding:32px 32px 90px;background:#1B1030;color:#fff}.pl3 div:nth-child(2){padding-bottom:56px}
+.pl3 h3{font-size:1.9rem}.pl3 strong{font:400 4.6rem/1.1 Anton;display:block}
+.wk{background:#fff;padding:92px 0}.wk h2,.end h2{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02}
+.wk ul{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}.wk li{border-top:10px solid #FF5A1F;padding-top:14px}.wk b{display:block;font:400 1.5rem Anton}
+.end{padding:88px 0;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+@media(max-width:800px){.hero{min-height:440px}h1{font-size:23vw}.pl3{grid-template-columns:1fr;padding:64px 0}.pl3 div,.pl3 div:first-child,.pl3 div:nth-child(2){padding:26px}.wk ul{grid-template-columns:1fr 1fr}.wk{padding:64px 0}h1{padding-top:36px}}
+</style></head><body>
+<div class="hero"><div class="w nav" style="flex:none"><span class="b" data-name>Iron Avenue Gym</span><a href="tel:+16025550138"><b>(602) 555-0138</b></a></div><h1>Pick it up</h1>
+<div class="bar"><svg viewBox="0 0 1400 380" aria-hidden="true"><g id="bg"><rect x="120" y="182" width="1160" height="16" rx="8" fill="#EDE9F2"/><rect x="396" y="170" width="16" height="40" fill="#EDE9F2"/><rect x="988" y="170" width="16" height="40" fill="#EDE9F2"/><g id="ps"></g></g></svg></div></div>
+<div class="ctl"><div class="w"><output id="lb"></output><p id="ms"></p><span style="display:flex;gap:10px;flex-wrap:wrap"><button id="ad">Add plates</button><button id="rm">Take off</button></span></div></div>
+<section class="w pl3"><div><h3>Every day</h3><strong>$39</strong>a month. Open 5 am to 11 pm, all equipment, all classes.</div><div><h3>With a coach</h3><strong>$120</strong>a month. Four private sessions and a plan.</div><div><h3>One day</h3><strong>$12</strong>Try it. No card, no contract.</div></section>
+<section class="wk"><div class="w"><h2>Classes in <span data-city>Phoenix</span></h2><ul><li><b>Monday</b>Strength, 6 pm</li><li><b>Tuesday</b>Boxing, 7 pm</li><li><b>Wednesday</b>Beginners, 6 pm</li><li><b>Thursday</b>Legs, 6 pm</li><li><b>Saturday</b>Open floor, 9 am</li></ul></div></section>
+<section class="w end"><h2>First week is free</h2><a class="go" href="tel:+16025550138">Call and come in</a></section>
+<script>
+const P=[[45,300,"#1B1030"],[45,300,"#2C6BFF"],[25,220,"#FFD23F"],[10,150,"#fff"],[5,110,"#1FA971"]];let n=0;
+const T=["Just the bar. Everyone starts here.","A good first month.","Now you are lifting.","People are looking.","Somebody get chalk.","Fine. You can train us."];
+function draw(){let l=390,r=1010,w=45,h="";for(let i=0;i<n;i++){const[a,b,c]=P[i],t=a>20?42:28;l-=t+4;h+=`<rect class="${i===n-1?"pl":""}" style="--f:-200px" x="${l}" y="${190-b/2}" width="${t}" height="${b}" rx="10" fill="${c}"/><rect class="${i===n-1?"pl":""}" style="--f:200px" x="${r}" y="${190-b/2}" width="${t}" height="${b}" rx="10" fill="${c}"/>`;r+=t+4;w+=a*2}ps.innerHTML=h;lb.textContent=w+" lb";ms.textContent=T[n];ad.disabled=n===5;rm.disabled=!n;bg.style.transform=`translateY(${n*5}px)`}
+ad.onclick=()=>{n<5&&n++;draw()};rm.onclick=()=>{n&&n--;draw()};draw();
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){n=3;draw()}else[500,950,1400].forEach(t=>setTimeout(()=>{if(n<3){n++;draw()}},t));
+</script>
+<script src="../sample.js"></script>
+</body></html>

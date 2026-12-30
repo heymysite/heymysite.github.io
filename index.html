@@ -4,190 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HeyMySite: see your website before you buy it</title>
-<meta name="description" content="Type your business name and see it on a real, working sample website. Made for local businesses.">
-<meta property="og:title" content="See your website before you buy it">
-<meta property="og:description" content="Type your business name and see it on a working sample website.">
+<meta name="description" content="Working websites for local businesses, from barbers to builders. Top quality, the lowest price we can offer, and support after it is online.">
+<meta property="og:title" content="HeyMySite: see your website before you buy it">
+<meta property="og:description" content="Working websites for local businesses, from barbers to builders. Top quality, the lowest price we can offer, and support after it is online.">
 <meta property="og:url" content="https://heymysite.github.io/">
 <meta property="og:image" content="https://heymysite.github.io/assets/share.png">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,500..800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0E1B2A;--mint:#00F593;--paper:#F4F7F5;--soft:#DCE5E0;--slate:#475866;--pad:clamp(20px,5vw,72px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--navy);font:400 18px/1.55 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:Anybody,system-ui,sans-serif;font-stretch:125%;font-weight:750;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
-
-.hero{background:linear-gradient(var(--mint) 0 calc(100% - 260px),var(--paper) 0)}
-.top{display:flex;justify-content:space-between;align-items:center;padding-top:28px}
-.top img{height:34px;display:block}
-.top a{font-weight:600}
-.pitch{display:grid;grid-template-columns:1.15fr 1fr;gap:40px 64px;align-items:end;padding:72px 0 48px}
-h1{font-size:clamp(2.3rem,5.2vw,4.4rem)}
-label,legend{font-weight:600;display:block;margin-bottom:8px;padding:0}
-input{width:100%;font:600 1.2rem Figtree,sans-serif;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:12px;padding:15px 18px}
-input::placeholder{color:#5f6f7b;font-weight:400}
-fieldset{border:0;margin:20px 0 0;padding:0}
-.trades{display:flex;gap:8px;flex-wrap:wrap}
-.trades button{font:600 1rem Figtree,sans-serif;color:var(--navy);background:transparent;border:2px solid var(--navy);border-radius:99px;padding:10px 20px;cursor:pointer}
-.trades button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
-
-.window{background:var(--navy);border-radius:18px;padding:0 10px 10px;overflow:hidden}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--paper);padding:12px 10px;font-size:.95rem}
-.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar a{flex:none;color:var(--mint);font-weight:600}
-.bar a:focus-visible{outline-color:var(--mint)}
-.view{position:relative;overflow:hidden;border-radius:10px;background:#fff}
-.view iframe{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0}
-/* The shrinking dots of the logo, shown only while a sample loads */
-.dots{position:absolute;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:4px;opacity:0;pointer-events:none;transition:opacity .25s}
-.loading .dots{opacity:1}
-.dots i{background:var(--mint);border-radius:50%;width:var(--d);height:var(--d);animation:beat 1s calc(var(--n)*.09s) infinite}
-@keyframes beat{40%{transform:scale(.55)}}
-
-section.wrap{padding-top:112px}
-h2{font-size:clamp(1.8rem,3.6vw,2.9rem);max-width:18ch}
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
-.phone{background:var(--navy);border-radius:34px;padding:10px}
-.phone .view{border-radius:25px}
-.phones h3{font-size:1.2rem;margin:22px 0 4px}
-.phones p{margin:0 0 6px;color:var(--slate)}
-.phones a{font-weight:600}
-
-.steps{display:grid;grid-template-columns:1fr 1.4fr;gap:40px 64px}
-ol{margin:0;padding:0;list-style:none;counter-reset:s}
-li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:0 0 32px;position:relative}
-li::before{content:counter(s);font:750 1.05rem/36px Anybody,sans-serif;width:36px;height:36px;border-radius:50%;background:var(--mint);text-align:center}
-li h3{font-size:1.25rem;line-height:1.2;padding-top:6px;margin-bottom:6px}
-li p{grid-column:2;margin:0;color:var(--slate);max-width:52ch}
-
-.contact{margin-top:112px;background:var(--navy);color:var(--paper);padding:72px 0 40px}
-.contact h2{max-width:none}
-.contact p{max-width:52ch;color:#c3ced4}
-.ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ways a{background:var(--mint);color:var(--navy);font-weight:600;text-decoration:none;padding:15px 26px;border-radius:12px}
-.contact :focus-visible{outline-color:var(--paper)}
-.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;margin-top:72px;font-size:.95rem}
-.foot img{height:26px}
-.foot p{margin:0}
-[hidden]{display:none!important}
-.contact [hidden]+.foot{margin-top:0}
-@media(max-width:820px){
-  .pitch{grid-template-columns:1fr;padding:48px 0 36px}
-  .phones{grid-template-columns:1fr;max-width:340px;margin-inline:auto}
-  .steps{grid-template-columns:1fr}
-  section.wrap{padding-top:80px}
-}
-@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
-</style>
+<link rel="canonical" href="https://heymysite.github.io/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-<div class="hero"><div class="wrap">
-  <header class="top"><img src="assets/logo-navy.svg" alt="HeyMySite" width="127" height="34"><a href="#contact" data-contact>Contact us</a></header>
-  <main>
-  <div class="pitch">
-    <h1>See your website before you buy it</h1>
-    <form id="try">
-      <label for="name">Your business name</label>
-      <input id="name" maxlength="40" autocomplete="organization" placeholder="Type it and watch the site change">
-      <fieldset><legend>Your kind of work</legend>
-        <div class="trades">
-          <button type="button" data-trade="plumber" aria-pressed="true">Home repair</button>
-          <button type="button" data-trade="salon" aria-pressed="false">Hair and beauty</button>
-          <button type="button" data-trade="auto" aria-pressed="false">Auto repair</button>
-        </div>
-      </fieldset>
-    </form>
-  </div>
-  <div class="window">
-    <div class="bar"><span id="shown">Sample plumbing website</span><a id="open" href="samples/plumber/">Open full size</a></div>
-    <div class="view" id="stage"><iframe title="Sample website preview"></iframe>
-      <div class="dots" aria-hidden="true"><i style="--d:34px;--n:0"></i><i style="--d:27px;--n:1"></i><i style="--d:20px;--n:2"></i><i style="--d:14px;--n:3"></i><i style="--d:9px;--n:4"></i></div>
-    </div>
-  </div>
-  </main>
-</div></div>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap"><a href="/"><img src="/assets/logo-navy.svg" alt="HeyMySite home" width="119" height="32"></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about/">About</a><a class="btn" href="/contact/">Ask for a sample</a></nav></div></header>
+<main id="main">
 
-<section class="wrap" id="samples">
-  <h2>Made to work on a phone first</h2>
-  <div class="phones">
-    <article><div class="phone"><div class="view" data-phone="plumber"></div></div><h3>Plumbing</h3><p>Built so people can call in one tap.</p><a href="samples/plumber/">Open the plumbing sample</a></article>
-    <article><div class="phone"><div class="view" data-phone="salon"></div></div><h3>Hair salon</h3><p>Prices up front, so clients book sooner.</p><a href="samples/salon/">Open the salon sample</a></article>
-    <article><div class="phone"><div class="view" data-phone="auto"></div></div><h3>Auto repair</h3><p>Starts from what the car is doing wrong.</p><a href="samples/auto/">Open the auto repair sample</a></article>
-  </div>
-</section>
-
-<section class="wrap steps">
-  <h2>How we build yours</h2>
-  <ol>
-    <li><h3>Tell us about your business</h3><p>What you do, where you work, your hours and your phone number.</p></li>
-    <li><h3>Look at your first version</h3><p>We send you a link. You tell us what to change.</p></li>
-    <li><h3>Put it online</h3><p>When you are happy with it, we publish it on your own web address.</p></li>
-  </ol>
-</section>
-
-<footer class="contact" id="contact"><div class="wrap">
-  <div data-contact><h2>Want one for your business?</h2>
-  <p>Send us your business name and city. We will answer with a sample made for you.</p>
-  <div class="ways" id="ways"></div></div>
-  <div class="foot"><img src="assets/logo-light.svg" alt="HeyMySite" width="97" height="26"><p>The businesses in our samples are made up.</p></div>
+<section class="hero" data-hero><div class="wrap">
+<div><h1 class="open"><span style="--i:0">See your</span> <span style="--i:1">website before</span> <span style="--i:2">you buy it</span></h1>
+<p class="big lead">Top quality at the lowest price we can offer. And we look after your site once it is online.</p>
+<form><div><label class="lab" for="name">Your business name</label><input class="field" id="name" maxlength="40" autocomplete="organization" placeholder="Type it here"></div>
+<fieldset><legend>Your kind of work</legend><div class="pick-row"><button type="button" value="plumber">Home repair</button><button type="button" value="salon">Hair and beauty</button><button type="button" value="auto">Auto repair</button></div></fieldset>
+<div class="row"><button class="btn">Open it full size</button><a class="btn line" href="/work/">See all 24 trades</a></div></form></div>
+<div><div class="scene" aria-hidden="true"></div><button class="apart" type="button">Take it apart</button></div>
+</div></section>
+<section class="wrap intro"><h2 class="open"><span>24 trades,</span> <span>24 different sites</span></h2><div><p class="big">A barber and a law firm should not look alike. Each sample has its own colors, its own lettering and its own idea.</p><div class="row" style="margin-top:24px"><a class="btn" href="/work/">See them all</a></div></div></section>
+<div class="wall" data-wall aria-hidden="true"><div class="wrow"><a href="/samples/barber/" data-id="barber" tabindex="-1"><img src="/assets/shots/barber-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/electrician/" data-id="electrician" tabindex="-1"><img src="/assets/shots/electrician-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/garden/" data-id="garden" tabindex="-1"><img src="/assets/shots/garden-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/builder/" data-id="builder" tabindex="-1"><img src="/assets/shots/builder-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/bakery/" data-id="bakery" tabindex="-1"><img src="/assets/shots/bakery-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/pets/" data-id="pets" tabindex="-1"><img src="/assets/shots/pets-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/cleaning/" data-id="cleaning" tabindex="-1"><img src="/assets/shots/cleaning-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/auto/" data-id="auto" tabindex="-1"><img src="/assets/shots/auto-d.webp" width="1280" height="800" alt="" loading="lazy"></a></div><div class="wrow"><a href="/samples/nails/" data-id="nails" tabindex="-1"><img src="/assets/shots/nails-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/gym/" data-id="gym" tabindex="-1"><img src="/assets/shots/gym-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/tailor/" data-id="tailor" tabindex="-1"><img src="/assets/shots/tailor-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/spa/" data-id="spa" tabindex="-1"><img src="/assets/shots/spa-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/tattoo/" data-id="tattoo" tabindex="-1"><img src="/assets/shots/tattoo-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/cafe/" data-id="cafe" tabindex="-1"><img src="/assets/shots/cafe-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/handyman/" data-id="handyman" tabindex="-1"><img src="/assets/shots/handyman-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/salon/" data-id="salon" tabindex="-1"><img src="/assets/shots/salon-d.webp" width="1280" height="800" alt="" loading="lazy"></a></div><div class="wrow"><a href="/samples/tacos/" data-id="tacos" tabindex="-1"><img src="/assets/shots/tacos-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/dental/" data-id="dental" tabindex="-1"><img src="/assets/shots/dental-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/party/" data-id="party" tabindex="-1"><img src="/assets/shots/party-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/detailing/" data-id="detailing" tabindex="-1"><img src="/assets/shots/detailing-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/painting/" data-id="painting" tabindex="-1"><img src="/assets/shots/painting-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/law/" data-id="law" tabindex="-1"><img src="/assets/shots/law-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/music/" data-id="music" tabindex="-1"><img src="/assets/shots/music-d.webp" width="1280" height="800" alt="" loading="lazy"></a><a href="/samples/plumber/" data-id="plumber" tabindex="-1"><img src="/assets/shots/plumber-d.webp" width="1280" height="800" alt="" loading="lazy"></a></div></div>
+<div>
+<section class="panel" style="--bg:#CFE2F0;--ink:#123A63"><div class="wrap"><div><h3>A burst pipe can’t wait</h3><p class="big">The phone number is the biggest thing on the page, and on a phone it stays at the bottom of the screen.</p><div class="row"><a class="btn" href="/samples/plumber/">Open the plumbing site</a></div></div>
+<div class="duo"><div class="frame" data-frame="plumber"></div><div class="frame ph" data-frame="plumber" data-as="phone"></div></div></div></section>
+<section class="panel" style="--bg:#FFD98E;--ink:#262B6B"><div class="wrap"><div><h3>Hungry people decide fast</h3><p class="big">Move the clock and the shelf changes. A visitor knows what is fresh, what it costs and when it runs out.</p><div class="row"><a class="btn" href="/samples/bakery/">Open the bakery site</a></div></div>
+<div class="duo"><div class="frame" data-frame="bakery"></div><div class="frame ph" data-frame="bakery" data-as="phone"></div></div></div></section>
+<section class="panel" style="--bg:#C4202F;--ink:#fff"><div class="wrap"><div><h3>A haircut you can try first</h3><p class="big">Slide from clean shaved to overdue. It takes five seconds, and people show it to a friend.</p><div class="row"><a class="btn" href="/samples/barber/">Open the barber site</a></div></div>
+<div class="duo"><div class="frame" data-frame="barber"></div><div class="frame ph" data-frame="barber" data-as="phone"></div></div></div></section>
+</div>
+<section class="promise"><div class="wrap">
+<div><h2 class="open"><span>Highest quality</span></h2><p class="big">Drawn for your trade, not poured into a template. We check it on a phone, a tablet and a laptop before you see it.</p></div>
+<div><h2 class="open"><span>Lowest price</span></h2><p class="big">The lowest price we can offer, and you hear it before any paid work starts. You pay only for the pages you need.</p></div>
+<div><h2 class="open"><span>Ongoing support</span></h2><p class="big">New hours, new prices, a better photo? Write to us and we update your site for you. We do not disappear once it is online.</p></div>
+</div></section>
+<section class="how"><div class="wrap"><h2 class="open"><span>How we build yours</span></h2>
+<ol><li style="--d:120px"><h3>Tell us about it</h3><p>What you do, where you work, your hours and your phone number.</p></li>
+<li style="--d:78px"><h3>Look at your first version</h3><p>We send you a link. You tell us what to change.</p></li>
+<li style="--d:44px"><h3>Put it online</h3><p>When you are happy with it, we publish it on your own web address.</p></li></ol></div></section>
+</main>
+<footer class="call"><div class="wrap">
+<h2 class="open"><span>Want one for</span> <span>your business?</span></h2>
+<p class="big">Send us your business name and city. We will answer with a sample made for you.</p>
+<div class="row"><a class="btn mint" href="/contact/">Ask for a sample</a><span class="row" data-ways></span></div>
+<div class="foot"><a href="/"><img src="/assets/logo-light.svg" alt="HeyMySite home" width="104" height="28"></a><nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><p>The businesses in our samples are made up.</p></div>
 </div></footer>
-
-<script src="config.js"></script>
-<script>
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const label = {plumber: "plumbing", salon: "hair salon", auto: "auto repair"};
-const stage = $("#stage"), frame = stage.querySelector("iframe"), input = $("#name");
-let trade = "plumber";
-
-const address = t => `samples/${t}/` + (input.value.trim() ? "?name=" + encodeURIComponent(input.value.trim()) : "");
-
-function describe() {
-  $("#shown").textContent = input.value.trim() ? `${input.value.trim()}, sample website` : `Sample ${label[trade]} website`;
-  $("#open").href = address(trade);
-}
-function load() { stage.classList.add("loading"); frame.src = address(trade); describe(); }
-frame.addEventListener("load", () => stage.classList.remove("loading"));
-
-input.addEventListener("input", () => {
-  frame.contentWindow.postMessage({name: input.value}, location.origin);
-  describe();
-});
-$("#try").addEventListener("submit", e => e.preventDefault());
-$$("[data-trade]").forEach(b => b.addEventListener("click", () => {
-  if (trade === b.dataset.trade) return;
-  trade = b.dataset.trade;
-  $$("[data-trade]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  load();
-}));
-
-// Samples are drawn at a real screen size, then scaled to fit their frame.
-function fit(view, f, w, h) {
-  const k = view.clientWidth / w;
-  view.style.height = h * k + "px";
-  f.style.cssText = `width:${w}px;height:${h}px;transform:scale(${k})`;
-}
-const fitStage = () => innerWidth < 700 ? fit(stage, frame, 390, 640) : fit(stage, frame, 1280, 760);
-new ResizeObserver(fitStage).observe(stage);
-fitStage(); load();
-
-$$("[data-phone]").forEach(v => {
-  const f = Object.assign(document.createElement("iframe"), {title: `${label[v.dataset.phone]} sample on a phone`, loading: "lazy", src: `samples/${v.dataset.phone}/`});
-  v.append(f);
-  new ResizeObserver(() => fit(v, f, 390, 760)).observe(v);
-});
-
-const c = window.HEYMYSITE || {}, ways = [
-  c.whatsapp && ["Message us on WhatsApp", "https://wa.me/" + c.whatsapp],
-  c.email && ["Email " + c.email, "mailto:" + c.email],
-  c.instagram && ["Find us on Instagram", "https://instagram.com/" + c.instagram]
-].filter(Boolean);
-ways.forEach(([t, href]) => $("#ways").append(Object.assign(document.createElement("a"), {textContent: t, href})));
-if (!ways.length) $$("[data-contact]").forEach(e => e.hidden = true);
-</script>
+<script src="/config.js"></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Ninth Street Barbers</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Alfa Slab One";src:url(../fonts/alfa-slab-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Work Sans";src:url(../fonts/work-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#DCE8F2;color:#17233F;font-family:"Work Sans",sans-serif}
+h1,h2,h3,.b{font-family:"Alfa Slab One",serif;font-weight:400}
+.b{font-size:1.3rem}
+.g{display:grid;grid-template-columns:92px 1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:stretch;min-height:700px}
+.pole{border-radius:46px;background:repeating-linear-gradient(-45deg,#C4202F 0 34px,#fff 34px 68px,#1F4FA3 68px 102px,#fff 102px 136px);background-size:100% 192.33px;animation:up 5s linear infinite;box-shadow:inset 14px 0 18px #fff8,inset -14px 0 18px #0004;margin:0 0 0;border:solid #17233F;border-width:26px 0}
+@keyframes up{to{background-position:0 -192.33px}}
+.t{align-self:center;padding:40px 0}
+h1{font-size:clamp(2.5rem,5.1vw,4.8rem)}
+.t p{font-size:1.2rem;margin:22px 0 30px;max-width:34ch}
+.go{display:inline-block;background:#C4202F;color:#fff;font-weight:600;text-decoration:none;padding:18px 28px}
+.man{align-self:end;text-align:center;position:relative}
+.man svg{width:100%;height:auto;max-height:560px}
+.man label{font-weight:600;display:block}
+.ctl{background:#17233F;color:#fff;padding:18px 24px 10px}
+input[type=range]{accent-color:#F04A5A}
+.menu{background:#C4202F;color:#fff;padding:88px 0}
+.menu dl{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;margin-top:36px}
+.menu dl div{display:flex;align-items:baseline;gap:12px;font-size:1.35rem;padding:14px 0}
+.menu dl div::before{content:"";order:1;flex:1;border-bottom:4px dotted #ffffff80}.menu dd{order:2;font-family:"Alfa Slab One"}
+h2{font-size:clamp(1.9rem,4vw,3.4rem)}
+.wait{padding:92px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.wait table{width:100%;border-collapse:collapse;font-size:1.15rem}.wait td{padding:12px 0;border-bottom:2px solid #17233F}.wait td:last-child{text-align:right;font-weight:600}
+@media(max-width:860px){.g{grid-template-columns:34px 1fr;min-height:0;gap:22px}.man{grid-column:1/-1}.man svg{max-height:380px}.menu dl,.wait{grid-template-columns:1fr}.menu,.wait{padding:64px 0}}
+</style></head><body>
+<div class="w"><div class="nav"><span class="b" data-name>Ninth Street Barbers</span><a href="tel:+17185550136"><b>(718) 555-0136</b></a></div>
+<div class="g"><div class="pole" aria-hidden="true"></div><div class="t"><h1>A little off the top?</h1><p>Or all of it. Cuts, fades and hot towel shaves in <span data-city>Brooklyn</span>. Walk in, or call and we will hold a chair.</p><a class="go" href="tel:+17185550136">Hold a chair for me</a></div>
+<div class="man"><svg viewBox="0 0 440 480" aria-hidden="true"><path d="M40 480c0-86 70-112 180-112s180 26 180 112z" fill="#fff"/><path d="M40 480c0-86 70-112 180-112s180 26 180 112" fill="none" stroke="#17233F" stroke-width="6"/><path d="M176 320h88v64c-20 26-68 26-88 0z" fill="#C98E68"/><g id="hair" stroke="#2B1A12" stroke-linecap="round"></g><path d="M122 196c0-80 34-116 98-116s98 36 98 116c0 92-40 154-98 154s-98-62-98-154z" fill="#DDA47C"/><path d="M122 214c-20-10-30 8-24 30s20 34 32 28zM318 214c20-10 30 8 24 30s-20 34-32 28z" fill="#DDA47C"/><g id="fr" stroke="#2B1A12" stroke-linecap="round" fill="none"></g><g fill="#17233F"><circle cx="182" cy="222" r="7"/><circle cx="258" cy="222" r="7"/></g><path d="M164 200q18-12 36-2M240 198q18-10 36 2" stroke="#2B1A12" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M220 226l-8 40h16" stroke="#A9714C" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M178 284q42-22 84 0-8 16-42 6-34 10-42-6z" fill="#2B1A12"/><path d="M196 306q24 14 48 0" stroke="#8a4c35" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="ctl"><label for="len">How long? <output id="lo"></output></label><input id="len" type="range" min="0" max="8" value="6"></div></div></div></div>
+<section class="menu"><div class="w"><h2>On the wall</h2><dl><div><dt>Haircut</dt><dd>$32</dd></div><div><dt>Skin fade</dt><dd>$38</dd></div><div><dt>Beard trim</dt><dd>$18</dd></div><div><dt>Hot towel shave</dt><dd>$35</dd></div><div><dt>Cut and beard</dt><dd>$46</dd></div><div><dt>Kids under 12</dt><dd>$22</dd></div></dl></div></section>
+<section class="w wait"><div><h2>Three chairs, and a bench by the window</h2><p style="margin-top:18px;font-size:1.15rem">Mornings are quiet. Saturdays are not. Call ahead and we will tell you how long the bench is.</p></div><table><tr><td>Tuesday to Friday</td><td>9 to 7</td></tr><tr><td>Saturday</td><td>8 to 5</td></tr><tr><td>Sunday, Monday</td><td>Closed</td></tr></table></section>
+<script>
+const names=["Clean shaved","Guard 1, very short","Guard 2","Guard 3","Guard 4","Scissors, neat","Scissors, longer","Overdue","Call us today"];
+function draw(){const v=+len.value,L=v*9;lo.textContent=names[v];let a="",b="";
+for(let i=0;i<=46;i++){const t=Math.PI*(1.04-i/46*1.08),x=220+100*Math.cos(t),y=192-114*Math.sin(t),w=L*(.75+(i*7%5)*.1);if(v)a+=`<path d="M${x} ${y}q${Math.cos(t)*w*.5+w*.2} ${-Math.sin(t)*w} ${Math.cos(t)*w+w*.35} ${-Math.sin(t)*w*.8}" fill="none" stroke-width="${9+i%3*2}"/>`}
+if(v)for(let i=0;i<=24;i++){const x=134+i*7.2,h=6+L*.55*(1-Math.abs(i-9)/26)+(i%3)*3;b+=`<path d="M${x} ${124-Math.sin(i/24*Math.PI)*40}q${-4+i*.4} ${h*.5} ${4+v} ${h}" stroke-width="11"/>`}
+hair.innerHTML=a;fr.innerHTML=b}
+len.oninput=draw;draw();
+</script>
+<script src="../sample.js"></script>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Still Hour Spa</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Karla";src:url(../fonts/karla.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Marcellus";src:url(../fonts/marcellus.woff2) format("woff2");font-weight:400;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#EFDCD8;color:#3E3552;font-family:Karla,sans-serif}
+h1,h2,h3,.b{font-family:Marcellus,serif;font-weight:400}.b{font-size:1.5rem}
+.hero{background:linear-gradient(#57527A,#A883A0 52%,#EBB9A9);color:#fff;position:relative;min-height:800px;overflow:clip;display:flex;flex-direction:column}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative}
+.mid{flex:1;display:grid;place-items:center;text-align:center;position:relative;padding:20px 20px 60px}
+.br{width:min(430px,78vw);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;background:#ffffff24;position:relative}
+.br::before,.br::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ffffff1f;animation:br 9s ease-in-out infinite}
+.br::after{inset:12%;animation-delay:.25s}
+@keyframes br{0%,100%{transform:scale(.86)}45%,55%{transform:scale(1.32)}}
+.br span{font:400 clamp(2.4rem,5vw,4rem)/1 Marcellus;position:relative;z-index:1}
+.sub{max-width:40ch;margin-top:70px;font-size:1.2rem;position:relative}
+.go{display:inline-block;background:#fff;color:#3E3552;font-weight:600;text-decoration:none;padding:17px 34px;margin-top:24px}
+.time{padding:110px 0;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+h2{font-size:clamp(2.1rem,4.4vw,3.7rem)}
+.time label{display:block;font-size:1.15rem;margin-top:28px}input[type=range]{accent-color:#7A5C86}
+.card{border-left:1px solid #A883A0;padding:10px 0 10px clamp(24px,4vw,56px);min-height:270px}.card h3{font-size:2.1rem}.card p{margin:14px 0 20px;font-size:1.15rem}.card b{font:400 2.6rem Marcellus}
+.end{background:#3E3552;color:#F6E5E0;padding:90px 0}.end .w{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
+@media(max-width:760px){.time{grid-template-columns:1fr;gap:36px;padding:72px 0}.hero{min-height:720px}}
+</style></head><body>
+<div class="hero"><canvas id="cv" aria-hidden="true"></canvas><div class="w nav"><span class="b" data-name>Still Hour Spa</span><a href="tel:+16195550157">(619) 555-0157</a></div>
+<div class="mid"><h1 class="sr">Take one still hour</h1><div class="br"><span id="bt">Breathe in</span></div><div class="sub"><p>Massage, facials and quiet rooms in <span data-city>San Diego</span>. Leave the phone at the desk.</p><a class="go" href="tel:+16195550157">Reserve an hour</a></div></div></div>
+<section class="w time"><div><h2>How long can you be away?</h2><label for="mn"><output id="mo"></output> minutes</label><input id="mn" type="range" min="0" max="3" value="1"></div><div class="card" aria-live="polite"><h3 id="ct"></h3><p id="cp"></p><b id="cb"></b></div></section>
+<section class="end"><div class="w"><h2>Give someone a quiet afternoon</h2><a class="go" style="margin:0" href="tel:+16195550157">Ask about gift cards</a></div></section>
+<script>
+const M=[[30,"Neck and shoulders","For people who sit at a desk. You stay dressed.","$55"],[60,"Full massage","Slow or firm, you choose, with warm oil and a heated table.","$95"],[90,"Massage and facial","An hour for your back, then half an hour for your face.","$140"],[180,"The long afternoon","Steam room, full massage, facial, and tea by the window.","$245"]];
+const s=()=>{const m=M[mn.value];mo.textContent=m[0];ct.textContent=m[1];cp.textContent=m[2];cb.textContent=m[3]};mn.oninput=s;s();
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!calm){let i=0;setInterval(()=>bt.textContent=(i=!i)?"Breathe out":"Breathe in",4500);
+const x=cv.getContext("2d");let R=[],n=0;const add=(a,b)=>{if(R.length<26)R.push([a,b,0])};
+const size=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight};size();new ResizeObserver(size).observe(cv);
+let lx=0,ly=0;cv.parentNode.onpointermove=e=>{const r=cv.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;if(Math.hypot(a-lx,b-ly)>70){add(a,b);lx=a;ly=b}};
+(function f(){x.clearRect(0,0,cv.width,cv.height);if(n++%110===0)add(Math.random()*cv.width,cv.height*(.55+Math.random()*.4));R=R.filter(r=>r[2]<1);for(const r of R){r[2]+=.006;for(const k of [1,.62]){x.strokeStyle=`rgba(255,255,255,${(1-r[2])*.5})`;x.lineWidth=1.6;x.beginPath();x.ellipse(r[0],r[1],r[2]*190*k,r[2]*70*k,0,0,7);x.stroke()}}requestAnimationFrame(f)})()}
+</script>
+<script src="../sample.js"></script>
+</body></html>

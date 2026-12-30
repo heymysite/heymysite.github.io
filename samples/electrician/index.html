@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Brightline Electric</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 600;font-stretch:100%;font-display:swap}@font-face{font-family:"Unbounded";src:url(../fonts/unbounded.woff2) format("woff2");font-weight:500 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{--bg:#1D1647;--fg:#EDE9FF;--lamp:#4a4180;--card:#2A2160;background:var(--bg);color:var(--fg);font-family:"Instrument Sans",sans-serif;transition:background .35s,color .35s}
+body.on{--bg:#FFE57A;--fg:#1D1647;--lamp:#fff;--card:#FFF6CF}
+h1,h2,.b{font-family:Unbounded,sans-serif;font-weight:800}
+.hero{min-height:720px;position:relative;overflow:clip;display:flex;flex-direction:column}
+.g{display:grid;grid-template-columns:1.35fr 1fr;gap:32px;flex:1;align-items:center}
+h1{font-size:clamp(2.2rem,5.2vw,4.7rem);line-height:1.02}
+.g p{font-size:1.2rem;max-width:36ch;margin:24px 0 30px}
+.go{display:inline-block;background:var(--fg);color:var(--bg);font-weight:600;padding:17px 28px;border-radius:12px;text-decoration:none}
+.lamp{align-self:start;display:grid;justify-items:center;position:relative;z-index:1}
+.lamp svg{width:min(100%,360px);height:auto;overflow:visible;transform-origin:50% 0;animation:sw 5s ease-in-out infinite}
+@keyframes sw{50%{transform:rotate(3deg)}0%,100%{transform:rotate(-3deg)}}
+.glow{opacity:0;transition:opacity .3s}.on .glow{opacity:1}
+.sw{width:112px;height:176px;border-radius:18px;border:0;background:#fff;box-shadow:0 14px 30px #0005;padding:0;display:grid;place-items:center;margin-top:20px}
+.sw i{width:48px;height:92px;border-radius:9px;background:linear-gradient(#c9c6d8 50%,#efedf7 50%);box-shadow:inset 0 0 0 3px #b8b4cc;transition:transform .15s}.on .sw i{transform:scaleY(-1)}
+.lab{font-weight:600;margin-top:12px}
+.list{padding:90px 0;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.list h2{grid-column:1/-1;font-size:clamp(1.6rem,3.6vw,3rem);margin-bottom:20px}
+.list article{background:var(--card);border-radius:26px;padding:28px;grid-column:span 2;transition:background .35s}
+.list article:nth-of-type(1),.list article:nth-of-type(5){grid-column:span 4}
+.list h3{font:500 1.2rem/1.2 Unbounded;margin-bottom:10px}
+.end{padding:0 0 90px;display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between}
+@media(max-width:800px){.g{grid-template-columns:1fr}.lamp{order:-1;grid-template-columns:1.4fr 1fr;align-items:center}.lab{grid-column:1/-1}.sw{width:84px;height:132px}.list article,.list article:nth-of-type(n){grid-column:1/-1}.hero{padding-bottom:40px}}
+</style></head><body>
+<div class="hero"><div class="w" style="display:contents"></div><div class="w nav" style="flex:none"><span class="b" data-name>Brightline Electric</span><a href="tel:+18135550164">(813) 555-0164</a></div>
+<div class="w g"><div><h1>Lights out? Flip the switch.</h1><p>Licensed electricians in <span data-city>Tampa</span> for outlets, panels, fans and the breaker that keeps tripping.</p><a class="go" href="tel:+18135550164">Call an electrician</a></div>
+<div class="lamp"><svg viewBox="0 0 300 380" aria-hidden="true"><g class="glow"><circle cx="150" cy="290" r="210" fill="#fff" opacity=".28"/><circle cx="150" cy="290" r="130" fill="#fff" opacity=".45"/></g><path d="M150 0v170" stroke="currentColor" stroke-width="6"/><path d="M122 170h56v44h-56z" fill="currentColor"/><path d="M150 208c50 0 82 36 82 80 0 32-18 48-30 64H98c-12-16-30-32-30-64 0-44 32-80 82-80z" transform="rotate(180 150 290)" fill="var(--lamp)" style="transition:fill .3s"/><path d="M118 226l16 60 16-26 16 26 16-60" fill="none" stroke="#F08A00" stroke-width="6" stroke-linejoin="round"/></svg>
+<button class="sw" id="sw" aria-pressed="false" aria-label="Light switch"><i></i></button><span class="lab" id="lb">Try the switch</span></div></div></div>
+<section class="w list"><h2>What we fix</h2><article><h3>No power in part of the house</h3>We find the fault, make it safe and tell you what caused it. From $95.</article><article><h3>Outlets</h3>New, moved or replaced. From $85.</article><article><h3>Ceiling fans</h3>Yours or ours. From $140.</article><article><h3>Panels</h3>Old fuse boxes replaced with modern breakers.</article><article><h3>Car chargers</h3>A charger at home, on its own circuit, tested before we leave. From $450.</article></section>
+<section class="w end"><h2 style="font-size:clamp(1.5rem,3vw,2.4rem)">Smell burning? Call now.</h2><a class="go" href="tel:+18135550164">(813) 555-0164</a></section>
+<script>sw.onclick=()=>{const on=document.body.classList.toggle("on");sw.setAttribute("aria-pressed",on);lb.textContent=on?"There you go":"Try the switch"}</script>
+<script src="../sample.js"></script>
+</body></html>

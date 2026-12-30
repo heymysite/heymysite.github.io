@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Chalk and Needle Tailoring</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Italiana";src:url(../fonts/italiana.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Jost";src:url(../fonts/jost.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#D3A35E;color:#2A1B3D;font-family:Jost,sans-serif;font-size:19px}
+h1,h2,.b{font-family:Italiana,serif;font-weight:400}.b{font-size:1.7rem}
+.hero{overflow:clip}
+.g{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;min-height:740px}
+.t{align-self:center;padding-bottom:50px}
+h1{font-size:clamp(3.2rem,7.6vw,7.2rem);line-height:.96}
+.t p{font-size:1.2rem;margin:22px 0 30px;max-width:36ch}
+.go{display:inline-block;background:#2A1B3D;color:#fff;font-weight:600;text-decoration:none;padding:17px 32px}
+.leg{position:relative;align-self:stretch;display:grid;grid-template-columns:1fr 60px;gap:16px}
+.leg svg{width:100%;height:100%;min-height:520px}
+.leg input{writing-mode:vertical-lr;height:70%;width:44px;align-self:center;accent-color:#2A1B3D}
+#ht{position:absolute;left:0;bottom:34px;background:#fff;padding:8px 16px;font-weight:600}
+.sw{background:#2A1B3D;color:#F3E3CB;padding:100px 0;position:relative}.sw .w{display:grid;grid-template-columns:1fr 1.3fr;gap:64px}
+h2{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1}
+.sw li{display:grid;grid-template-columns:1fr auto;gap:20px;padding:17px 0;font-size:1.25rem;background:repeating-linear-gradient(90deg,#D3A35E 0 16px,transparent 16px 26px) 0 100%/100% 3px no-repeat}
+.end{padding:92px 0;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+@media(max-width:800px){.g{grid-template-columns:1fr;min-height:0}.t{padding:14px 0 0}.leg svg{height:480px;min-height:0}.sw .w,.end{grid-template-columns:1fr;gap:30px}.sw,.end{padding:64px 0}}
+</style></head><body>
+<div class="hero"><div class="w"><div class="nav"><span class="b" data-name>Chalk and Needle Tailoring</span><a href="tel:+12145550170"><b>(214) 555-0170</b></a></div><div class="g"><div class="t"><h1>Half an inch changes everything</h1><p>Hems, suits, dresses and repairs in <span data-city>Dallas</span>. Slide the hem and see where it should stop.</p><a class="go" href="tel:+12145550170">Bring it in</a></div>
+<div class="leg"><svg viewBox="0 0 460 740" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 706h460" stroke="#2A1B3D" stroke-width="4"/><g id="sh"></g><g id="tr"></g></svg><input id="hm" type="range" min="0" max="100" value="12" aria-label="Hem length"><span id="ht" aria-live="polite"></span></div></div></div></div>
+<section class="sw"><div class="w"><h2>What it costs to make it fit</h2><ul><li>Trouser hem <b>$18</b></li><li>Take in a waist <b>$25</b></li><li>Shorten sleeves <b>$32</b></li><li>New zipper <b>$22</b></li><li>Wedding dress, fitted <b>from $180</b></li><li>A suit made for you <b>from $650</b></li></ul></div></section>
+<section class="w end"><h2>Needed by Friday? Say so. We often can.</h2><a class="go" href="tel:+12145550170" style="justify-self:start">Call (214) 555-0170</a></section>
+<script>
+const shoe=x=>`<path d="M${x} 640h62v30q46 6 66 22 10 8 4 14H${x-4}q-6-34 4-66z" fill="#7A2E1F"/><path d="M${x+2} 560h56v84h-56z" fill="#C9473A"/><path d="M${x-4} 696h134" stroke="#2A1B3D" stroke-width="8"/>`;
+sh.innerHTML=shoe(112)+shoe(270);
+function up(){const v=+hm.value,y=696-v*1.5;const L=(a,b)=>`<path d="M${a} 0H${b}L${b-14} ${y}H${a+4}z" fill="#3B4A63"/><path d="M${(a+b)/2} 0L${(a+b)/2-4} ${y}" stroke="#2C384D" stroke-width="4"/>${[.2,.35,.65,.8].map(k=>`<path d="M${a+(b-a)*k} 0L${a+4+(b-a-18)*k} ${y}" stroke="#8FA0BC" stroke-width="1.4"/>`).join("")}<path d="M${a+4} ${y-16}H${b-14}" stroke="#fff" stroke-width="3" stroke-dasharray="11 7"/>`;
+tr.innerHTML=L(86,206)+L(244,364)+`<path d="M86 0H364V60L240 130 206 60z" fill="#3B4A63"/>`;ht.textContent=v<18?"Too long. It will drag.":v<32?"A soft break. Classic.":v<48?"Just touching. Clean.":v<72?"Cropped. Show the socks.":"Expecting a flood?"}
+hm.oninput=up;up();if(!matchMedia("(prefers-reduced-motion:reduce)").matches){let k=0;const t=setInterval(()=>{if(++k>28)return clearInterval(t);hm.value=12+k;up()},45);hm.addEventListener("pointerdown",()=>clearInterval(t))}
+</script>
+<script src="../sample.js"></script>
+</body></html>

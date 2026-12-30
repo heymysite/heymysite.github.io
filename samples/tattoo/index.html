@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Thorn and Swallow Tattoo</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Pirata One";src:url(../fonts/pirata-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Spectral";src:url(../fonts/spectral-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Spectral";src:url(../fonts/spectral-600.woff2) format("woff2");font-weight:600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#F0BFA2;color:#152340;font-family:Spectral,serif;font-size:20px}
+h1,h2,.b{font-family:"Pirata One",serif;font-weight:400}.b{font-size:1.9rem}
+.hero{text-align:center;padding-bottom:20px}
+h1{font-size:clamp(4rem,12vw,11rem);line-height:.82;padding-top:20px}
+.hero p{max-width:44ch;margin:22px auto 28px;font-size:1.25rem}
+.go{display:inline-block;background:#152340;color:#FBE4D6;font-weight:600;text-decoration:none;padding:16px 30px}
+.flash{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,48px);padding:64px 0 30px}
+.flash button{background:none;border:0;padding:0;text-align:center}
+.flash svg{width:100%;height:auto;overflow:visible;transition:rotate .4s}.flash button:hover svg{rotate:-3deg}
+.flash button:nth-child(even){translate:0 44px}
+.ln{fill:none;stroke:#152340;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.sh{fill:#B3202C;opacity:1;transition:opacity .8s}
+.go2 .ln{animation:ink 2.2s ease-in-out both}.go2 .sh{animation:fil 1s 1.7s both}
+@keyframes ink{from{stroke-dashoffset:1}}@keyframes fil{from{opacity:0}}
+.flash span{display:block;font:400 1.6rem "Pirata One"}
+.tap{text-align:center;padding:50px 0 90px}
+.how{background:#152340;color:#FBE4D6;padding:92px 0}.how .w{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
+h2{font-size:clamp(2.8rem,6vw,5.2rem);line-height:.9}
+.how dt{font-weight:600;font-size:1.35rem}.how dd{margin-bottom:26px;max-width:52ch}
+.end{padding:92px 0;text-align:center}
+@media(max-width:760px){.flash{grid-template-columns:1fr 1fr}.flash button:nth-child(even){translate:0 24px}.how .w{grid-template-columns:1fr}.how,.end{padding:64px 0}}
+</style></head><body>
+<div class="hero w"><div class="nav"><span class="b" data-name>Thorn and Swallow Tattoo</span><a href="tel:+15125550109"><b>(512) 555-0109</b></a></div><h1>You will wear it for life</h1><p>So we draw it with you first. Custom work, cover-ups and piercing in <span data-city>Austin</span>.</p><a class="go" href="tel:+15125550109">Talk to an artist</a></div>
+<div class="w"><div class="flash" id="fl"></div><p class="tap">Tap a design to watch it being drawn.</p></div>
+<section class="how"><div class="w"><h2>First time? Here is how it goes.</h2><dl><dt>We talk</dt><dd>Bring a photo, a word, or half an idea. It is free, and nobody rushes you.</dd><dt>We draw</dt><dd>You see it on paper, then as a stencil on your skin. We move it until it sits right.</dd><dt>We ink</dt><dd>New needles every time, opened in front of you.</dd><dt>You heal</dt><dd>You leave with care notes and a number to call. A free touch-up is included.</dd></dl></div></section>
+<section class="w end"><h2>Small pieces from $90.<br>Large ones by the hour, $150.</h2></section>
+<script>
+const D=[["Rose",`<path class="sh" d="M150 60c50 0 78 34 70 78-6 36-36 56-70 56s-64-20-70-56c-8-44 20-78 70-78z"/>`,["M150 118c-16 0-22 20-6 26 22 8 36-14 26-32-14-24-52-18-58 10-8 38 30 60 62 44 38-20 34-74-4-90-46-18-94 14-90 62 4 44 48 62 84 54 46-10 66-58 50-96","M150 194v170","M150 270c-24-34-60-34-82-22 14 30 50 40 82 22z","M150 316c22-34 56-36 80-26-12 32-46 44-80 26z","M68 248l70 18M230 290l-68 22"]],
+["Swallow",`<path class="sh" d="M128 196c10 34 40 46 66 36-10-26-34-44-66-36z"/>`,["M36 150c40-6 66 4 88 28 24-50 60-90 136-116-20 50-42 86-84 118 26 10 46 34 52 60 18 16 40 38 52 72-34-18-56-24-78-34-8 26-14 44-32 68 0-34-2-54-10-80-50-6-86-38-92-88z","M36 150l-16 10 24 4","M72 162a4 4 0 1 0 .1 0","M150 160c20-30 46-54 78-72M160 172c22-20 42-42 56-64","M190 254l34 24M178 262l10 34"]],
+["Dagger",`<path class="sh" d="M150 40c12 0 18 10 18 22s-6 20-18 20-18-8-18-20 6-22 18-22z"/>`,["M150 40c12 0 18 10 18 22s-6 20-18 20-18-8-18-20 6-22 18-22z","M138 82h24v56h-24z","M138 96l24 10M138 112l24 10","M82 138c20 14 40 16 68 16s48-2 68-16c4 20-8 34-28 36h-80c-20-2-32-16-28-36z","M122 174l6 140 22 56 22-56 6-140","M150 176v190"]],
+["Moth",`<path class="sh" d="M96 170a16 16 0 1 0 .1 0zM204 170a16 16 0 1 0 .1 0z"/>`,["M150 130c12 0 16 20 14 50s-4 90-14 120c-10-30-12-90-14-120s2-50 14-50z","M138 150C100 90 50 80 16 96c4 60 40 110 122 104M162 150c38-60 88-70 122-54-4 60-40 110-122 104","M136 204c-50 6-76 34-72 84 36 6 62-14 78-46M164 204c50 6 76 34 72 84-36 6-62-14-78-46","M146 130c-6-30-20-44-40-50M154 130c6-30 20-44 40-50","M40 112c20 34 50 56 92 66M260 112c-20 34-50 56-92 66"]]];
+fl.innerHTML=D.map(d=>`<button class="go2"><svg viewBox="0 0 300 390" aria-hidden="true">${d[1]}${d[2].map(p=>`<path class="ln" pathLength="1" d="${p}"/>`).join("")}</svg><span>${d[0]}</span></button>`).join("");
+fl.onclick=e=>{const b=e.target.closest("button");if(b){b.classList.remove("go2");b.offsetWidth;b.classList.add("go2")}};
+</script>
+<script src="../sample.js"></script>
+</body></html>

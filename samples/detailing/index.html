@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Tidewater Auto Detail</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Krona One";src:url(../fonts/krona-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#0B3A42;color:#E6F5F4;font-family:Manrope,sans-serif}
+h1,h2,.b{font-family:"Krona One",sans-serif;font-weight:400}
+.go{background:#FF5A4E;color:#25090A;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:99px;display:inline-block}
+.hero{overflow:clip;padding-bottom:36px}
+h1{font-size:clamp(2.1rem,5.6vw,5rem);padding:38px 0 14px;max-width:15ch}
+.hero p{max-width:44ch;font-size:1.15rem}
+.car{position:relative;margin-top:44px;z-index:0}.car::before{content:"";position:absolute;inset:-4% -50vw 17%;background:linear-gradient(#FF8F7A,#FFC9A8);z-index:-1}
+.car svg{width:100%;height:auto}
+.car .clean{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,42%))}
+.car::after{content:"";position:absolute;top:0;bottom:10%;left:var(--x,42%);width:4px;margin-left:-2px;background:#fff}
+.hero label{display:block;font-weight:700;margin-top:18px}
+input[type=range]{accent-color:#FF5A4E}
+.pk{padding:96px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.pk article{padding:0 34px;border-left:2px solid #2F6871}
+.pk .b{font-size:1.15rem}.pk strong{display:block;font:400 clamp(2.2rem,4.4vw,3.6rem)/1 "Krona One";margin:18px 0;color:#FFB9A0}
+.pk li{padding:7px 0}
+.end{background:#DDF3F2;color:#0B3A42;padding:84px 0}
+.end .w{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.end h2{font-size:clamp(1.6rem,3.4vw,2.8rem)}.end p{margin:16px 0 26px}
+@media(max-width:760px){.pk,.end .w{grid-template-columns:1fr;gap:44px}.pk article{padding:0 0 0 22px}}
+</style></head><body>
+<div class="hero"><div class="w"><div class="nav"><b class="b" data-name>Tidewater Auto Detail</b><a class="go" href="tel:+13055550127">Book a wash</a></div>
+<h1>Remember the day you bought it?</h1><p>We bring that shine back. Hand wash, polish and a clean interior, at your home or at our shop in <span data-city>Miami</span>.</p>
+<div class="car" id="car"><svg viewBox="0 0 1200 380" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#8b7d6d"/><stop offset="1" stop-color="#5f554b"/></linearGradient></defs><g id="c1"></g></svg>
+<svg class="clean" viewBox="0 0 1200 380" aria-hidden="true"><defs><linearGradient id="r" x2="0" y2="1"><stop stop-color="#1599A5"/><stop offset=".42" stop-color="#0A5C67"/><stop offset=".5" stop-color="#C8FBFF"/><stop offset=".55" stop-color="#0E7683"/><stop offset="1" stop-color="#053941"/></linearGradient></defs><g id="c2"></g></svg></div>
+<label for="s">Drag to wash it</label><input type="range" id="s" min="0" max="100" value="42"></div></div>
+<section class="w pk"><article><h2 class="b">Outside</h2><strong>$79</strong><ul><li>Hand wash and dry</li><li>Wheels and tires</li><li>Spray wax</li></ul></article><article><h2 class="b">Inside and out</h2><strong>$159</strong><ul><li>Everything outside</li><li>Seats and carpets shampooed</li><li>Glass, dash and doors</li></ul></article><article><h2 class="b">Full polish</h2><strong>$340</strong><ul><li>Everything above</li><li>Light scratches polished out</li><li>Coating that beads water</li></ul></article></section>
+<section class="end"><div class="w"><div><h2>No garage? No problem.</h2><p>We bring our own water and power. All we need is the car and the keys.</p><a class="go" href="tel:+13055550127">Call (305) 555-0127</a></div><p>Monday to Saturday, 8 am to 6 pm<br><span data-city>Miami</span> and 25 miles around</p></div></section>
+<script>
+const body=(f,dirt)=>`<ellipse cx="600" cy="352" rx="560" ry="14" fill="#05252b" opacity=".5"/><path d="M40 268c0-46 26-66 96-78l150-24C360 104 440 66 566 66h104c96 0 170 34 246 98l150 22c62 10 94 36 94 84v18c0 16-12 28-28 28H68c-16 0-28-12-28-28z" fill="url(#${f})"/><path d="M330 166c54-46 114-68 206-68h24v68zM592 98h70c74 0 126 22 184 68H592z" fill="${dirt?"#6f6a5f":"#D8FBFF"}"/><path d="M576 176v130M650 206h54M380 206h54" stroke="#0004" stroke-width="7" stroke-linecap="round"/><path d="M1090 214h58v26h-50z" fill="${dirt?"#b3a88b":"#fff"}"/><g fill="#101c1f"><circle cx="270" cy="296" r="70"/><circle cx="920" cy="296" r="70"/></g><g fill="${dirt?"#6b6257":"#EAF7F8"}"><circle cx="270" cy="296" r="40"/><circle cx="920" cy="296" r="40"/></g>`;
+c1.innerHTML=body("g",1)+Array.from({length:70},(_,i)=>`<circle cx="${70+(i*157)%1060}" cy="${180+(i*61)%120}" r="${2+i%6}" fill="#3f372e" opacity=".5"/>`).join("");
+c2.innerHTML=body("r",0)+`<path d="M700 40l10 26 26 10-26 10-10 26-10-26-26-10 26-10z" fill="#fff"/><path d="M1040 120l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#fff"/>`;
+s.oninput=()=>car.style.setProperty("--x",100-s.value+"%");s.value=62;s.oninput();
+</script>
+<script src="../sample.js"></script>
+</body></html>

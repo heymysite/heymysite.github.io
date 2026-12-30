@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heymysite.github.io/sitemap.xml

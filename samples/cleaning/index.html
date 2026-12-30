@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Lemon Corner Cleaning</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Baloo 2";src:url(../fonts/baloo-2.woff2) format("woff2");font-weight:600 800;font-display:swap}@font-face{font-family:"Nunito";src:url(../fonts/nunito.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#fff;color:#0D2A5B;font-family:Nunito,sans-serif}
+h1,h2,h3,.b{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1}
+.b{font-size:1.6rem}
+.go{display:inline-block;background:#0B5FFF;color:#fff;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:16px}
+.hero{padding-bottom:64px}
+.pane{position:relative;border-radius:34px;overflow:hidden;height:min(600px,74svh);min-height:480px;border:14px solid #0D2A5B}
+.pane svg{position:absolute;inset:0;width:100%;height:100%}
+.pane canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.say{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(20px,4vw,48px);background:#FFE45C;border-radius:26px;padding:clamp(22px,3vw,38px);max-width:520px;pointer-events:none}
+.say a{pointer-events:auto}
+h1{font-size:clamp(2.3rem,4.8vw,4.2rem)}.say p{margin:12px 0 20px}
+.hint{text-align:center;font-weight:700;margin-top:16px}
+.calc{background:#D8F1FF;padding:84px 0}.calc .w{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
+.box{background:#fff;border-radius:30px;padding:clamp(24px,4vw,44px)}
+.box label{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
+input[type=range]{accent-color:#0B5FFF}
+.sum{display:flex;justify-content:space-between;align-items:end;border-top:3px dashed #A9D9F2;margin-top:20px;padding-top:20px}.sum b{font:800 3.6rem/.8 "Baloo 2"}
+.do{padding:90px 0;columns:3;column-gap:44px}.do h3{font-size:1.5rem;margin-bottom:8px}.do div{break-inside:avoid;padding-bottom:34px}
+.end{padding-bottom:90px}
+@media(max-width:800px){.calc .w{grid-template-columns:1fr}.do{columns:1}.pane{border-width:8px;height:560px}.say{right:16px;left:16px;bottom:16px}}
+</style></head><body>
+<div class="hero w"><div class="nav"><span class="b" data-name>Lemon Corner Cleaning</span><a class="go" href="tel:+14015550173">Book a clean</a></div>
+<div class="pane" id="pane"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#BDE8FF" d="M0 0h1200v600H0z"/><circle cx="930" cy="150" r="78" fill="#FFD43B"/><path d="M0 400q300-120 620-20t580-40v260H0z" fill="#8FD27F"/><path d="M0 470q400-90 700 0t500-20v150H0z" fill="#5DB66A"/><g fill="#fff"><ellipse cx="300" cy="130" rx="90" ry="28"/><ellipse cx="360" cy="108" rx="60" ry="32"/><ellipse cx="640" cy="200" rx="80" ry="22"/></g><path d="M820 440h170v-110l-85-64-85 64z" fill="#fff"/><path d="M800 336l105-84 105 84-10 14-95-74-95 74z" fill="#E4572E"/><path d="M886 440v-62h38v62z" fill="#0B5FFF"/><path d="M1100 440v-90" stroke="#7a4a21" stroke-width="14"/><circle cx="1100" cy="320" r="56" fill="#3f9b52"/></svg><canvas id="cv"></canvas>
+<div class="say"><h1>You can see clearly now</h1><p>Homes and offices in <span data-city>Providence</span>, cleaned by the same person every time.</p><a class="go" href="tel:+14015550173">Call (401) 555-0173</a></div></div><p class="hint">Wipe the window with your mouse or finger</p></div>
+<section class="calc"><div class="w"><div><h2>What would yours cost?</h2><p style="margin-top:16px;font-size:1.15rem">Move the sliders for a starting price. We confirm it after a short call, before anyone picks up a mop.</p></div><div class="box"><label for="bd">Bedrooms <output id="bo"></output></label><input type="range" id="bd" min="1" max="6" value="2"><label for="ba">Bathrooms <output id="ao"></output></label><input type="range" id="ba" min="1" max="4" value="1"><div class="sum"><span>One visit, about</span><b id="tt"></b></div></div></div></section>
+<section class="w do"><div><h3>Kitchen</h3>Counters, sink, stove top, and the outside of every cabinet.</div><div><h3>Bathrooms</h3>Tiles, glass and taps, down to the corners.</div><div><h3>Floors</h3>Vacuumed, then mopped.</div><div><h3>Windows</h3>Inside on every visit. Outside when you ask.</div><div><h3>Moving out</h3>Empty homes cleaned from top to bottom, ready for the keys.</div><div><h3>Offices</h3>Evenings and weekends, while nobody is at a desk.</div></section>
+<script>
+const x=cv.getContext("2d");let W,H;
+function grime(){W=cv.width=pane.clientWidth;H=cv.height=pane.clientHeight;x.globalCompositeOperation="source-over";x.fillStyle="#a9b3a6ee";x.fillRect(0,0,W,H);for(let i=0;i<240;i++){x.fillStyle=i%2?"#8d947f55":"#c6ccbd55";x.beginPath();x.arc(i*197%W,i*131%H,6+i%30,0,7);x.fill()}x.globalCompositeOperation="destination-out"}
+const wipe=(a,b,r=W>700?62:40)=>{x.lineWidth=r*2;x.lineCap="round";x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()};
+let p;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointermove=e=>{const n=at(e);p&&wipe(p,n);p=n};cv.onpointerleave=()=>p=null;cv.onpointerdown=e=>p=at(e);
+function demo(){wipe([W*.55,H*.12],[W*.97,H*.2]);wipe([W*.62,H*.36],[W*.98,H*.42]);const P=[[.42,.2],[.95,.12],[.5,.4],[.97,.36],[.62,.6],[.98,.62]].map(([a,b])=>[a*W,b*H]);let t=0;(function f(){const i=t|0;if(i>4)return;const a=P[i],b=P[i+1],k=t-i,q=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];wipe(q,[q[0]+.5,q[1]]);t+=.04;requestAnimationFrame(f)})()}
+grime();demo();let lw=W;new ResizeObserver(()=>{if(Math.abs(pane.clientWidth-lw)>4){lw=pane.clientWidth;grime();demo()}}).observe(pane);
+const sum=()=>{bo.value=bd.value;ao.value=ba.value;tt.textContent="$"+(60+bd.value*25+ba.value*20)};bd.oninput=ba.oninput=sum;sum();
+</script>
+<script src="../sample.js"></script>
+</body></html>

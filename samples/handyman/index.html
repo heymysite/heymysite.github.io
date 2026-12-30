@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Saturday List Handyman</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi-hand.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Rubik";src:url(../fonts/rubik.woff2) format("woff2");font-weight:400 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css">
+<style>
+body{background:#0F4A45;color:#fff;font-family:Rubik,sans-serif}
+.hero{background:radial-gradient(circle at 14px 14px,#0a3430 5px,transparent 5.5px) 0 0/44px 44px;padding-bottom:90px}
+.b{font-weight:800;font-size:1.35rem}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;padding-top:36px}
+h1{font-size:clamp(2.7rem,6vw,5.4rem);font-weight:800;letter-spacing:-.03em;line-height:.96}
+.g p{font-size:1.2rem;margin:22px 0 28px;max-width:34ch}
+.go{display:inline-block;background:#FF7A2F;color:#2b1000;font-weight:800;text-decoration:none;padding:18px 28px;border-radius:8px}
+.tools{margin-top:46px;width:100%;max-width:440px;height:auto}.tools g{transform-box:fill-box;transform-origin:50% 0;transition:transform .5s}.tools g:hover{transform:rotate(9deg)}
+.note{background:#FFF7C9;color:#24324a;padding:34px 30px 28px;rotate:1.6deg;box-shadow:0 24px 40px #0005;font-family:"Gochi Hand",cursive;font-size:1.65rem;position:relative}
+.note::before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#FF7A2F;left:50%;top:-10px;box-shadow:0 5px 6px #0004}
+.note h2{font-weight:400;font-size:2.3rem;margin-bottom:10px}
+.note label{display:flex;gap:14px;align-items:center;min-height:52px;border-bottom:2px solid #c9d8ee;cursor:pointer;line-height:1.1}
+.note input{appearance:none;width:28px;height:28px;border:3px solid #24324a;border-radius:6px;flex:none;margin:0;cursor:pointer}.note input:checked{background:linear-gradient(45deg,transparent 45%,#FF5A1F 45% 58%,transparent 58%),linear-gradient(-45deg,transparent 45%,#FF5A1F 45% 58%,transparent 58%)}
+.note span{margin-left:auto;color:#5d6b84;white-space:nowrap}.note input:checked~i{text-decoration:line-through}.note i{font-style:normal}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}.tot b{font-weight:400;font-size:2.6rem;color:#C93A00}
+.how{background:#fff;color:#123;padding:90px 0}.how .w{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.how h3{font-weight:800;font-size:1.6rem;margin-bottom:10px}
+@media(max-width:800px){.g,.how .w{grid-template-columns:1fr}.tools{display:none}.hero{padding-bottom:64px}.note{font-size:1.45rem;padding:30px 20px}}
+</style></head><body>
+<div class="hero"><div class="w"><div class="nav"><span class="b" data-name>Saturday List Handyman</span><a href="tel:+18175550151"><b>(817) 555-0151</b></a></div>
+<div class="g"><div><h1>Get your Saturday back</h1><p>Give us the list on the fridge. We do all of it in one visit, anywhere in <span data-city>Fort Worth</span>.</p><a class="go" href="tel:+18175550151">Send us your list</a>
+<svg class="tools" viewBox="0 0 440 230" aria-hidden="true"><g><path d="M40 20h22v150a11 11 0 0 1-22 0z" fill="#E9A35B"/><path d="M8 14h70c16 0 24 10 24 26H8z" fill="#C7D2D6"/></g><g><path d="M160 90h26v90a13 13 0 0 1-26 0z" fill="#FF7A2F"/><path d="M168 12h10v80h-10z" fill="#C7D2D6"/></g><g><path d="M262 60a34 34 0 1 1 46 0v118a23 23 0 0 1-46 0z" fill="#C7D2D6"/><path d="M272 6h26v36h-26z" fill="#0F4A45"/><circle cx="285" cy="178" r="9" fill="#0F4A45"/></g><g><path d="M366 14h54l-6 190h-42z" fill="#FFD84D"/><path d="M372 44h20M374 74h12M374 104h20M375 134h12M376 164h20" stroke="#463300" stroke-width="4"/></g></svg></div>
+<form class="note" id="f"><h2>Things to do</h2></form></div></div></div>
+<section class="how"><div class="w"><div><h3>One person, one visit</h3>You explain it once. The same person comes and does it.</div><div><h3>By the hour</h3>$65 an hour, plus parts at the price we pay.</div><div><h3>We bring the ladder</h3>And the drill, the screws and a dust sheet.</div></div></section>
+<script>
+const J=[["Hang the shelves",1,1],["Fix the dripping tap",1,0],["Put the bed together",2,1],["Door that won’t close",1,0],["Mount the TV",1.5,0],["Patch the hole in the wall",1.5,0]];
+f.insertAdjacentHTML("beforeend",J.map(j=>`<label><input type="checkbox" value="${j[1]}" ${j[2]?"checked":""}><i>${j[0]}</i><span>${j[1]} h</span></label>`).join("")+`<div class="tot"><em style="font-style:normal" id="hr"></em><b id="pr"></b></div>`);
+const s=()=>{const h=[...f.querySelectorAll(":checked")].reduce((a,b)=>a+ +b.value,0);hr.textContent="About "+h+" hours";pr.textContent="$"+h*65};f.onchange=s;s();
+</script>
+<script src="../sample.js"></script>
+</body></html>

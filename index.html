@@ -183,7 +183,7 @@ $$("[data-phone]").forEach(v => {
 
 const c = window.HEYMYSITE || {}, ways = [
   c.whatsapp && ["Message us on WhatsApp", "https://wa.me/" + c.whatsapp],
-  c.email && ["Email us", "mailto:" + c.email],
+  c.email && ["Email " + c.email, "mailto:" + c.email],
   c.instagram && ["Find us on Instagram", "https://instagram.com/" + c.instagram]
 ].filter(Boolean);
 ways.forEach(([t, href]) => $("#ways").append(Object.assign(document.createElement("a"), {textContent: t, href})));

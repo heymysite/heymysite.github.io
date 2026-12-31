@@ -79,14 +79,14 @@ if (hero) {
 
   /* The things. Each one hangs on a spring at its own place around the window. */
   // x and y: place on the shop, w: size, all in hundredths of its width and height; d: how near it is.
-  const far = [[73, 76, 25, 1], [21, 88, 16, 1.3], [7, 47, 13, .8], [22, 3, 13, .5], [82, 5, 15, .6], [92, 41, 12, .9], [52, 90, 11, 1.2], [51, -3, 11, .4]];
-  const slim = [[50, 84, 19, 1], [17, 87, 15, 1.3], [12, 53, 10, .8], [14, 8, 11, .5], [58, 9, 12, .6], [62, 55, 10, .9], [33, 93, 9, 1.2]];
+  const far = [[89, 84, 16, 1], [12, 91, 11.5, 1.3], [6, 47, 9, .8], [20, 4, 9, .5], [83, 6, 10.5, .6], [95, 44, 9, .9], [67, 93, 8, 1.2], [50, 0, 8, .4]];
+  const slim = [[84, 86, 21, 1], [15, 90, 17, 1.3], [7, 56, 12, .8], [14, 5, 13, .5], [86, 7, 14, .6], [93, 50, 11, .9], [62, 95, 10, 1.2]];
   let things = [], W = 0, H = 0, run = 0, before = 0;
   const mouse = {x: -9999, y: -9999}, tilt = {x: 0, y: 0};
   const measure = () => { W = box.clientWidth; H = box.clientHeight; };
   const at = (o, i) => { const [x, y, w, d] = o.place; o.d = d; o.w = W * w / 100; o.hx = W * x / 100; o.hy = H * y / 100; };
   const draw = o => { o.el.style.transform = `translate(${(o.x - o.w / 2).toFixed(1)}px,${(o.y - o.w / 2).toFixed(1)}px) rotate(${o.r.toFixed(2)}deg) scale(${Math.max(0, o.s).toFixed(3)})`; };
-  const door = () => [W * .3645, H * .523];
+  const door = () => [W * .5, H * .57];
   function frame(now) {
     const dt = Math.min(.032, (now - before) / 1000 || .016); before = now;
     const [cx, cy] = door();

@@ -1,0 +1,6 @@
+/* Shared by the Iron Avenue pages: black rubber, chalk and one orange. */
+:root{--or:#FF5A14;--bk:#0B0B0C;--wh:#F3F1EC;--nav-bg:#ffffff1f;--nav-ink:#F3F1EC;--nav-on:#FF5A14;--nav-on-ink:#0B0B0C;--nav-r:0px}
+body{background:var(--bk);color:var(--wh);font-family:Archivo,sans-serif;font-size:18px}
+h1,h2,h3,.b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase}.b{font-size:1.6rem}
+.go{display:inline-block;background:var(--or);color:#0B0B0C;font-weight:700;text-decoration:none;padding:18px 30px;border:0}.go:hover{background:var(--wh)}
+@media(max-width:900px){.links{background:#1b1b1d}}

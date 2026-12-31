@@ -5,33 +5,28 @@
 <title>Alder and Finch Law</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Libre Caslon Display";src:url(../fonts/libre-caslon-display.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Libre Franklin";src:url(../fonts/libre-franklin.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="law.css">
 <style>
-body{background:#E4E9EF;color:#14284B;font-family:"Libre Franklin",sans-serif}
-h1,h2,.b{font-family:"Libre Caslon Display",serif;font-weight:400}.b{font-size:1.7rem}
-.hero{padding-bottom:96px}
-h1{font-size:clamp(3.2rem,9vw,8.6rem);line-height:.92;padding:54px 0 40px;letter-spacing:-.02em}
-.q{display:grid;grid-template-columns:1fr 1.25fr;background:#14284B;color:#fff}
-.q ul{padding:clamp(20px,3vw,44px)}.q li button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #45587c;padding:20px 0;font-size:1.2rem;transition:padding .3s}
-.q button[aria-pressed=true]{padding-left:18px;box-shadow:inset 5px 0 0 #E0B252;color:#FBE7B8}
-.a{background:#E0B252;color:#14284B;padding:clamp(28px,4.6vw,68px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:430px}
-.a h2{font-size:clamp(2rem,3.6vw,3.3rem)}.a p{font-size:1.15rem;margin-top:16px;max-width:46ch}
-.go{display:inline-block;background:#14284B;color:#fff;font-weight:600;text-decoration:none;padding:18px 30px;align-self:start}
-.fee{background:#fff;padding:104px 0}.fee .w{display:grid;grid-template-columns:1fr 1fr;gap:72px}.fee h2,.end h2{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1}
-.fee dt{font-weight:600;font-size:1.2rem}.fee dd{margin:4px 0 26px;max-width:48ch}
-.end{padding:92px 0;display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:space-between}
-small{display:block;padding-bottom:36px;font-size:1rem}
-@media(max-width:800px){.q,.fee .w{grid-template-columns:1fr;gap:0}.fee .w{gap:32px}.fee,.end{padding:64px 0}.a{min-height:380px}h1{padding:28px 0}}
+.story{height:480vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}.stage canvas,.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}.stage>.w{position:relative;z-index:4}
+.say{position:absolute!important;left:0;right:0;margin-inline:auto;bottom:clamp(30px,10vh,100px)}.say>div{position:absolute;left:0;bottom:0;width:min(44%,540px);opacity:0;visibility:hidden;transition:opacity .9s}.say .on{opacity:1;visibility:visible}.say h1,.say h2{font-size:clamp(3rem,6.6vw,6.4rem);line-height:.98}.say p{font-size:1.2rem;line-height:1.5;margin:18px 0 26px;max-width:32ch}
+.calm .story{height:auto}.calm .stage{position:relative}
+.wy{padding:110px 0}.wy .w{display:grid;grid-template-columns:1fr 1.1fr;gap:40px 90px}.wy h2{font-size:clamp(2.6rem,5.2vw,4.8rem);line-height:1}.wy dt{font:400 1.9rem/1.15 "Libre Caslon Display"}.wy dd{margin:6px 0 30px;opacity:.86;max-width:44ch}
+.fi{position:relative;min-height:92vh;display:flex;align-items:end;background:url(img/finches.webp) 60% 40%/cover}.fi .w{padding:60px 0;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}.fi h2{font-size:clamp(2.8rem,6.4vw,6rem);line-height:.98}
+@media(max-width:820px){.stage::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,#120b07 62%)}.say{bottom:26px}.say>div{width:100%}.say h1,.say h2{font-size:3rem}.say p{margin:10px 0 18px;font-size:1.08rem}.wy{padding:64px 0}.wy .w{grid-template-columns:1fr}.fi{min-height:78vh;background-position:70% 20%}.fi::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0000,#120b07)}.fi .w{position:relative}}
 </style></head><body>
-<div class="hero w"><div class="nav"><span class="b" data-name>Alder and Finch Law</span><a href="tel:+12125550160"><b>(212) 555-0160</b></a></div><h1>Tell us what happened</h1>
-<div class="q"><ul id="ql"></ul><div class="a"><div aria-live="polite"><h2 id="ah"></h2><p id="ap"></p></div><a class="go" href="tel:+12125550160">Talk to a lawyer, free for 20 minutes</a></div></div></div>
-<section class="fee"><div class="w"><h2>You will know the cost before we start</h2><dl><dt>The first call is free</dt><dd>Twenty minutes. We tell you if you need a lawyer, and if you don’t.</dd><dt>A fixed price when we can</dt><dd>Wills, contracts and simple filings have one price, in writing.</dd><dt>We answer in plain words</dt><dd>In English and Spanish, within one working day.</dd></dl></div></section>
-<section class="w end"><h2>Two lawyers.<br>One office in <span data-city>Manhattan</span>.</h2><a class="go" style="align-self:center" href="tel:+12125550160">Call (212) 555-0160</a></section>
-<div class="w"><small>This page gives general information. It is not legal advice.</small></div>
+<div class="story" id="story"><div class="stage" id="stage"><img src="img/s1.webp" width="1536" height="1024" alt="An oil painting of a desk with a green lamp, an open book and brass scales"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Alder and Finch Law</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="matters.html">What we do</a><a data-p href="fees.html">Fees</a><a data-p href="office.html">The office</a></nav></div></div><div class="w say" id="say"><div class="on"><h1>Tell us what happened</h1><p>Two lawyers in <span data-city>Manhattan</span>. We listen first.</p><a class="go" href="tel:+12125550160">Talk to a lawyer</a></div><div><h2>We stay up with it</h2><p>We read all of it, including the part in small print on page nineteen.</p></div><div><h2>You sleep</h2><p>In the morning there is one page, in plain words: what it means, what to do, what it costs.</p><a class="go" data-p href="matters.html">What we do</a></div></div></div></div>
+<main><section class="wy"><div class="w"><h2>You will know the cost before we start</h2><dl><dt>The first call is free</dt><dd>Twenty minutes. We tell you if you need a lawyer, and if you don’t.</dd><dt>A fixed price when we can</dt><dd>Wills, contracts and simple filings have one price, in writing.</dd><dt>We answer in plain words</dt><dd>In English and Spanish, within one working day.</dd></dl></div></section>
+<section class="fi"><div class="w"><h2>One Alder,<br>one Finch</h2><a class="go" href="tel:+12125550160">Call (212) 555-0160</a></div></section><div class="w"><small class="small">This page gives general information. It is not legal advice.</small></div></main>
+<footer class="w foot"><span><b data-name>Alder and Finch Law</b>, <span data-city>Manhattan</span></span><a href="tel:+12125550160">(212) 555-0160</a></footer>
+<script src="../site.js"></script>
 <script>
-const Q=[["I was hurt in an accident","Write it down while you remember it","Keep photos, bills and names. Do not sign anything from an insurance company before you have spoken with someone on your side."],["We are separating","Start with the children and the house","Those two questions shape the rest. We help you agree where you can, and stand up for you where you can’t."],["I need help with a visa or green card","Bring every letter you have received","Dates matter here. We check yours first, then explain the options you have."],["I was arrested","Ask for a lawyer, then stay quiet","You can be polite and still say nothing. Call us, or have your family call us, at any hour."],["I want to write a will","One hour now saves your family months","Tell us who and what matters to you. We turn it into a document that holds."]];
-ql.innerHTML=Q.map((q,i)=>`<li><button data-i="${i}">${q[0]}</button></li>`).join("");
-const set=i=>{ah.textContent=Q[i][1];ap.textContent=Q[i][2];ql.querySelectorAll("button").forEach((b,n)=>b.setAttribute("aria-pressed",n==i))};ql.onclick=e=>e.target.dataset.i&&set(e.target.dataset.i);set(0);
+// Night, lamp, morning. The light travels outward from the bulb, and later in from the window.
+const F=`uniform float p,t,m;void main(){float a=r.x/r.y;vec2 q=u;if(a>1.5)q.y=(u.y-.5)*1.5/a+.5+.04;else q.x=(u.x-.5)*a/1.5+m;q=(q-vec2(.5,.45))*(.965-.02*p)+vec2(.5,.45);q.y=clamp(q.y,.002,.998);vec3 o;vec2 L=vec2(.485,.40);float d=length((q-L)*vec2(1.5,1.));float br=(n(q*vec2(60.,34.))-.5)*.10+(n(q*9.)-.5)*.14;
+if(p<1.4){float on=smoothstep(.42,.46,p);float fk=on*(p<.62?step(.35,n(vec2(t*17.,3.))):1.);float R=clamp((p-.42)/.75,0.,1.)*1.9;float w=fk*smoothstep(R,R-.42,d+br);vec3 A0=texture2D(A,q).rgb,B0=texture2D(B,q).rgb;o=mix(A0*.92,B0*(.97+.03*sin(t*7.+n(vec2(t*3.,1.))*6.)),w);o+=fk*vec3(1.,.72,.32)*exp(-d*d*(p<.62?120.:260.))*.25*(1.-smoothstep(.7,1.2,p));}
+else{vec2 W=vec2(.93,.13);float dw=length((q-W)*vec2(1.5,1.));float R=clamp((p-1.55)/.8,0.,1.)*2.1;float w=smoothstep(R,R-.6,dw+br);o=mix(texture2D(A,q).rgb,texture2D(B,q).rgb*1.12,w);float ray=smoothstep(.35,.7,n(vec2(atan(q.y-W.y,W.x-q.x)*9.,t*.12)))*exp(-dw*1.5);o+=w*ray*vec3(.20,.15,.09);}
+float mo=0.;for(int i=0;i<3;i++){float k=float(i)+1.;vec2 g=q*vec2(1.5,1.)*(9.+k*5.)+vec2(t*.10*k,-t*.16+k*3.);vec2 c=floor(g);vec2 f=fract(g)-vec2(h(c),h(c+3.));mo+=smoothstep(.05,.0,length(f))*step(.72,h(c+9.));}o+=mo*vec3(.55,.42,.22)*exp(-d*4.)*smoothstep(.7,1.2,p)*(p<1.5?1.:.5);gl_FragColor=vec4(o,1.);}`;
+const T=[...say.children],plain=()=>{document.documentElement.classList.add("calm");cv.remove()};
+if(calm)plain();else paintStage(cv,["img/s0.webp","img/s1.webp","img/s2.webp"],F,["p","t","m"]).then(d=>{if(!d)throw 0;pinned(story,stage,2.7,(p,t)=>{const b=p<1.4?0:1;d(b,b+1,{p,t:t%600,m:.58});const n=p<.6?0:p<1.75?1:2;T.forEach((e,i)=>e.classList.toggle("on",i===n))})}).catch(plain);
 </script>
 <script src="../sample.js"></script>
 </body></html>

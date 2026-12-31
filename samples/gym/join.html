@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Iron Avenue Gym</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Anton";src:url(../fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="gym.css">
+<style>
+.hd{padding:20px 0 40px}h1{font-size:clamp(3.6rem,11vw,10.4rem);line-height:.9}
+.rl{position:relative;height:clamp(420px,58vw,760px);overflow:clip;border-top:14px solid #1d1d1f}.rl+.rl{border-top:0}.rl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:#1d1d1f}.rl img{position:absolute;bottom:14px;height:calc(100% - 60px);width:auto;left:0;will-change:transform}.rl div{position:absolute;top:50%;translate:0 -50%;left:max(5vw,calc(50vw - 620px));width:min(90vw,520px)}.rl:nth-child(even) div{left:auto;right:max(5vw,calc(50vw - 620px))}.rl h2{font-size:1.9rem}.rl b{font:400 clamp(6rem,15vw,13rem)/.9 Anton;display:block;margin:6px 0 10px}.rl p{font-size:1.15rem;margin-bottom:20px;max-width:32ch}
+.rl.o{background:var(--or);color:var(--bk)}.rl.o .go{background:var(--bk);color:var(--wh)}
+.fl{position:relative}.fl img{display:block;width:100%;height:min(80vh,56vw);min-height:420px;object-fit:cover}.fl div{position:absolute;inset:auto 0 clamp(24px,6vh,60px)}.fl .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}.fl h2{font-size:clamp(2.6rem,6vw,5.4rem);line-height:.95}
+@media(max-width:820px){.rl{height:600px}.rl img{height:300px;bottom:14px}.rl div,.rl:nth-child(even) div{top:30px;translate:0 0;left:5vw;right:5vw}.fl div{position:static;padding:30px 0}.fl .w{width:90vw;margin:auto}}
+</style></head><body>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Iron Avenue Gym</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="load.html">Load the bar</a><a data-p href="classes.html">Classes</a><a data-p href="join.html" aria-current=page>Join</a></nav></div><div class="hd"><h1>Three ways in</h1></div></div>
+<main><div><section class="rl"><img src="img/p45.webp" alt="" data-d="1"><div><h2>Every day</h2><b>$39</b><p>a month. Open 5 am to 11 pm, all equipment, all classes. Leave when you like.</p><a class="go" href="tel:+16025550138">Start a free week</a></div></section><section class="rl o"><img src="img/p45.webp" alt="" data-d="-1"><div><h2>With a coach</h2><b>$120</b><p>a month. Four private sessions and a plan you can read without a dictionary.</p><a class="go" href="tel:+16025550138">Meet a coach</a></div></section><section class="rl"><img src="img/p55.webp" alt="" data-d="1"><div><h2>One day</h2><b>$12</b><p>Try it. No card, no contract, no sad emails after.</p><a class="go" href="tel:+16025550138">Come today</a></div></section></div>
+<section class="fl"><img src="img/loaded.webp" width="1536" height="1024" alt="A barbell with orange plates in a cloud of chalk" loading="lazy"><div><div class="w" style="position:static"><h2>1410 Iron Avenue,<br><span data-city>Phoenix</span></h2><a class="go" href="tel:+16025550138">(602) 555-0138</a></div></div></section></main>
+<footer class="w foot"><span><b data-name>Iron Avenue Gym</b>, <span data-city>Phoenix</span></span><a href="tel:+16025550138">(602) 555-0138</a></footer>
+<script src="../site.js"></script>
+<script>
+// Plates roll at exactly the speed their size allows.
+const R=[...document.querySelectorAll(".rl img")];const f=()=>{R.forEach(e=>{const b=e.parentNode.getBoundingClientRect(),W=innerWidth,w=e.offsetWidth,d=+e.dataset.d,k=calm?.5:clamp((innerHeight-b.top)/(innerHeight+b.height),0,1),m=W<=820,to=m?.5*(W-w):d>0?W*.72-w/2:W*.25-w/2,x=to+d*Math.max(0,.46-k)*W*1.7;e.style.transform=`translateX(${x}px) rotate(${x/(w*Math.PI)*360}deg)`})};let q=0;addEventListener("scroll",()=>{q||=requestAnimationFrame(()=>{q=0;f()})},{passive:true});addEventListener("resize",f);addEventListener("load",f);f();
+</script>
+<script src="../sample.js"></script>
+</body></html>

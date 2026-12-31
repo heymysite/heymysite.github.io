@@ -1,0 +1,7 @@
+/* Shared by the Alder and Finch pages: an oil painting, one lamp. */
+:root{--um:#120B07;--iv:#F1E7D3;--go:#D2A654;--gn:#1D4A39;--nav-bg:#120b07a6;--nav-ink:#F1E7D3;--nav-on:#D2A654;--nav-on-ink:#120B07;--nav-r:2px}
+body{background:var(--um);color:var(--iv);font-family:"Libre Franklin",sans-serif;font-size:18px}
+h1,h2,h3,.b{font-family:"Libre Caslon Display",serif;font-weight:400}.b{font-size:1.65rem}
+.go{display:inline-block;background:var(--go);color:#1a1006;font-weight:600;text-decoration:none;padding:17px 28px;border:0;border-radius:2px}.go:hover{background:var(--iv)}
+@media(max-width:900px){.links{background:#241810}.nav>.menu{background:var(--iv);color:var(--um)}}
+.small{display:block;opacity:.75;font-size:.9rem;padding:0 0 30px}

@@ -1,66 +1,14 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, wide = matchMedia("(min-width:901px)");
+if (calm) document.documentElement.classList.add("calm");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t * t * (3 - 2 * t);
 const store = {get: k => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} }};
-
-/* ---------- Trades ---------- */
-const hair = () => {
-  const c = ["#3B1638", "#6B2A4F", "#C4506B", "#E9A13B", "#F3C27A"], n = 34;
-  return `<svg viewBox="0 0 320 386" preserveAspectRatio="xMaxYMid slice" fill="none">` + Array.from({length: n}, (_, i) => {
-    const t = i / (n - 1), a = 96 + t * 200;
-    return `<path d="M${a + 40} -10C${a + 110 - 50 * t} 100 ${a - 110 + 30 * t} 170 ${a - 10} 245S${a + 70 - 90 * t} 350 ${a - 90 + 60 * t} 400" stroke="${c[Math.min(4, Math.floor((t * .92 + (i % 3) * .04) * 5))]}" stroke-width="${3 + i * 7 % 4}"/>`;
-  }).join("") + "</svg>";
-};
-const pipe = `<svg viewBox="60 0 400 482" preserveAspectRatio="xMidYMid slice" fill="none"><path d="M150-20V190Q150 230 190 230H340Q380 230 380 270V600" stroke="#7F3A18" stroke-width="58"/><path d="M150-20V190Q150 230 190 230H340Q380 230 380 270V600" stroke="#B4592B" stroke-width="46"/><path d="M136-20V192M196 217H338M367 272V600" stroke="#EBA57B" stroke-width="7" stroke-linecap="round"/><g fill="#8E4520"><rect x="112" y="150" width="76" height="26" rx="5"/><rect x="186" y="192" width="26" height="76" rx="5"/><rect x="318" y="192" width="26" height="76" rx="5"/><rect x="342" y="270" width="76" height="26" rx="5"/></g><g transform="translate(265 230)"><rect x="-34" y="-37" width="68" height="74" rx="9" fill="#C9D3DA"/><rect x="-9" y="-84" width="18" height="50" fill="#93A3AF"/><rect x="-70" y="-104" width="140" height="28" rx="14" fill="#123A63"/></g></svg>`;
-const car = `<svg viewBox="0 -305 760 917" preserveAspectRatio="xMidYMid meet"><path d="M40 190c0-34 14-46 52-52l92-14c42-42 82-66 150-66h84c62 0 102 26 146 68l84 14c40 8 58 24 58 56v14c0 10-8 18-18 18H58c-10 0-18-8-18-18z" fill="#C8321F"/><path d="M222 124c30-28 62-42 112-42h18v42zM374 82h42c44 0 74 14 106 42H374z" fill="#E9EAE6"/><path d="M362 130v90M414 150h34M250 150h34" stroke="#8E1F12" stroke-width="6" stroke-linecap="round"/><path d="M674 156h28v20h-22z" fill="#FFF3C4"/><g fill="#2C3033"><circle cx="186" cy="226" r="52"/><circle cx="566" cy="226" r="52"/></g><g fill="#E9EAE6"><circle cx="186" cy="226" r="25"/><circle cx="566" cy="226" r="25"/></g></svg>`;
-const trades = {
-  plumber: {word: "plumbing", work: "home repair", name: "Harbor Street Plumbing", demo: "Miller Plumbing", face: "700 1em BarlowSC,sans-serif", hs: "5em", bg: "#E3EEF6", bar: "#fff", ink: "#123A63", accent: "#B4592B", on: "#fff", round: ".4em", head: ["Water where it", "shouldn’t be?"], btn: "Call (401) 555-0142", hours: "Open today until 6 pm", price: [["Leaking pipe", "from $120"], ["Blocked drain", "from $140"], ["Water heater", "from $180"]], art: pipe},
-  salon: {word: "hair salon", work: "hair and beauty", name: "Juniper Hair Room", demo: "Rosa’s Hair Room", face: "400 1em Yeseva,serif", hs: "5em", bg: "#E8DDF0", bar: "#E8DDF0", ink: "#3B1638", accent: "#3B1638", on: "#fff", round: "9em", head: ["Hair that still", "looks good in", "week six"], btn: "Book a visit", hours: "Open today until 7 pm", price: [["Cut and finish", "$65"], ["Root color", "$95"], ["Blow-dry", "$45"]], art: hair()},
-  auto: {word: "auto repair", work: "auto repair", name: "Northside Auto Repair", demo: "Eastside Auto", face: "800 1em SairaXC,sans-serif", hs: "7.8em", bg: "#FFC61A", bar: "#FFC61A", ink: "#2C3033", accent: "#2C3033", on: "#fff", round: ".25em", head: ["What’s that", "noise?"], btn: "Call the shop", hours: "Open today until 6 pm", price: [["Brake pads", "from $150"], ["Oil and filter", "from $75"], ["Warning light", "$60"]], art: car}
-};
-// Every sample: group, kind of business, name. The drawn scene knows three of them; the rest borrow the nearest.
-const samples = {"barber":["beauty","Barber shop","Ninth Street Barbers"],"nails":["beauty","Nail salon","Pinky Promise Nails"],"tacos":["food","Mexican restaurant","Taqueria La Esquina"],"electrician":["home","Electrician","Brightline Electric"],"gym":["beauty","Gym","Iron Avenue Gym"],"dental":["beauty","Dentist","Maple Row Dental"],"garden":["home","Landscaping","Fernhill Gardens"],"tailor":["pro","Tailor","Chalk and Needle Tailoring"],"party":["pro","Party and events","Big Yes Events"],"builder":["home","Builder","Stonebridge Builders"],"spa":["beauty","Spa and massage","Still Hour Spa"],"detailing":["auto","Car wash and detailing","Tidewater Auto Detail"],"bakery":["food","Bakery","Blue Door Bakery"],"tattoo":["beauty","Tattoo and piercing","Thorn and Swallow Tattoo"],"painting":["home","Painter","Second Coat Painting"],"pets":["pro","Pet groomer","Muddy Paws Grooming"],"cafe":["food","Coffee shop","Corner Table Coffee"],"law":["pro","Law firm","Alder and Finch Law"],"cleaning":["home","Home cleaning","Lemon Corner Cleaning"],"handyman":["home","Handyman","Saturday List Handyman"],"music":["pro","Music school","Little Octave Music School"],"auto":["auto","Auto repair","Northside Auto Repair"],"salon":["beauty","Hair salon","Juniper Hair Room"],"plumber":["home","Plumber","Harbor Street Plumbing"]};
-const drawn = t => trades[t] ? t : ({beauty: "salon", auto: "auto"})[samples[t]?.[0]] || "plumber";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 
-/* ---------- The website that comes apart ---------- */
-function Scene(host) {
-  host.innerHTML = `<div class="rig">${["base", "art", "hours", "price", "btn", "head", "bar"].map((k, i) => `<div class="lay l-${k}" style="--z:${i}"></div>`).join("")}</div>`;
-  const rig = $(".rig", host), lay = k => $(".l-" + k, host);
-  let trade = "plumber";
-  const api = {
-    paint(t, name) {
-      const d = trades[trade = t], s = rig.style;
-      for (const [k, v] of [["--bg", d.bg], ["--bar", d.bar], ["--ink", d.ink], ["--accent", d.accent], ["--onaccent", d.on], ["--round", d.round], ["--face", d.face], ["--hs", d.hs]]) s.setProperty(k, v);
-      lay("art").innerHTML = d.art;
-      lay("bar").innerHTML = `<div><b></b><span>Prices &nbsp; Hours</span></div>`;
-      lay("head").innerHTML = `<div>${d.head.map(l => `<span>${l}</span>`).join("")}</div>`;
-      lay("btn").innerHTML = `<div>${d.btn}</div>`;
-      lay("hours").innerHTML = `<div><i></i>${d.hours}</div>`;
-      lay("price").innerHTML = `<div>${d.price.map(([a, b]) => `<p>${a}<b>${b}</b></p>`).join("")}</div>`;
-      api.name(name);
-    },
-    name(n) { $("b", lay("bar")).textContent = n || trades[trade].name; },
-    apart(v) { rig.style.setProperty("--e", v); },
-    swap(t, name) {
-      if (calm) return api.paint(t, name);
-      api.apart(1); clearTimeout(api.t);
-      api.t = setTimeout(() => { api.paint(t, name); api.t = setTimeout(() => api.apart(0), 160); }, 520);
-    },
-    pick(k) {
-      host.classList.toggle("pick", !!k);
-      $$(".lay", host).forEach(l => l.classList.toggle("on", l.classList.contains("l-" + k)));
-    }
-  };
-  if (!calm && matchMedia("(hover:hover)").matches) addEventListener("pointermove", e => {
-    rig.style.setProperty("--ry", (e.clientX / innerWidth * 2 - 1).toFixed(3));
-    rig.style.setProperty("--rx", (e.clientY / innerHeight * 2 - 1).toFixed(3));
-  }, {passive: true});
-  return api;
-}
-
-/* ---------- Real sample pages inside frames ---------- */
+// Every sample: group, kind of business, name.
+const samples = {"barber":["beauty","Barber shop","Ninth Street Barbers"],"nails":["beauty","Nail salon","Pinky Promise Nails"],"tacos":["food","Mexican restaurant","Taqueria La Esquina"],"electrician":["home","Electrician","Brightline Electric"],"gym":["beauty","Gym","Iron Avenue Gym"],"dental":["beauty","Dentist","Maple Row Dental"],"garden":["home","Landscaping","Fernhill Gardens"],"tailor":["pro","Tailor","Chalk and Needle Tailoring"],"party":["pro","Party and events","Big Yes Events"],"builder":["home","Builder","Stonebridge Builders"],"spa":["beauty","Spa and massage","Still Hour Spa"],"detailing":["auto","Car wash and detailing","Tidewater Auto Detail"],"bakery":["food","Bakery","Blue Door Bakery"],"tattoo":["beauty","Tattoo and piercing","Thorn and Swallow Tattoo"],"painting":["home","Painter","Second Coat Painting"],"pets":["pro","Pet groomer","Muddy Paws Grooming"],"cafe":["food","Coffee shop","Corner Table Coffee"],"law":["pro","Law firm","Alder and Finch Law"],"cleaning":["home","Home cleaning","Lemon Corner Cleaning"],"handyman":["home","Handyman","Saturday List Handyman"],"music":["pro","Music school","Little Octave Music School"],"auto":["auto","Auto repair","Northside Auto Repair"],"salon":["beauty","Hair salon","Juniper Hair Room"],"plumber":["home","Plumber","Harbor Street Plumbing"]};
 const url = (t, name, city) => {
   const q = new URLSearchParams();
   if (name) q.set("name", name);
@@ -72,26 +20,8 @@ function fit(box, f, w, h) {
   box.style.height = h * k + "px";
   f.style.width = w + "px"; f.style.height = h + "px"; f.style.transform = `scale(${k})`;
 }
-const live = [];
-$$("[data-frame]").forEach(box => {
-  const phone = box.dataset.as === "phone", w = phone ? 390 : 1280, h = phone ? 780 : 800;
-  const f = Object.assign(document.createElement("iframe"), {title: `${samples[box.dataset.frame][1]} sample`, tabIndex: -1});
-  box.append(f);
-  new ResizeObserver(() => box.clientWidth && fit(box, f, w, h)).observe(box);
-  new IntersectionObserver(([e], o) => {
-    if (e.isIntersecting && box.clientWidth) { f.src = url(box.dataset.frame, store.get("name")); live.push({box, f}); o.disconnect(); }
-  }, {rootMargin: "100% 0px"}).observe(box);
-});
-// Scrolling our page scrolls the sample inside its frame.
-function runFrames() {
-  for (const {box, f} of live) {
-    const r = box.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) continue;
-    const panel = box.closest("[data-track]"), t = (panel || box).getBoundingClientRect();
-    const p = panel ? clamp(-t.top / Math.max(1, t.height - innerHeight)) : clamp((innerHeight * .72 - t.top) / (innerHeight * .95));
-    try { const d = f.contentDocument.scrollingElement; d.scrollTop = p * (d.scrollHeight - d.clientHeight); } catch {}
-  }
-}
+
+const sign = (host, text) => { const b = $(".sg b", host); b.textContent = text; b.parentNode.style.setProperty("--len", Math.max(9, text.length)); };
 
 /* ---------- Header ---------- */
 const head = $(".head"), menu = $(".menu");
@@ -101,22 +31,27 @@ menu.addEventListener("click", () => {
   document.documentElement.style.overflow = on ? "hidden" : "";
 });
 addEventListener("keydown", e => e.key === "Escape" && head.classList.contains("on") && (menu.click(), menu.focus()));
-let last = 0, tick = false, slide = null;
+
+/* ---------- Scroll: one loop for every scene ---------- */
+const scenes = [];
+// How far a tall section has been scrolled through, 0 to 1.
+const along = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const near = el => { const r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; };
+let last = 0, tick = false;
 const onScroll = () => {
   tick = false;
   const y = scrollY;
-  if (Math.abs(y - last) > 6) { head.classList.toggle("away", y > last && y > 160); last = y; }
-  if (!calm) runFrames();
-  parts && parts();
-  slide && slide();
+  if (Math.abs(y - last) > 6) { head.classList.toggle("away", y > last && y > 90); last = y; }
+  scenes.forEach(f => f());
 };
-addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive: true});
+const ask = () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } };
+addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask);
 
 /* ---------- Contact buttons ---------- */
 const c = window.HEYMYSITE || {};
 $$("[data-ways]").forEach(box => {
   [c.email && ["Email " + c.email, "mailto:" + c.email], c.whatsapp && ["Message us on WhatsApp", "https://wa.me/" + c.whatsapp], c.instagram && ["Find us on Instagram", "https://instagram.com/" + c.instagram]]
-    .filter(Boolean).forEach(([t, href]) => box.append(Object.assign(document.createElement("a"), {className: "btn line", textContent: t, href})));
+    .filter(Boolean).forEach(([t, href]) => box.append(Object.assign(document.createElement("a"), {className: "link", textContent: t, href})));
 });
 
 /* ---------- Choice buttons ---------- */
@@ -127,64 +62,144 @@ function choice(box, fn) {
   return set;
 }
 
-/* ---------- Home: type a name, watch it land on the site ---------- */
+
+/* ---------- Home: your name on the sign, your site in the window ---------- */
 const hero = $("[data-hero]");
 if (hero) {
-  const s = Scene($(".scene", hero)), input = $("input", hero), form = $("form", hero), apart = $(".apart", hero);
-  let trade = drawn(store.get("trade")), used = !!store.get("name"), open = false, timers = [];
+  const shop = $(".shop", hero), win = $(".wn", shop), shot = $("img", win), shut = $(".sh", shop), copy = $(".copy", hero), input = $("#h-name"), kind = $("#h-trade"), inside = $(".inside", hero), go = $("a", inside);
+  let trade = samples[store.get("trade")] ? store.get("trade") : "bakery", f = null, timers = [], n = 0;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const name = () => input.value.trim();
+  const paint = t => { sign(shop, t || name() || samples[trade][2]); go.href = url(trade, name()); };
+  const size = () => { if (f) { const w = 1280, k = win.clientWidth / w; f.style.cssText = `width:${w}px;height:${Math.ceil(win.clientHeight / k)}px;transform:scale(${k})`; } };
+  // The page in the window is the real sample. On a phone a picture of it is enough.
+  const live = () => {
+    f?.remove(); f = null;
+    if (!wide.matches) return;
+    f = Object.assign(document.createElement("iframe"), {tabIndex: -1, title: "Sample website", src: url(trade, name())});
+    const me = f; f.addEventListener("load", () => setTimeout(() => me.classList.add("ok"), 300));
+    win.append(f); size();
+  };
+  const up = v => shut.style.setProperty("--up", v);
+  const swap = t => {
+    const id = ++n; trade = t; store.set("trade", t); kind.value = t; paint();
+    const put = () => { if (id !== n) return; shot.src = `/assets/shots/${t}-d.webp`; live(); (shot.decode ? shot.decode().catch(() => {}) : Promise.resolve()).then(() => setTimeout(() => id === n && up(1), 260)); };
+    if (calm) return put();
+    up(0); setTimeout(put, 580);
+  };
+  const stop = () => { timers.forEach(clearTimeout); timers = []; if (!name()) paint(); };
   input.value = store.get("name");
-  s.paint(trade, input.value);
-  const set = choice($(".pick-row", hero), t => { stop(); go(t); });
-  function go(t) { if (t === trade) return; trade = t; set(t); store.set("trade", t); together(); s.swap(t, input.value); }
-  function together() { open = false; apart.textContent = "Take it apart"; }
-  function stop() { used = true; timers.forEach(clearTimeout); input.placeholder = "Type it here"; if (!input.value) s.name(""); }
-  set(trade);
-  if (!calm) { s.apart(1); setTimeout(() => s.apart(0), 450); }
+  shut.firstElementChild.style.transition = "none"; if (!calm) up(0); shut.offsetWidth; shut.firstElementChild.style.transition = "";
+  kind.value = trade; paint();
+  kind.addEventListener("change", () => { stop(); swap(kind.value); });
   input.addEventListener("focus", stop);
-  input.addEventListener("input", () => { store.set("name", input.value.trim()); s.name(input.value.trim()); });
-  form.addEventListener("submit", e => { e.preventDefault(); location.href = url(trade, input.value.trim()); });
-  apart.addEventListener("click", () => { stop(); open = !open; s.apart(+open); apart.textContent = open ? "Put it back together" : "Take it apart"; });
-  // Shows itself once, one round through the three trades, then rests.
-  const later = (f, ms) => timers.push(setTimeout(f, ms));
-  function show(i) {
-    const t = ["plumber", "salon", "auto"][i], name = trades[t].demo;
-    if (t !== trade) go(t);
-    [...name].forEach((_, n) => later(() => { const part = name.slice(0, n + 1); input.placeholder = part; s.name(part); }, 900 + n * 75));
-    if (i < 2) later(() => show(i + 1), 5200);
+  input.addEventListener("input", () => { store.set("name", name()); paint(); f?.contentWindow?.postMessage({name: name()}, location.origin); });
+  $("form", hero).addEventListener("submit", e => { e.preventDefault(); location.href = url(trade, name()); });
+  $$("a,button", copy).forEach(b => b.addEventListener("pointerdown", stop));
+  setTimeout(() => swap(trade), calm ? 0 : 60);
+  // Left alone, it writes one name on the sign and opens two more shops.
+  if (!calm && !name() && !store.get("trade")) {
+    const type = (text, at) => [...text].forEach((_, i) => later(() => paint(text.slice(0, i + 1)), at + i * 70));
+    type("Rosa’s Bakery", 2300);
+    later(() => { swap("pets"); store.set("trade", ""); }, 6500); type("Happy Tails", 8000);
+    later(() => { swap("barber"); store.set("trade", ""); }, 11800); type("Miller & Sons", 13300);
   }
-  if (!used && !calm && trade === "plumber") later(() => show(0), 900);
+  new ResizeObserver(size).observe(win);
+  if (!calm) scenes.push(() => {
+    if (!wide.matches) { shop.style.transform = copy.style.cssText = ""; return; }
+    if (!near(hero)) return;
+    const p = along(hero), z = ease(clamp((p - .06) / .66)), W = innerWidth, H = innerHeight, sw = shop.offsetWidth, sh = shop.offsetHeight;
+    const cx = shop.offsetLeft + sw * .3645, cy = shop.offsetTop + sh * .523, S = Math.max(W / (sw * .488), H / (sh * .396)), s = Math.pow(S, z), m = (s - 1) / (S - 1);
+    shop.style.transform = `translate(${(W / 2 - cx) * m}px,${(H / 2 - cy) * m}px) scale(${s})`;
+    copy.style.opacity = 1 - clamp(p / .16); copy.style.translate = `${-p * 90}vw 0`; copy.style.visibility = p > .17 ? "hidden" : "";
+    $(".pave", hero).style.opacity = 1 - clamp(p / .3);
+    inside.classList.toggle("on", p > .74);
+    if (p > .02) stop();
+  });
 }
 
-/* ---------- Services: one part at a time ---------- */
-let parts = null;
-const list = $("[data-parts]");
-if (list) {
-  const s = Scene($(".scene", list)), items = $$("li", list);
+/* ---------- Home: walk down the street while it gets dark ---------- */
+const street = $("[data-street]");
+if (street) {
+  const line = $(".line", street), mine = $(".mine", street);
+  const me = () => sign(mine, store.get("name") || "Your name here");
+  me(); addEventListener("pageshow", me); document.addEventListener("input", () => setTimeout(me));
+  if (!calm) {
+    scenes.push(() => {
+      if (!near(street)) return;
+      const p = along(street);
+      line.style.transform = `translateX(${-p * (line.scrollWidth - innerWidth)}px)`;
+      street.style.setProperty("--n", ease(clamp((p - .3) / .3)).toFixed(3)); street.classList.toggle("dusk", p > .44);
+    });
+    // Keyboard: bring a focused shop into view.
+    line.addEventListener("focusin", e => { const b = e.target.closest(".b"), room = line.scrollWidth - innerWidth; if (e.target.matches(":focus-visible")) scrollTo({top: street.offsetTop + clamp((b.offsetLeft - innerWidth / 4) / room) * (street.offsetHeight - innerHeight)}); });
+  }
+}
+
+/* ---------- Home: closed, half open, open ---------- */
+const steps = $("[data-steps]");
+if (steps) {
+  const shop = $(".shop", steps), shut = $(".sh", shop), items = $$("li", steps), b = $(".sg b", shop);
+  const set = p => {
+    const i = Math.min(2, Math.floor(p * 3)), nm = store.get("name") || "Your name here", t = samples[store.get("trade")] ? store.get("trade") : "bakery", im = $(".wn img", shop), src = `/assets/shots/${t}-d.webp`;
+    if (im.getAttribute("src") !== src) im.src = src;
+    items.forEach((el, k) => el.classList.toggle("on", k === i));
+    const typed = Math.round(clamp((p - .2) / .16) * nm.length);
+    sign(shop, nm.slice(0, typed)); b.parentNode.style.setProperty("--len", Math.max(9, nm.length));
+    steps.style.setProperty("--l", ease(clamp((p - .3) / .1) * .45 + clamp((p - .64) / .12) * .55).toFixed(3));
+    shut.style.setProperty("--up", (clamp((p - .36) / .16) * .5 + clamp((p - .62) / .14) * .5).toFixed(3));
+    shut.style.opacity = p < .3 ? 0 : 1; $(".wn", shop).style.opacity = p < .33 ? 0 : 1; b.style.opacity = .3 + .7 * clamp((p - .3) / .1);
+  };
+  calm ? set(1) : scenes.push(() => near(steps) && set(along(steps)));
+}
+
+/* ---------- Services: one object at a time ---------- */
+const parts = $("[data-parts]");
+if (parts) {
+  const items = $$("li", parts), obs = $$(".ob", parts), you = $("[data-you]", parts);
+  if (store.get("name")) { you.textContent = store.get("name"); you.parentNode.style.setProperty("--len", Math.max(9, you.textContent.length)); }
   let now;
-  s.paint(drawn(store.get("trade")), store.get("name"));
-  parts = () => {
-    const mid = innerHeight * (innerWidth > 820 ? .5 : .7);
+  const set = () => {
+    const mid = innerHeight * (wide.matches ? .5 : .74);
     const i = items.reduce((b, el, n) => { const r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); return d < b[1] ? [n, d] : b; }, [0, 1e9])[0];
     if (i === now) return;
     now = i;
     items.forEach((el, n) => el.classList.toggle("on", n === i));
-    const k = items[i].dataset.part;
-    s.apart(k ? 1 : 0); s.pick(k);
+    obs.forEach((el, n) => { el.classList.toggle("on", n === i); el.classList.toggle("was", n < i); });
   };
-  parts();
+  scenes.push(set);
+}
+
+/* ---------- About: scrolling switches the shops on, one by one ---------- */
+const lights = $("[data-lights]");
+if (lights) {
+  const lit = $(".lit", lights), [a, b] = $$("h1 span", lights), edge = [0, 14.4, 28.7, 43, 57.6, 72.3, 86.5, 100];
+  let was = -1;
+  const set = p => {
+    const k = Math.round(clamp((p - .1) / .68) * 7);
+    if (k === was) return;
+    if (!calm && k > was && was >= 0) lit.animate([{opacity: .55}, {opacity: 1}, {opacity: .75}, {opacity: 1}], {duration: 260});
+    was = k; lit.style.clipPath = `inset(0 ${100 - edge[k]}% 0 0)`;
+    a.classList.toggle("on", k < 4); b.classList.toggle("on", k > 3);
+  };
+  calm ? (set(1), a.classList.add("on"), b.classList.remove("on")) : scenes.push(() => near(lights) && set(along(lights)));
 }
 
 /* ---------- Work: full-size try-out ---------- */
 const tool = $("[data-tool]");
 if (tool) {
-  const name = $("#t-name"), city = $("#t-city"), box = $(".stage .frame", tool), stage = $(".stage", tool), f = $("iframe", box), say = $(".bar span", tool), openIt = $(".bar a", tool), copy = $("[data-copy]", tool), kind = $("#t-trade"), ids = $$("option", kind).map(o => o.value);
+  const name = $("#t-name"), city = $("#t-city"), front = $(".front", tool), box = $(".frame", front), f = $("iframe", box), openIt = $(".bar a", tool), copy = $("[data-copy]", tool), kind = $("#t-trade"), ids = $$("option", kind).map(o => o.value), face = $(".f", front);
   let trade = samples[store.get("trade")] ? store.get("trade") : "barber", phone = innerWidth < 700;
   name.value = store.get("name"); city.value = store.get("city");
   const here = () => url(trade, name.value.trim(), city.value.trim());
-  const text = () => { say.textContent = name.value.trim() || samples[trade][2]; openIt.href = here(); copy.textContent = "Copy this link"; };
-  const size = () => { stage.classList.toggle("phone", phone); phone ? fit(box, f, 390, 720) : fit(box, f, 1280, 760); };
-  const load = () => { f.src = here(); text(); };
-  const pick = t => { kind.value = trade = t; store.set("trade", t); load(); };
+  const text = () => { sign(front, name.value.trim() || samples[trade][2]); openIt.href = here(); copy.textContent = "Copy this link"; };
+  const size = () => { front.classList.toggle("phone", phone); const w = phone ? 390 : 1280, k = box.clientWidth / w; if (!k) return; if (phone && !wide.matches) box.style.height = 700 * k + "px"; else box.style.height = ""; f.style.width = w + "px"; f.style.height = Math.ceil(box.clientHeight / k) + "px"; f.style.transform = `scale(${k})`; };
+  const load = () => {
+    const n = $$(".cards .b").findIndex(b => b.dataset.id === trade) % 6 + 1;
+    front.className = `front b${n}` + (phone ? " phone" : ""); face.src = `/assets/img/b${n}.webp`;
+    f.src = here(); text();
+  };
+  const pick = t => { kind.value = trade = t; store.set("trade", t); load(); size(); };
   kind.value = trade;
   kind.addEventListener("change", () => pick(kind.value));
   $("[data-next]", tool).addEventListener("click", () => pick(ids[(ids.indexOf(trade) + 1) % ids.length]));
@@ -196,13 +211,13 @@ if (tool) {
     catch { copy.textContent = "Open it and copy the address"; }
   });
   new ResizeObserver(size).observe(box);
-  size(); load();
+  load(); size();
 }
 
 /* ---------- Contact: the letter writes itself ---------- */
 const form = $("[data-letter]");
 if (form) {
-  const f = form.elements, body = $(".letter .body"), say = $(".say");
+  const f = form.elements, body = $(".letter .body"), say = $(".told"), paper = $(".letter");
   let trade = store.get("trade") || "";
   f.name.value = store.get("name"); f.city.value = store.get("city");
   f.trade.value = samples[trade] ? trade : "";
@@ -217,10 +232,14 @@ if (form) {
     body.innerHTML = parts().map(p => Array.isArray(p) ? `<mark>${esc(p[0])}</mark>` : esc(p)).join("");
     say.textContent = "";
   }
+  // The letter comes out of the slot, and goes back in when it is sent.
+  const post = () => { if (calm) return; paper.classList.add("in"); setTimeout(() => paper.classList.remove("in"), 2600); };
+  if (!calm) { paper.classList.add("in"); setTimeout(() => paper.classList.remove("in"), 500); }
   form.addEventListener("input", write);
   form.addEventListener("submit", e => e.preventDefault());
   $$("[data-send]").forEach(b => b.addEventListener("click", async () => {
     if (!f.name.value.trim()) { say.textContent = "Add your business name first."; f.name.focus(); return; }
+    post();
     const sub = "Website for " + f.name.value.trim(), q = encodeURIComponent;
     if (b.dataset.send === "app") location.href = `mailto:${c.email}?subject=${q(sub)}&body=${q(plain())}`;
     if (b.dataset.send === "gmail") open(`https://mail.google.com/mail/?view=cm&fs=1&to=${q(c.email)}&su=${q(sub)}&body=${q(plain())}`, "_blank", "noopener");
@@ -233,44 +252,11 @@ if (form) {
   write();
 }
 
-/* ---------- Sample cards: filter, your name in the links, and a live page under the mouse ---------- */
+
+/* ---------- Sample links carry your name; the street can be filtered ---------- */
 const named = () => $$("a[data-id]").forEach(a => a.href = url(a.dataset.id, store.get("name"), store.get("city")));
 named(); addEventListener("pageshow", named); document.addEventListener("input", () => setTimeout(named));
-const cards = $(".cards");
-if (cards) {
-  const all = $$(".card", cards), pattern = ["wide", "slim", "half", "half", "slim", "wide"];
-  choice($("[data-filter]"), g => {
-    const seen = all.filter(c => !(c.hidden = !!g && c.dataset.group !== g));
-    seen.forEach((c, i) => {
-      c.classList.remove("wide", "slim", "half", "full");
-      c.classList.add(i === seen.length - 1 && i % 2 === 0 ? "full" : pattern[i % 6]);
-    });
-  })("");
-  if (!calm && matchMedia("(hover:hover) and (min-width:1000px)").matches) all.forEach(c => {
-    const pic = $(".pic", c); let t, f;
-    c.addEventListener("pointerenter", () => t = setTimeout(() => {
-      if (c.classList.contains("slim")) return;
-      const box = $(".d", pic), k = box.clientWidth / 1280;
-      f = Object.assign(document.createElement("iframe"), {tabIndex: -1, title: samples[c.dataset.id][1] + " sample", src: url(c.dataset.id, store.get("name"), store.get("city"))});
-      f.style.cssText = `width:1280px;height:${box.clientHeight / k}px;transform:scale(${k});left:${box.offsetLeft}px;top:${box.offsetTop}px`;
-      f.addEventListener("load", () => f && f.classList.add("on"));
-      pic.append(f);
-    }, 220));
-    c.addEventListener("pointerleave", () => { clearTimeout(t); f && f.remove(); f = null; });
-  });
-}
-
-/* ---------- Home: the wall of samples slides as you scroll ---------- */
-const wall = $("[data-wall]");
-if (wall && !calm) {
-  const rows = $$(".wrow", wall);
-  slide = () => {
-    const r = wall.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
-    rows.forEach((el, i) => { const room = el.scrollWidth - innerWidth; el.style.transform = `translateX(${-(i % 2 ? 1 - p : p) * room}px)`; });
-  };
-}
+if ($("[data-filter]")) choice($("[data-filter]"), g => { $$(".card").forEach(c => c.hidden = !!g && c.dataset.group !== g); })("");
 
 /* ---------- The logo as loose dots ---------- */
 const cv = $("[data-dots]");
@@ -282,7 +268,7 @@ if (cv) {
   function build() {
     if (cv.clientWidth === W && cv.clientHeight === H) return;
     W = cv.clientWidth; H = cv.clientHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D;
-    const w = Math.min(W * .84, 1120), h = w * 255 / 950.5, step = w < 500 ? 5 : 9, o = document.createElement("canvas");
+    const w = Math.min(W * .9, 1500), h = w * 255 / 950.5, step = w < 500 ? 5 : w < 1100 ? 9 : 11, o = document.createElement("canvas");
     o.width = w; o.height = h; const g = o.getContext("2d", {willReadFrequently: true}); g.drawImage(img, 0, 0, w, h);
     const px = g.getImageData(0, 0, o.width, o.height), old = dots; dots = [];
     for (let j = step / 2; j < h; j += step) for (let i = step / 2; i < w; i += step) {

@@ -1,0 +1,7 @@
+/* Shared by the Big Yes pages: everything is cut paper. */
+:root{--vi:#3D1560;--co:#F9566B;--ta:#FF8A1F;--le:#FFD53B;--tu:#1FA7A0;--nav-bg:#3D1560;--nav-ink:#fff;--nav-on:#FFD53B;--nav-on-ink:#3D1560;--nav-r:4px}
+body{background:var(--le);color:var(--vi);font-family:Lexend,sans-serif;font-size:18px}
+h1,h2,h3,.b{font-family:Shrikhand,serif;font-weight:400}.b{font-size:1.65rem}
+.go{display:inline-block;background:var(--vi);color:#fff;font-weight:600;text-decoration:none;padding:17px 28px;border:0;clip-path:polygon(1% 6%,99% 0,100% 92%,2% 100%)}.nav>.menu{background:var(--vi);color:#fff}.go:hover{background:#5a2489}
+.pop{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 20%;--u:min(1vh,1.75vw)}.pop img{position:absolute;left:var(--x);bottom:var(--b);height:calc(var(--h)*var(--u));width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%;z-index:var(--z);transform:rotateX(calc((1 - var(--o,0))*-96deg));visibility:hidden;filter:drop-shadow(0 .5vh .3vh #2b0d4555)}.pop img.hang{bottom:auto;top:var(--b);transform-origin:50% 0;transform:rotateX(calc((1 - var(--o,0))*96deg))}@media(max-width:820px){.pop img.hang{height:calc(var(--h)*var(--u)*.55)}}
+.sea{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Big Yes Events</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Shrikhand";src:url(../fonts/shrikhand.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Lexend";src:url(../fonts/lexend.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="party.css">
+<style>
+.story{height:420vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;perspective:2200px;background:var(--vi)}.stage>.w{position:relative;z-index:30;color:#fff}
+.pg{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}.pg>div{position:absolute;inset:0;backface-visibility:hidden;background:var(--c)}.pg>div:last-child{transform:rotateY(180deg);background:#FFF1C9}.pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pg i{position:absolute;inset:0;background:linear-gradient(90deg,#0009,#0000 40%);opacity:var(--d,0)}
+.tg{position:absolute;left:max(5vw,calc(50vw - 620px));bottom:clamp(24px,7vh,64px);width:min(90vw,520px);background:#FFF1C9;color:var(--vi);padding:28px 32px 32px;clip-path:polygon(0 3%,98% 0,100% 96%,1.5% 100%)}.tg h1,.tg h2{font-size:clamp(2.2rem,4.6vw,3.9rem);line-height:1;margin-bottom:12px}
+.stage .b{background:var(--vi);padding:6px 16px 10px}
+.calm .story{height:auto}.calm .stage{position:static;height:auto}.calm .pg{position:relative;height:90vh}.calm .pg>div:last-child{display:none}
+.end{padding:80px 0;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:end}.end h2{font-size:clamp(2.6rem,6vw,5.4rem);line-height:1;max-width:12ch}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Big Yes Events</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="parties.html" aria-current=page>Parties</a><a data-p href="build.html">Build yours</a><a data-p href="day.html">The day</a></nav></div></div><article class="pg" style="z-index:9;--c:#FF8A1F"><div><img src="img/beach.webp" width="1536" height="1024" alt="A paper pop-up beach birthday with a balloon arch, a cake and a flamingo"><i></i><div class="tg"><h1>A birthday on the sand</h1><p>Balloons, table, cake stand and clean-up. From $350. The tide is on our list too.</p></div></div><div></div></article><article class="pg" style="z-index:8;--c:#3D1560"><div><img src="img/wedding.webp" width="1536" height="1024" alt="A paper pop-up garden wedding at dusk with lanterns and gold chairs"><i></i><div class="tg"><h2>I do, with lanterns</h2><p>One arch or the whole garden. From $1,200. We come and measure first.</p></div></div><div></div></article><article class="pg" style="z-index:7;--c:#F9566B"><div><img src="img/quince.webp" width="1536" height="1024" alt="A paper pop-up quinceañera dance floor with a disco ball"><i></i><div class="tg"><h2>Fifteen, finally</h2><p>Stage, lights and a grand entrance. From $900. Dads cry, we bring tissues.</p></div></div><div></div></article></div></div>
+<main class="w end"><h2>Yours is the next page</h2><a class="go" data-p href="build.html">Build your party</a></main>
+<footer class="w foot"><span><b data-name>Big Yes Events</b>, <span data-city>Miami</span></span><a href="tel:+13055550175">(305) 555-0175</a></footer>
+<script src="../site.js"></script>
+<script>
+const P=[...document.querySelectorAll(".pg")];
+if(calm)document.documentElement.classList.add("calm");else pinned(story,stage,2,(p,t)=>{P.forEach((e,i)=>{const k=i<2?clamp((p-i-.28)/.66,0,1):0,a=k*k*(3-2*k);e.style.transform=`rotateY(${-a*176}deg) skewY(${Math.sin(a*Math.PI)*-2.5}deg)`;e.style.visibility=i>p+1.02?"hidden":"visible";e.style.setProperty("--d",Math.sin(a*Math.PI).toFixed(2));const im=e.querySelector("img");im.style.transform=`scale(${1.04+.03*Math.sin(t*.4+i)})`})});
+</script>
+<script src="../sample.js"></script>
+</body></html>

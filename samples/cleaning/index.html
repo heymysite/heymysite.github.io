@@ -5,44 +5,30 @@
 <title>Lemon Corner Cleaning</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Baloo 2";src:url(../fonts/baloo-2.woff2) format("woff2");font-weight:600 800;font-display:swap}@font-face{font-family:"Nunito";src:url(../fonts/nunito.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="cleaning.css">
 <style>
-body{background:#fff;color:#0D2A5B;font-family:Nunito,sans-serif}
-h1,h2,h3,.b{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1}
-.b{font-size:1.6rem}
-.go{display:inline-block;background:#0B5FFF;color:#fff;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:16px}
-.hero{padding-bottom:64px}
-.pane{position:relative;border-radius:34px;overflow:hidden;height:min(600px,74svh);min-height:480px;border:14px solid #0D2A5B}
-.pane svg{position:absolute;inset:0;width:100%;height:100%}
-.pane canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-.say{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(20px,4vw,48px);background:#FFE45C;border-radius:26px;padding:clamp(22px,3vw,38px);max-width:520px;pointer-events:none}
-.say a{pointer-events:auto}
-h1{font-size:clamp(2.3rem,4.8vw,4.2rem)}.say p{margin:12px 0 20px}
-.hint{text-align:center;font-weight:700;margin-top:16px}
-.calc{background:#D8F1FF;padding:84px 0}.calc .w{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
-.box{background:#fff;border-radius:30px;padding:clamp(24px,4vw,44px)}
-.box label{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}
-input[type=range]{accent-color:#0B5FFF}
-.sum{display:flex;justify-content:space-between;align-items:end;border-top:3px dashed #A9D9F2;margin-top:20px;padding-top:20px}.sum b{font:800 3.6rem/.8 "Baloo 2"}
-.do{padding:90px 0;columns:3;column-gap:44px}.do h3{font-size:1.5rem;margin-bottom:8px}.do div{break-inside:avoid;padding-bottom:34px}
-.end{padding-bottom:90px}
-@media(max-width:800px){.calc .w{grid-template-columns:1fr}.do{columns:1}.pane{border-width:8px;height:560px}.say{right:16px;left:16px;bottom:16px}}
+.story{height:560vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}.stage canvas,.fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage>.w{position:relative;z-index:6}
+#gl{position:absolute;z-index:3;left:0;top:0;width:clamp(190px,25vw,400px);pointer-events:none;will-change:transform;transform-origin:50% 20%}
+.say{position:absolute;z-index:4;left:max(5vw,calc(50vw - 620px));bottom:clamp(24px,7vh,64px);width:min(90vw,520px)}.say>div{position:absolute;left:0;bottom:0;background:#fff;border:6px solid #111;box-shadow:12px 12px 0 #111;padding:24px 28px 28px;width:100%;opacity:0;visibility:hidden;transform:rotate(-3deg) scale(.86);transition:transform .35s cubic-bezier(.3,1.7,.5,1),opacity .12s}.say .on{opacity:1;visibility:visible;transform:none}.say>:nth-child(2){background:var(--b)}.say>:nth-child(3){background:var(--p)}.say>:nth-child(4){background:var(--y)}.say h1,.say h2{font-size:clamp(2.9rem,5.6vw,5rem)}.say p{margin:12px 0 18px;font-size:1.18rem}.say p:last-child{margin-bottom:0}
+.calm .story{height:auto}.calm #gl{display:none}
+.rm{padding:100px 0 70px;background:url(img/pop.webp) 50%/cover}.rm h2{font-size:clamp(3rem,8vw,7.4rem);text-align:center;max-width:12ch;margin:0 auto 40px}.rm .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 30px;max-width:900px;margin:auto}.rm a{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}.rm a:hover{transform:translateY(-14px) rotate(-2deg)}.rm img{width:100%;height:260px;object-fit:contain}.rm .c{text-align:center;margin-top:40px}
+.en{background:var(--p);border-top:6px solid #111;padding:80px 0}.en .w{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}.en h2{font-size:clamp(3rem,7.6vw,7rem);max-width:11ch}.en .go{background:var(--y)}
+@media(max-width:820px){.rm img{height:120px}.rm .g{gap:8px}.say>div{box-shadow:7px 7px 0 #111;padding:18px 20px 22px}.say p{font-size:1.06rem}}
 </style></head><body>
-<div class="hero w"><div class="nav"><span class="b" data-name>Lemon Corner Cleaning</span><a class="go" href="tel:+14015550173">Book a clean</a></div>
-<div class="pane" id="pane"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#BDE8FF" d="M0 0h1200v600H0z"/><circle cx="930" cy="150" r="78" fill="#FFD43B"/><path d="M0 400q300-120 620-20t580-40v260H0z" fill="#8FD27F"/><path d="M0 470q400-90 700 0t500-20v150H0z" fill="#5DB66A"/><g fill="#fff"><ellipse cx="300" cy="130" rx="90" ry="28"/><ellipse cx="360" cy="108" rx="60" ry="32"/><ellipse cx="640" cy="200" rx="80" ry="22"/></g><path d="M820 440h170v-110l-85-64-85 64z" fill="#fff"/><path d="M800 336l105-84 105 84-10 14-95-74-95 74z" fill="#E4572E"/><path d="M886 440v-62h38v62z" fill="#0B5FFF"/><path d="M1100 440v-90" stroke="#7a4a21" stroke-width="14"/><circle cx="1100" cy="320" r="56" fill="#3f9b52"/></svg><canvas id="cv"></canvas>
-<div class="say"><h1>You can see clearly now</h1><p>Homes and offices in <span data-city>Providence</span>, cleaned by the same person every time.</p><a class="go" href="tel:+14015550173">Call (401) 555-0173</a></div></div><p class="hint">Wipe the window with your mouse or finger</p></div>
-<section class="calc"><div class="w"><div><h2>What would yours cost?</h2><p style="margin-top:16px;font-size:1.15rem">Move the sliders for a starting price. We confirm it after a short call, before anyone picks up a mop.</p></div><div class="box"><label for="bd">Bedrooms <output id="bo"></output></label><input type="range" id="bd" min="1" max="6" value="2"><label for="ba">Bathrooms <output id="ao"></output></label><input type="range" id="ba" min="1" max="4" value="1"><div class="sum"><span>One visit, about</span><b id="tt"></b></div></div></div></section>
-<section class="w do"><div><h3>Kitchen</h3>Counters, sink, stove top, and the outside of every cabinet.</div><div><h3>Bathrooms</h3>Tiles, glass and taps, down to the corners.</div><div><h3>Floors</h3>Vacuumed, then mopped.</div><div><h3>Windows</h3>Inside on every visit. Outside when you ask.</div><div><h3>Moving out</h3>Empty homes cleaned from top to bottom, ready for the keys.</div><div><h3>Offices</h3>Evenings and weekends, while nobody is at a desk.</div></section>
+<div class="story" id="story"><div class="stage" id="stage"><img class="fb" src="img/clean.webp" alt="A spotless pop art kitchen with a bowl of lemons"><canvas id="cv" aria-hidden="true"></canvas><img id="gl" src="img/glove.webp" alt=""><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Lemon Corner Cleaning</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="prices.html">Prices</a><a data-p href="bucket.html">The bucket</a><a data-p href="visit.html">One visit</a></nav></div></div><div class="say" id="say"><div class="on"><h1>There is a kitchen under there</h1><p>Homes and offices in <span data-city>Providence</span>, cleaned by the same person every time.</p><a class="go" href="tel:+14015550173">Book a clean</a></div><div><h2>Nobody judges</h2><p>We have seen worse. We have seen much, much worse.</p></div><div><h2>Behind the tap too</h2><p>Especially behind the tap.</p></div><div><h2>Ta-da!</h2><p>The lemons stay. They’re on us.</p><a class="go" data-p href="prices.html">See prices</a></div></div></div></div>
+<main><section class="rm"><h2>Pick a room, any room</h2><div class="g"><a data-p href="prices.html"><img src="img/living.webp" alt="Living room" loading="lazy"></a><a data-p href="prices.html"><img src="img/bed.webp" alt="Bedroom" loading="lazy"></a><a data-p href="prices.html"><img src="img/bath.webp" alt="Bathroom" loading="lazy"></a><a data-p href="prices.html"><img src="img/kitchen.webp" alt="Kitchen" loading="lazy"></a><a data-p href="prices.html"><img src="img/office.webp" alt="Office" loading="lazy"></a><a data-p href="prices.html"><img src="img/hall.webp" alt="Hall" loading="lazy"></a></div><div class="c"><a class="go" data-p href="prices.html">Add up my home</a></div></section>
+<section class="en"><div class="w"><h2>Go out. Come back to lemons.</h2><a class="go" href="tel:+14015550173">(401) 555-0173</a></div></section></main>
+<footer class="w foot"><span><b data-name>Lemon Corner Cleaning</b>, <span data-city>Providence</span></span><a href="tel:+14015550173">(401) 555-0173</a></footer>
+<script src="../site.js"></script>
 <script>
-const x=cv.getContext("2d");let W,H;
-function grime(){W=cv.width=pane.clientWidth;H=cv.height=pane.clientHeight;x.globalCompositeOperation="source-over";x.fillStyle="#a9b3a6ee";x.fillRect(0,0,W,H);for(let i=0;i<240;i++){x.fillStyle=i%2?"#8d947f55":"#c6ccbd55";x.beginPath();x.arc(i*197%W,i*131%H,6+i%30,0,7);x.fill()}x.globalCompositeOperation="destination-out"}
-const wipe=(a,b,r=W>700?62:40)=>{x.lineWidth=r*2;x.lineCap="round";x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()};
-let p;const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.onpointermove=e=>{const n=at(e);p&&wipe(p,n);p=n};cv.onpointerleave=()=>p=null;cv.onpointerdown=e=>p=at(e);
-function demo(){wipe([W*.55,H*.12],[W*.97,H*.2]);wipe([W*.62,H*.36],[W*.98,H*.42]);const P=[[.42,.2],[.95,.12],[.5,.4],[.97,.36],[.62,.6],[.98,.62]].map(([a,b])=>[a*W,b*H]);let t=0;(function f(){const i=t|0;if(i>4)return;const a=P[i],b=P[i+1],k=t-i,q=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];wipe(q,[q[0]+.5,q[1]]);t+=.04;requestAnimationFrame(f)})()}
-grime();demo();let lw=W;new ResizeObserver(()=>{if(Math.abs(pane.clientWidth-lw)>4){lw=pane.clientWidth;grime();demo()}}).observe(pane);
-const sum=()=>{bo.value=bd.value;ao.value=ba.value;tt.textContent="$"+(60+bd.value*25+ba.value*20)};bd.oninput=ba.oninput=sum;sum();
+// The glove follows the scroll in a zigzag. Everything it has touched is the clean kitchen; the edge foams.
+const F=`uniform float k,t,m,N,z;float sd(vec2 p,vec2 a,vec2 b){vec2 q=p-a,d=b-a;return length(q-d*clamp(dot(q,d)/dot(d,d),0.,1.));}vec2 P(float i){return vec2(mod(i,2.)<.5?-.05:1.05,i/N);}void main(){float a=r.x/r.y;vec2 q=u;if(a>1.5)q.y=(u.y-.5)*1.5/a+.5;else q.x=(u.x-.5)*a/1.5+m;vec2 S=vec2(a,1.);float D=9.;for(int i=0;i<9;i++){float f=float(i);if(f<k){vec2 A0=P(f),B0=P(f+1.);D=min(D,sd(u*S,A0*S,mix(A0,B0,min(1.,k-f))*S));}}
+float w=.66/N+z*z*1.6;vec2 c=u*r/26.;float bub=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=floor(c)+vec2(x,y);vec2 o=vec2(h(g),h(g+7.));float R=.35+.45*h(g+3.);bub=min(bub,length(c-g-o)-R);}
+float e=D-w;vec3 di=texture2D(A,q).rgb,cl=texture2D(B,q).rgb;vec3 o=mix(cl,di,step(0.,e));float band=1.-smoothstep(.0,.035,abs(e+.01));float foam=step(bub,-.0)*step(.3,band)*step(z,.98);float line=step(abs(bub),.09)*step(.3,band)*step(z,.98);o=mix(o,vec3(1.),foam);o=mix(o,vec3(.07),line);gl_FragColor=vec4(o,1.);}`;
+const T=[...say.children],plain=()=>{document.documentElement.classList.add("calm");cv.remove()};
+if(calm)plain();else paintStage(cv,["img/dirty.webp","img/clean.webp"],F,["k","t","m","N","z"]).then(d=>{if(!d)throw 0;pinned(story,stage,4,(p,t)=>{const W=stage.clientWidth,H=stage.clientHeight,M=W<=820,N=M?6:4.5,k=clamp((p-.22)/3.05,0,1)*(N+1.2),i=Math.floor(k),f=k-i,X=n=>(n%2?1.05:-.05),x=X(i)+(X(i+1)-X(i))*f,y=(i+f)/N,g=gl.offsetWidth,o=clamp((p-3.2)/.3,0,1),s=clamp(p/.22,0,1);
+const z=clamp((p-2.9)/.5,0,1);d(0,1,{k,z,t:t%600,m:M?.40:.5,N});const hx=p<.22?W*(M?.72:.76):x*W,hy=p<.22?H*(M?.24:.34):y*H,b=p<.22?0:clamp((p-.22)/.1,0,1);gl.style.transform=`translate(${hx-g*.5}px,${hy-g*.36+(p<.22?Math.sin(t*2.4)*8:0)+o*o*H*1.3}px) rotate(${p<.22?6+Math.sin(t*2.4)*3:(i%2?-1:1)*16*Math.sin(f*3.14)+Math.sin(p*70)*4}deg)`;
+const n=p<.6?0:p<1.8?1:p<3.05?2:3;T.forEach((e,j)=>e.classList.toggle("on",j===n))})}).catch(plain);
 </script>
 <script src="../sample.js"></script>
 </body></html>

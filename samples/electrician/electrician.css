@@ -1,0 +1,6 @@
+/* Shared by the Brightline pages: a neon motel after rain. */
+:root{--bg:#07050D;--ink:#F4ECFF;--p:#FF3DA6;--c:#2BE4F0;--a:#FFAF2E;--nav-bg:#07050Dcc;--nav-ink:#F4ECFF;--nav-on:#2BE4F0;--nav-on-ink:#07050D;--nav-r:99px}
+html{background:#07050D}body{background:var(--bg);color:var(--ink);font-family:"Instrument Sans",sans-serif;font-size:18px}
+h1,h2,h3,.b{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1}.b{font-size:1.15rem}
+.stage .b{background:var(--nav-bg);padding:12px 18px;border-radius:99px;margin-left:-18px}.go{display:inline-block;background:var(--c);color:#07050D;font-weight:600;text-decoration:none;padding:17px 28px;border:0;border-radius:99px}.go:hover{background:#fff}
+.ne{color:#fff;text-shadow:0 0 4px #fff,0 0 14px var(--n,var(--p)),0 0 38px var(--n,var(--p)),0 0 80px var(--n,var(--p))}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Brightline Electric</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Unbounded";src:url(../fonts/unbounded.woff2) format("woff2");font-weight:500 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="electrician.css">
+<style>
+.rw{position:relative;min-height:88vh;display:flex;align-items:center;overflow:clip;background:#000}.rw .w{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 70px;align-items:center}.rw:nth-child(even) .pc{order:2}.rw img{width:100%;height:min(74vh,600px);object-fit:contain;mix-blend-mode:screen}.rw .pc{position:relative}.rw .pc::after{content:"";position:absolute;inset:-10%;background:radial-gradient(closest-side,var(--n),transparent);opacity:0;mix-blend-mode:screen;transition:opacity .5s .3s}.rw.on .pc::after{opacity:.22}
+.rw img{filter:grayscale(1) brightness(.28)}.rw.on img{animation:fk .9s steps(1) forwards}@keyframes fk{0%{filter:none}7%{filter:grayscale(1) brightness(.28)}18%{filter:none}24%{filter:grayscale(1) brightness(.28)}46%{filter:brightness(.7)}52%{filter:grayscale(1) brightness(.28)}66%,100%{filter:none}}
+.rw h2,.rw h1{font-size:clamp(2rem,4.8vw,4.6rem)}.rw p{font-size:1.2rem;max-width:32ch;margin:16px 0 0}.rw strong{display:block;font:700 clamp(2.6rem,6vw,5.4rem)/1 Unbounded;letter-spacing:-.05em;color:var(--n);margin-top:22px}
+.tp{position:absolute;z-index:5;left:0;right:0;top:0}.en{padding:90px 0;background:#000}.en .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}.en h2{font-size:clamp(2rem,5vw,4.6rem);max-width:13ch}
+@media(prefers-reduced-motion:reduce){.rw.on img{animation:none;filter:none}}
+@media(max-width:820px){.rw{min-height:0;padding:70px 0 40px}.rw .w{grid-template-columns:1fr}.rw:nth-child(even) .pc{order:0}.rw img{height:300px}}
+</style></head><body>
+<div class="tp"><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Brightline Electric</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="work.html" aria-current=page>What we fix</a><a data-p href="panel.html">That breaker</a><a data-p href="smell.html">Smell burning?</a></nav></div></div></div><main><section class="rw" style="--n:var(--c)"><div class="w"><div class="pc"><img src="img/outlet.webp" alt=""></div><div><h1>Outlets</h1><p>New, moved, or the one that sparks when you pull the plug. That one first.</p><strong>$85</strong></div></div></section><section class="rw" style="--n:var(--p)"><div class="w"><div class="pc"><img src="img/fan.webp" alt=""></div><div><h2>Ceiling fans</h2><p>Yours or ours. It will not wobble. Wobble is a choice.</p><strong>$140</strong></div></div></section><section class="rw" style="--n:var(--a)"><div class="w"><div class="pc"><img src="img/bolt.webp" alt=""></div><div><h2>No power in one room</h2><p>We follow the wire until it stops being a wire.</p><strong>$95</strong></div></div></section><section class="rw" style="--n:var(--c)"><div class="w"><div class="pc"><img src="img/breaker.webp" alt=""></div><div><h2>Panels</h2><p>Old fuse boxes go to a museum. You get breakers with names on them.</p><strong>we look first</strong></div></div></section><section class="rw" style="--n:var(--p)"><div class="w"><div class="pc"><img src="img/charger.webp" alt=""></div><div><h2>Car chargers</h2><p>On its own circuit, so the dryer never loses the argument.</p><strong>$450</strong></div></div></section><section class="rw" style="--n:var(--a)"><div class="w"><div class="pc"><img src="img/bulb.webp" alt=""></div><div><h2>The light nobody can reach</h2><p>We have the ladder. Buy five bulbs, we change them all.</p><strong>$60</strong></div></div></section><section class="en"><div class="w"><h2>Not on the list? It has wires, so call.</h2><a class="go" href="tel:+18135550164">(813) 555-0164</a></div></section></main>
+<footer class="w foot"><span><b data-name>Brightline Electric</b>, <span data-city>Tampa</span></span><a href="tel:+18135550164">(813) 555-0164</a></footer>
+<script src="../site.js"></script>
+<script>
+// Each sign flickers on when it reaches the middle of the screen.
+const io=new IntersectionObserver(L=>L.forEach(e=>e.isIntersecting&&(e.target.classList.add("on"),io.unobserve(e.target))),{threshold:.45});document.querySelectorAll(".rw").forEach(e=>io.observe(e));
+</script>
+<script src="../sample.js"></script>
+</body></html>

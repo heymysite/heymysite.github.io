@@ -1,0 +1,6 @@
+/* Shared by the Chalk and Needle pages: midnight wool, chalk and brass. */
+:root{--night:#0A1328;--chalk:#EFEAE0;--brass:#C9A15A;--nav-bg:#ffffff17;--nav-ink:#EFEAE0;--nav-on:#EFEAE0;--nav-on-ink:#0A1328;--nav-r:0px}
+body{background:var(--night);color:var(--chalk);font-family:Jost,sans-serif;font-size:19px}
+h1,h2,h3,.b{font-family:Italiana,serif;font-weight:400}.b{font-size:1.6rem}
+@media(max-width:900px){.nav>.b{font-size:1.3rem}.links{background:#17223d}}
+.go{display:inline-block;background:var(--brass);color:#1b1206;font-weight:600;text-decoration:none;padding:15px 30px;border:0}.go:hover{background:var(--chalk)}

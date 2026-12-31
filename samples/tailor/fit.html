@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Chalk and Needle Tailoring</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Italiana";src:url(../fonts/italiana.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Jost";src:url(../fonts/jost.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="tailor.css">
+<style>
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(24px,5vw,80px);align-items:center;padding-bottom:60px}.ft h1{font-size:clamp(2.8rem,5.8vw,5.4rem);line-height:1}.ft p{margin:16px 0 8px;max-width:38ch}
+.ft label{display:grid;grid-template-columns:1fr auto;font-size:1.15rem;margin-top:22px;font-weight:600}.ft output{font-weight:400}.ft input{grid-column:1/-1;width:100%;accent-color:var(--brass);margin-top:4px}
+.sum{display:flex;align-items:center;flex-wrap:wrap;gap:18px 26px;margin-top:30px}.sum b{font:400 3.4rem/1 Italiana;color:var(--brass)}
+.vw{position:sticky;top:0;height:calc(100vh - 90px);max-height:900px}.vw canvas,.vw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:820px){.ft{grid-template-columns:minmax(0,1fr)}.vw{order:-1;height:56vh;position:sticky;top:0;background:var(--night);z-index:2}}
+</style></head><body>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Chalk and Needle Tailoring</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="cloth.html">Cloth</a><a data-p href="fit.html" aria-current=page>The fit</a><a data-p href="shop.html">The shop</a></nav></div></div><main class="w ft"><div><h1>Show us where it’s wrong</h1><p>The chalk line is how it came off the rack. Move the sliders until it looks like yours.</p>
+<label for="ln">Length <output id="o1"></output><input type="range" id="ln" min="0" max="8" value="3"></label><label for="ws">Waist <output id="o2"></output><input type="range" id="ws" min="0" max="8" value="4"></label><label for="sl">Sleeves <output id="o3"></output><input type="range" id="sl" min="0" max="8" value="0"></label>
+<div class="sum"><b id="pr"></b><span id="tx" aria-live="polite"></span><a class="go" id="ask" href="tel:+12145550170">Text us the changes</a></div></div><div class="vw"><img src="img/done.webp" width="800" height="1200" alt="A blue suit jacket"><canvas id="cv" aria-hidden="true"></canvas></div></main>
+<footer class="w foot"><span><b data-name>Chalk and Needle Tailoring</b>, <span data-city>Dallas</span></span><a href="tel:+12145550170">(214) 555-0170</a></footer>
+<script src="../site.js"></script>
+<script>
+// Each half inch is moved on the picture itself; the old outline stays behind in chalk.
+const FN=`vec3 J(float i,vec2 q){return texture2D(A,vec2((clamp(q.x,.004,.996)+i)/4.,clamp(q.y,.003,.997))).rgb;}vec3 wool(vec2 p){vec3 c=vec3(.034,.062,.135);c*=.86+.22*n(p*.9)+.16*n(vec2(p.x*.32+p.y*.32,p.x*.05))+.12*fbm(p*.006);return c*(1.25-.75*distance(u,vec2(.25,.15)));}
+vec3 cloth(float k,vec2 q){vec2 p=abs(mod(q*vec2(.92,1.38)+vec2(.04,.1)+1.,2.)-1.);p=clamp(p,.012,.988);return texture2D(B,(p+vec2(mod(k,3.),floor(k/3.)))/vec2(3.,2.)).rgb;}
+float edge(vec2 q){return smoothstep(0.,.10,min(q.x,1.-q.x))*smoothstep(0.,.10,min(q.y,1.-q.y));}
+vec3 suit(float k,vec2 q){vec3 m=J(3.,q),d=J(2.,q);vec3 c=cloth(k,q)*clamp(m.b/.30,.18,2.1);return mix(d,c,m.g);}`;
+const F=FN+`uniform float l,w,s;void main(){float a=r.x/r.y;vec2 q=u-.5;if(a>.6667)q.x*=a/.6667;else q.y*=.6667/a;q=q*.92+.5;vec2 px=u*r;vec3 o=wool(px);float ed=edge(q)*step(0.,q.x)*step(q.x,1.);vec2 z=q;float side=smoothstep(.255,.225,q.x-(.0+ (.5-q.y)*.13))+smoothstep(.745,.775,q.x+(.5-q.y)*.13);side=clamp(side,0.,1.);
+vec2 b=q;b.x=.5+(q.x-.5)*(1.+w*exp(-pow((q.y-.53)/.13,2.)));b.y=q.y>.55?.55+(q.y-.55)/(1.-l):q.y;vec2 v=q;v.y=q.y>.45?.45+(q.y-.45)/(1.-s):q.y;z=mix(b,v,side);float m=J(3.,z).r;vec3 bg=mix(o,min(J(0.,q),vec3(.05,.09,.18)),ed*.6);o=mix(bg,J(2.,z)*1.12,m*ed);vec3 ch=J(0.,q);float lnn=smoothstep(.22,.42,dot(ch,vec3(.35)));o+=lnn*ed*(1.-m*.78)*vec3(.62,.60,.56);o=mix(vec3(.039,.075,.157),o,edge(u));gl_FragColor=vec4(o,1.);}`;
+const I=[ln,ws,sl],O=[o1,o2,o3],N=["Length","Waist","Sleeves"],P=[38,25,32],q=[0,0,0];let go=()=>{};const inch=v=>v===0?"leave it":(v%2?(v>1?Math.floor(v/2)+" ½":"½"):v/2)+(v<=2?" inch":" inches");
+const say=()=>{const v=I.map(i=>+i.value),c=v.reduce((s,x,i)=>s+(x?P[i]:0),0);v.forEach((x,i)=>O[i].textContent=x?(i===1?"in ":"up ")+inch(x):inch(0));pr.textContent="$"+c;tx.textContent=c?(v.filter(x=>x).length>1?"Ready in five days.":"Ready in two days."):"Then it fits. Wear it.";ask.href="sms:+12145550170?body="+encodeURIComponent("Hello. A jacket, please: "+(v.map((x,i)=>x?`${N[i].toLowerCase()} ${i===1?"in":"up"} ${inch(x)}`:"").filter(Boolean).join(", ")||"I am not sure yet")+". When can I bring it in?");go()};I.forEach(i=>i.oninput=say);say();
+paintStage(cv,["img/jacket.webp","img/cloths.webp"],F,["l","w","s"]).then(d=>{if(!d)return cv.remove();let raf=0;const f=()=>{raf=0;const to=[ln.value*.028,ws.value*.026,sl.value*.022];let m=0;q.forEach((x,i)=>{const n=calm?to[i]:x+(to[i]-x)*.16;m=Math.max(m,Math.abs(n-to[i]));q[i]=n});d(0,1,{l:q[0],w:q[1],s:q[2]});if(m>.0004)raf=requestAnimationFrame(f)};go=()=>raf||=requestAnimationFrame(f);go();new ResizeObserver(go).observe(cv)}).catch(()=>cv.remove());
+</script>
+<script src="../sample.js"></script>
+</body></html>

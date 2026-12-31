@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Ninth Street Barbers</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Alfa Slab One";src:url(../fonts/alfa-slab-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Work Sans";src:url(../fonts/work-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="barber.css">
+<style>
+.c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,80px);padding:16px 0 90px;align-items:start}
+.pic{position:sticky;top:20px;aspect-ratio:560/704;max-height:calc(100vh - 60px);border:14px solid var(--navy);overflow:clip;margin-inline:auto;width:100%;max-width:520px}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic img.in{animation:pull .55s cubic-bezier(.7,0,.2,1)}@keyframes pull{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}.pic i{position:absolute;left:0;right:0;height:12px;background:var(--red);top:-14px}.pic i.in{animation:sq .55s cubic-bezier(.7,0,.2,1)}@keyframes sq{from{top:0}to{top:100%}}
+h1{font-size:clamp(3rem,7vw,6.4rem);line-height:.92;margin-bottom:24px}
+.ls button{display:grid;grid-template-columns:1fr auto;gap:2px 20px;width:100%;text-align:left;border:0;border-bottom:4px solid var(--navy);background:none;padding:15px 6px;color:inherit;transition:padding .2s,background .2s}.ls strong,.ls b{font:400 clamp(1.4rem,2.6vw,2.1rem)/1.1 "Alfa Slab One"}.ls span{grid-column:1;font-size:1.05rem}.ls button[aria-pressed=true]{background:var(--navy);color:var(--cream);padding-left:20px;padding-right:20px}
+.ex{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.ex button{border:3px solid var(--navy);background:none;border-radius:4px;font-weight:600;padding:11px 16px;color:inherit}.ex button[aria-pressed=true]{background:var(--sun)}
+.sum{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.sum b{font:400 3.6rem/1 "Alfa Slab One";color:var(--red)}.sum span{font-size:1.1rem}
+@media(max-width:820px){.c2{grid-template-columns:minmax(0,1fr)}.pic{position:relative;top:0;max-width:none;aspect-ratio:1;border-width:9px}.pic img{object-position:50% 20%}}
+</style></head><body>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Ninth Street Barbers</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="cuts.html" aria-current=page>Cuts and prices</a><a data-p href="shave.html">The shave</a><a data-p href="shop.html">The shop</a></nav></div></div><main class="w c2"><div class="pic" id="pic"></div><div><h1>Point at the wall</h1><div class="ls" id="ls"></div><div class="ex" id="ex"></div><div class="sum"><b id="pr"></b><span id="mi" aria-live="polite"></span><a class="go" id="ask" href="tel:+17185550136">Text for a chair</a></div></div></main>
+<footer class="w foot"><span><b data-name>Ninth Street Barbers</b>, <span data-city>Brooklyn</span></span><a href="tel:+17185550136">(718) 555-0136</a></footer>
+<script src="../site.js"></script>
+<script>
+const C=[["cut","Haircut",32,30,"Scissors and clippers, neck cleaned up"],["fade","Skin fade",38,40,"Down to nothing at the sides"],["long","Long trim",36,35,"Shape without losing length"],["buzz","Buzz cut",24,15,"One guard, all over"],["beard","Beard trim",18,15,"Lined up, oil if you like"],["kids","Kids under 12",22,20,"Booster seat, patience included"]],E=[["Hot towel shave",35,30],["Beard trim",14,15],["Wash",6,5]],on=[0,0,0];let cur=Math.max(0,C.findIndex(c=>"#"+c[0]===location.hash));
+const show=a=>{const m=new Image;m.src=`img/p-${C[cur][0]}.webp`;m.alt="Poster: "+C[cur][1];const old=[...pic.children];const go=()=>{pic.append(m);if(a&&!calm){m.className="in";const b=document.createElement("i");b.className="in";pic.append(b)}setTimeout(()=>old.forEach(o=>o.remove()),a?560:0)};m.decode().then(go,go)};
+ls.innerHTML=C.map(c=>`<button type="button"><strong>${c[1]}</strong><b>$${c[2]}</b><span>${c[4]}</span></button>`).join("");ex.innerHTML=E.map(e=>`<button type="button">Add ${e[0].toLowerCase()}, $${e[1]}</button>`).join("");
+const say=()=>{[...ls.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));ex.children[1].hidden=cur>3;if(cur>3)on[1]=0;[...ex.children].forEach((b,i)=>b.setAttribute("aria-pressed",!!on[i]));const p=C[cur][2]+E.reduce((s,e,i)=>s+on[i]*e[1],0),m=C[cur][3]+E.reduce((s,e,i)=>s+on[i]*e[2],0);pr.textContent="$"+p;mi.textContent=m+" minutes";ask.href="sms:+17185550136?body="+encodeURIComponent(`Hi! ${[C[cur][1],...E.filter((e,i)=>on[i]).map(e=>e[0].toLowerCase())].join(", ")}. When is a chair free?`)};
+[...ls.children].forEach((b,i)=>b.onclick=()=>{if(i===cur)return;cur=i;show(1);say()});[...ex.children].forEach((b,i)=>b.onclick=()=>{on[i]^=1;say()});show(0);say();
+</script>
+<script src="../sample.js"></script>
+</body></html>

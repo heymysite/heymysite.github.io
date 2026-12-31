@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Pinky Promise Nails</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Syne";src:url(../fonts/syne.woff2) format("woff2");font-weight:700 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="nails.css">
+<style>
+body{background:#CDB8F3}
+.story{height:900vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:radial-gradient(90% 70% at 50% 42%,#F6F0FF,#CDB8F3 70%,#B79CEB)}.stage>.w{position:relative;z-index:4}
+.ring{position:absolute;left:50%;top:42%;width:0;height:0;perspective:1500px;z-index:2}.ring>div{position:absolute;transform-style:preserve-3d}.ring img{position:absolute;width:var(--w);height:auto;left:calc(var(--w)/-2);top:calc(var(--w)*-.93);will-change:transform,filter}
+.sd{position:absolute;left:50%;top:calc(42% + 31vh);width:min(70vw,900px);height:9vh;translate:-50% 0;background:radial-gradient(50% 50%,#5b2f8a66,#0000);z-index:1}
+.cp{position:absolute;left:0;right:0;bottom:clamp(22px,6vh,56px);text-align:center;z-index:3;padding:0 5vw}.cp h1{font-size:clamp(2.8rem,8vw,7.6rem);line-height:.9}.cp p{font-size:1.2rem;margin-top:12px}
+.calm .story{height:auto}.calm .stage{position:relative;height:auto;padding-bottom:40px}.calm .ring,.calm .ring>div{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:center}.calm .ring{padding:30px 5vw}.calm .ring img{position:static;width:120px}.calm .cp{position:static}.calm .sd{display:none}
+.end{padding:90px 0;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}.end h2{font-size:clamp(2.5rem,6vw,5.6rem);line-height:.92}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Pinky Promise Nails</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="art.html" aria-current=page>Nail art</a><a data-p href="set.html">Build a set</a><a data-p href="visit.html">Visit</a></nav></div></div><div class="sd"></div><div class="ring"><div id="ri"></div></div><div class="cp" aria-live="polite"><h1 id="nm">Cherry pie</h1><p id="ds"></p></div></div></div>
+<main class="w end"><h2>Five dollars a nail.<br>Mix all ten.</h2><a class="go" data-p href="set.html">Build a set</a></main>
+<footer class="w foot"><span><b data-name>Pinky Promise Nails</b>, <span data-city>Houston</span></span><a href="tel:+17135550181">(713) 555-0181</a></footer>
+<script src="../site.js"></script>
+<script>
+const D=[["cherry","Cherry pie","Hand painted, two coats of gloss"],["chrome","Mirror","Chrome powder, buffed till it shows your teeth"],["french","The French one","Thin white line, done freehand"],["marble","Quarry","Ink dropped in wet gel"],["gold","Leaf","Real gold leaf under glass"],["daisy","Field trip","Nine daisies, five dots each"],["check","Finish line","Tape, patience, black gel"],["glitter","Last call","Glitter that fades before the cuticle"],["pearl","Oyster","Flat-back pearls, sealed in"],["flame","Hot rod","Five flames, one brush"]];
+ri.innerHTML=D.map(d=>`<img src="img/${d[0]}.webp" width="240" height="448" alt="${d[1]}">`).join("");let cur=-1;const say=i=>{if(i!==cur){cur=i;nm.textContent=D[i][1];ds.textContent=D[i][2]}};
+if(calm){document.documentElement.classList.add("calm");nm.textContent="Ten designs";ds.textContent=D.map(d=>d[1]).join(", ")}else{const I=[...ri.children];pinned(story,stage,9.2,(p,t)=>{const W=innerWidth,H=innerHeight,w=Math.min(W*.42,H*.31),R=Math.max(w*1.95,Math.min(W*.42,620)),q=Math.min(9,p),i=Math.round(q),a=i+(q-i)*(1-Math.min(1,(0.5-Math.abs(q-i))*1.1)*.75);stage.style.setProperty("--w",w+"px");
+I.forEach((e,j)=>{const g=(j-a)*Math.PI/5,z=Math.cos(g),n=(z+1)/2;e.style.transform=`translate3d(${Math.sin(g)*R}px,${-(1-z)*H*.05+Math.sin(t*1.2+j)*6}px,${(z-1)*R}px) rotateY(${Math.sin(g)*62+Math.sin(t*.8)*9*n}deg) rotateZ(${Math.sin(g)*9}deg)`;e.style.filter=`brightness(${.62+.4*n}) blur(${(1-n)*3}px)`;e.style.zIndex=Math.round(n*100)});say(i)})}
+</script>
+<script src="../sample.js"></script>
+</body></html>

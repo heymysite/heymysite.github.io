@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Pinky Promise Nails</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Syne";src:url(../fonts/syne.woff2) format("woff2");font-weight:700 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="nails.css">
+<style>
+.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px clamp(24px,5vw,80px);align-items:center;padding-bottom:70px}.hd{position:sticky;top:0;height:calc(100vh - 90px);max-height:920px;display:grid;place-items:end center;overflow:clip}.hx{position:relative;height:100%;aspect-ratio:620/1024}.hx>img{width:100%;height:100%;display:block}
+.nl{position:absolute;border:0;background:none;padding:0;translate:-50% -50%;transform:rotate(var(--r))}.nl::after{content:"";position:absolute;inset:-7px -8px;border:3px solid var(--ink);border-radius:50% 50% 40% 40%;opacity:0;transition:.2s}.nl[aria-pressed=true]::after{opacity:1}.nl img{position:absolute;inset:-3% -5%;width:110%;height:106%;object-fit:fill;filter:drop-shadow(0 3px 3px #3a0f2b66)}.nl img.new{animation:pp .45s cubic-bezier(.3,1.6,.5,1)}@keyframes pp{from{transform:translateY(-140px) rotate(24deg);opacity:0}}
+h1{font-size:clamp(2.7rem,6vw,5.6rem);line-height:.92}.bd p{font-size:1.15rem;margin:14px 0 22px}
+.ds{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.ds button{border:0;border-radius:20px;background:#ffffff8c;padding:12px 8px 10px;font-weight:600;font-size:.95rem;color:inherit;line-height:1.1;transition:.2s}.ds button:hover{background:#fff;transform:translateY(-4px)}.ds img{display:block;height:92px;width:auto;margin:0 auto 8px}
+.tt{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px}.tt b{font:800 3rem/1 Syne}.tt button{background:none;border:0;text-decoration:underline;font-weight:600;color:inherit;padding:12px 0}
+@media(max-width:820px){.bd{grid-template-columns:minmax(0,1fr)}.hd{height:46vh;position:sticky;top:0;z-index:2;background:var(--lav);place-items:start center}.hx{height:172%}.ds img{height:64px}.ds{gap:6px}.ds button{font-size:.82rem;padding:8px 2px}}
+</style></head><body>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Pinky Promise Nails</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="art.html">Nail art</a><a data-p href="set.html" aria-current=page>Build a set</a><a data-p href="visit.html">Visit</a></nav></div></div><main class="w bd"><div class="hd"><div class="hx" id="hx"><img src="img/hand.webp" width="620" height="1024" alt="A hand with five long almond nails"></div></div><div><h1>One hand, five ideas</h1><p id="tx" aria-live="polite"></p><div class="ds" id="ds"></div><div class="tt"><b id="pr"></b><a class="go" id="ask" href="tel:+17135550181">Text us this set</a><button type="button" id="rn">Surprise me</button></div></div></main>
+<footer class="w foot"><span><b data-name>Pinky Promise Nails</b>, <span data-city>Houston</span></span><a href="tel:+17135550181">(713) 555-0181</a></footer>
+<script src="../site.js"></script>
+<script>
+const D=[["cherry","Cherry pie","Hand painted, two coats of gloss"],["chrome","Mirror","Chrome powder, buffed till it shows your teeth"],["french","The French one","Thin white line, done freehand"],["marble","Quarry","Ink dropped in wet gel"],["gold","Leaf","Real gold leaf under glass"],["daisy","Field trip","Nine daisies, five dots each"],["check","Finish line","Tape, patience, black gel"],["glitter","Last call","Glitter that fades before the cuticle"],["pearl","Oyster","Flat-back pearls, sealed in"],["flame","Hot rod","Five flames, one brush"]],N=[[121.4,235.7,46,102,6.6,"pinky"],[200.4,127.1,54,110,5,"ring finger"],[268.9,75,55,118,-.2,"middle finger"],[338.4,129.6,51,111,-5.6,"index finger"],[476.2,400,47,125,15,"thumb"]],P=[-1,-1,-1,-1,-1];let f=2;
+N.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="nl";b.setAttribute("aria-label",n[5]);b.style.cssText=`left:${n[0]/6.2}%;top:${n[1]/10.24}%;width:${n[2]/6.2}%;height:${n[3]/10.24}%;--r:${n[4]}deg`;b.onclick=()=>{f=i;say()};hx.append(b)});const B=[...hx.querySelectorAll(".nl")];
+const put=(i,d,w=0)=>{P[i]=d;const m=new Image;m.src=`img/${D[d][0]}.webp`;m.alt=D[d][1];if(!calm){m.className="new";m.style.animationDelay=w+"ms";m.style.animationFillMode="backwards"}B[i].replaceChildren(m)};
+ds.innerHTML=D.map(d=>`<button type="button"><img src="img/${d[0]}.webp" width="240" height="448" alt="">${d[1]}</button>`).join("");[...ds.children].forEach((b,i)=>b.onclick=()=>{put(f,i);const n=P.findIndex(x=>x<0);f=n>=0?n:(f+1)%5;say()});
+rn.onclick=()=>{const o=D.map((_,i)=>i).sort(()=>Math.random()-.5);N.forEach((_,i)=>put(i,o[i],i*90));say()};
+const say=()=>{const c=P.filter(x=>x>=0).length;B.forEach((b,i)=>b.setAttribute("aria-pressed",i===f));tx.textContent=c<5?`Pick a design for the ${N[f][5]}.`:`All five done. Tap a nail to change it.`;pr.textContent="$"+(60+c*10);ask.href="sms:+17135550181?body="+encodeURIComponent("Hi! Full set, both hands: "+N.map((n,i)=>`${n[5]} ${P[i]<0?"plain red":D[P[i]][1]}`).join(", ")+". When can I come?")};put(2,0);f=1;say();
+</script>
+<script src="../sample.js"></script>
+</body></html>

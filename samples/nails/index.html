@@ -5,46 +5,34 @@
 <title>Pinky Promise Nails</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Syne";src:url(../fonts/syne.woff2) format("woff2");font-weight:700 800;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="nails.css">
 <style>
-body{--p:#C1121F;background:#D9C9F7;color:#3A0F2B;font-family:"DM Sans",sans-serif}
-h1,h2,.b{font-family:Syne,sans-serif;font-weight:800;letter-spacing:-.03em}.b{font-size:1.4rem}
-.hero{position:relative;overflow:clip}
-.g{display:grid;grid-template-columns:1fr 1fr;min-height:720px;gap:24px}
-.t{align-self:center;padding:20px 0 60px;position:relative;z-index:2}
-h1{font-size:clamp(3rem,7vw,6.4rem);line-height:.9}
-.t p{font-size:1.2rem;margin:22px 0 26px;max-width:34ch}
-.go{display:inline-block;background:#3A0F2B;color:#fff;font-weight:600;text-decoration:none;padding:18px 30px;border-radius:99px}
-.hand{align-self:end;position:relative}.hand svg{width:100%;height:auto}
-.nail{fill:var(--p);transition:fill .4s,d .4s}
-.pick{display:grid;gap:18px;margin-bottom:30px}
-.bot{display:flex;gap:12px;flex-wrap:wrap}
-.bot button{width:52px;height:78px;border:0;background:none;padding:0;transition:translate .25s}
-.bot button[aria-pressed=true]{translate:0 -10px}
-.bot svg{width:100%;height:100%}
-.shape{display:flex;gap:8px;flex-wrap:wrap}.shape button{border:2px solid #3A0F2B;background:none;border-radius:99px;padding:9px 18px;font-weight:600}.shape button[aria-pressed=true]{background:#3A0F2B;color:#fff}
-.menu{background:var(--p);color:#fff;transition:background .4s;padding:92px 0}
-.menu .w{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}
-h2{font-size:clamp(2.2rem,4.6vw,4rem);line-height:.95}
-.menu li{display:grid;grid-template-columns:1fr auto auto;gap:28px;font-size:1.3rem;padding:18px 0;border-bottom:2px solid #ffffff70}.menu b{min-width:3em;text-align:right}
-.end{padding:92px 0;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
-@media(max-width:820px){.g{grid-template-columns:1fr;min-height:0}.t{padding:14px 0 0}.menu .w{grid-template-columns:1fr;gap:28px}.menu li{gap:14px;font-size:1.1rem}.menu,.end{padding:64px 0}}
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1050px;overflow:clip;background:linear-gradient(#e9defb,#cdb8f3)}.hero canvas,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:78% 100%}.hero .w{position:relative;z-index:2}
+.t{position:absolute;left:max(5vw,calc(50vw - 620px));bottom:clamp(26px,7vh,70px);z-index:2;width:min(47%,600px)}.t h1{font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.9}.t p{font-size:1.15rem;margin:16px 0 18px;max-width:36ch}
+.bo{display:flex;gap:4px;margin:0 0 14px -6px}.bo button{border:0;background:none;padding:6px;border-radius:14px;flex:0 1 74px;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.bo img{display:block;width:100%;height:auto}.bo button[aria-pressed=true]{transform:translateY(-12px) rotate(-7deg)}
+.sp{display:flex;gap:8px;margin-bottom:22px}.sp button{border:2px solid var(--ink);background:none;border-radius:99px;font-weight:600;padding:9px 18px;color:inherit}.sp button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pr{position:relative;background:#C6A8EE;overflow:clip}.pr img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:contain;object-position:100% 0;transition:filter .5s}.pr .w{position:relative;padding:100px 0;min-height:min(86vh,760px)}.pr h2{font-size:clamp(2.4rem,5vw,4.8rem);line-height:.95;max-width:9ch;margin-bottom:28px}.pr ul{width:min(100%,480px)}.pr li{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:baseline;font-size:1.15rem;padding:15px 18px;border-radius:99px;transition:background .3s;font-weight:600}.pr li:hover{background:#fff}.pr li span{font-weight:400}.pr b{font:800 1.5rem/1 Syne}
+.end{padding:100px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}.end h2{font-size:clamp(2.6rem,7vw,6.8rem);line-height:.9}
+@media(max-width:820px){.hero{height:auto;max-height:none;padding-bottom:36px}.hero canvas,.hero>img{height:440px}.hero .w:first-of-type{z-index:5}.t{position:relative;left:auto;bottom:auto;width:90%;margin:372px auto 0}.t h1{font-size:2.9rem}.bo button{padding:3px}.pr img{width:100%;height:230px}.pr .w{padding:250px 0 60px}.pr li{padding:13px 4px}.end{padding:64px 0}}
 </style></head><body>
-<div class="hero"><div class="w"><div class="nav"><span class="b" data-name>Pinky Promise Nails</span><a href="tel:+17135550181"><b>(713) 555-0181</b></a></div>
-<div class="g"><div class="t"><h1>Which red are you today?</h1><p>Manicures, gel and nail art in <span data-city>Houston</span>. Choose a bottle and try it on.</p><div class="pick"><div class="bot" id="bot"></div><div class="shape" id="sh"><button value="r">Round</button><button value="a">Almond</button><button value="s">Square</button></div></div><a class="go" href="tel:+17135550181">Book this color</a></div>
-<div class="hand"><svg viewBox="0 0 600 640" aria-hidden="true"><g id="hd"></g></svg></div></div></div></div>
-<section class="menu"><div class="w"><h2>Prices, before you sit down</h2><ul><li>Classic manicure <span>30 min</span><b>$28</b></li><li>Gel manicure <span>45 min</span><b>$42</b></li><li>Full set <span>75 min</span><b>$60</b></li><li>Pedicure <span>50 min</span><b>$45</b></li><li>Art, per nail <span>5 min</span><b>$5</b></li></ul></div></section>
-<section class="w end"><h2>Chipped in a week?<br>We fix it free.</h2><a class="go" href="tel:+17135550181">Call (713) 555-0181</a></section>
+<div class="hero"><img src="img/hand.webp" width="620" height="1024" alt="A raised hand with long glossy nails" fetchpriority="high"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Pinky Promise Nails</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="art.html">Nail art</a><a data-p href="set.html">Build a set</a><a data-p href="visit.html">Visit</a></nav></div></div><div class="t"><h1>Which red are you today?</h1><p>Manicures, gel and nail art in <span data-city>Houston</span>. Choose a bottle and try it on.</p><div class="bo" id="bo"></div><div class="sp" id="sp"><button type="button">Almond</button><button type="button">Round</button><button type="button">Square</button></div><a class="go" id="ask" href="tel:+17135550181">Book this color</a></div></div>
+<main><section class="pr"><img id="po" src="img/pour.webp" width="1536" height="1024" alt="Thick glossy polish folding onto itself" loading="lazy"><div class="w"><h2>Prices, before you sit down</h2><ul><li>Classic manicure <span>30 min</span><b>$28</b></li><li>Gel manicure <span>45 min</span><b>$42</b></li><li>Full set <span>75 min</span><b>$60</b></li><li>Pedicure <span>50 min</span><b>$45</b></li><li>Art, per nail <span>5 min</span><b>$5</b></li></ul></div></section>
+<section class="w end"><h2>Chipped in a week?<br>We fix it free.</h2><a class="go" href="tel:+17135550181">Call (713) 555-0181</a></section></main>
+<footer class="w foot"><span><b data-name>Pinky Promise Nails</b>, <span data-city>Houston</span></span><a href="tel:+17135550181">(713) 555-0181</a></footer>
+<script src="../site.js"></script>
 <script>
-const C=[["Cherry","#C1121F"],["Persimmon","#D9480F"],["Rose","#CF2E74"],["Fig","#6A1B5D"],["Midnight","#23347A"],["Pine","#17614B"]];
-bot.innerHTML=C.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}"><svg viewBox="0 0 52 78"><rect x="16" width="20" height="38" rx="5" fill="#3A0F2B"/><rect x="2" y="34" width="48" height="44" rx="13" fill="${c[1]}"/><path d="M11 44v20" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg></button>`).join("");
-const F=[[118,250,74,-20,330],[214,150,80,-7,400],[318,120,82,2,430],[418,160,76,11,400]];
-const N={r:(w)=>`M${-w} 46V6Q${-w}-34 0-34T${w} 6V46Q0 66 ${-w} 46z`,a:(w)=>`M${-w} 46V4Q${-w*.7}-44 0-66Q${w*.7}-44 ${w} 4V46Q0 66 ${-w} 46z`,s:(w)=>`M${-w} 46V-30Q${-w}-40 ${-w+9}-40H${w-9}Q${w}-40 ${w}-30V46Q0 66 ${-w} 46z`};
-let shp="a",col=0;
-const nail=(x,y,w,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path class="nail" d="${N[shp](w)}"/><path d="M${-w*.5}-14V30" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/></g>`;
-function draw(){hd.innerHTML=`<path d="M112 640C70 540 96 430 150 400H440C500 430 560 420 520 520L480 640z" fill="#B9764F"/>`+F.map(([x,y,w,r,l])=>`<g transform="rotate(${r} ${x} ${y+l})"><rect x="${x-w/2}" y="${y}" width="${w}" height="${l}" rx="${w/2}" fill="#B9764F"/><path d="M${x-16} ${y+150}q16 8 32 0M${x-14} ${y+162}q14 7 28 0" stroke="#8F5434" stroke-width="4" fill="none" stroke-linecap="round"/>${nail(x,y+38,w*.33,0)}</g>`).join("")+`<g transform="rotate(38 500 500)"><rect x="452" y="300" width="88" height="320" rx="44" fill="#B9764F"/>${nail(496,342,31,0)}</g>`;
-document.body.style.setProperty("--p",C[col][1]);[...bot.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===col));[...sh.children].forEach(b=>b.setAttribute("aria-pressed",b.value===shp))}
-bot.onclick=e=>{const b=e.target.closest("button");if(b){col=+b.dataset.i;draw()}};sh.onclick=e=>{if(e.target.value){shp=e.target.value;draw()}};draw();
+// Real polish: the red of the photo becomes any color, and each new coat is brushed on nail by nail, cuticle to tip.
+const F=`uniform float t,k,s0,s1,sm;uniform vec3 a,b,g;vec3 coat(vec3 p,vec3 c){float w=min(p.g,p.b);return c*clamp((p.r-w)*1.18,0.,1.25)+w*1.05;}
+vec4 hand(vec2 q,float s,vec3 bg){vec2 z=vec2((q.x+s)/3.,q.y);if(q.x<0.||q.x>1.||q.y<0.)return vec4(bg,0.);vec3 p=texture2D(A,z).rgb,m=texture2D(B,z).rgb;float x=m.b,on=smoothstep(0.,.012,k*1.12-x-.006+(n(vec2(q.x*160.,3.))-.5)*.012);vec3 c=mix(coat(p,a),coat(p,b),on);float edge=smoothstep(.05,.0,abs(k*1.12-x-.02))*step(.01,k)*step(k,.99);c+=edge*.18;float sh=pow(max(0.,sin(q.x*9.-q.y*7.+t*.8)),18.);c+=sh*.16;return vec4(mix(bg,mix(p,c,m.r),m.g),m.g);}
+void main(){vec2 q=vec2((u.x-g.x)*r.x/(g.z*.6055)+.5,(u.y-g.y)*r.y/g.z);vec3 bg=mix(vec3(.93,.885,.99),vec3(.79,.70,.945),u.y);
+float hh=.86-.05*sin(u.x*4.+t*.5)-.025*sin(u.x*9.-t*.8);float y=u.y*1.-hh+.0;vec2 e=vec2(.004,0.);vec3 lc=mix(a,b,smoothstep(0.,.3,k*1.5-abs(u.x-g.x)));float pool=smoothstep(0.,.004,y);
+float w1=sin(u.x*7.+t*.6+sin(u.y*16.-t*.4)*1.3)+sin(u.x*15.-u.y*24.+t*.7)*.4;float sp=smoothstep(1.02,1.2,w1);vec3 lq=lc*(.62+.22*w1+.25*smoothstep(.05,.0,y))+sp*.75+smoothstep(.014,.004,abs(y-.018))*.55;bg-=smoothstep(-.09,0.,y)*(1.-pool)*.07;
+vec4 h1=hand(q,s0,bg);vec4 h2=hand(q,s1,bg);float d=smoothstep(0.,.08,sm*1.16-q.y*1.6-n(q*18.)*.08);vec3 c=mix(h1.rgb,h2.rgb,s0==s1?0.:d);c=mix(c,lq,pool);gl_FragColor=vec4(c,1.);}`;
+const C=[["cherry","#D0021B"],["persimmon","#F4511E"],["hot pink","#EE1668"],["violet","#7D12C6"],["cobalt","#0A20DC"],["emerald","#078A3C"]],SH=["almond","round","square"],rgb=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255),HUE=[0,16,-22,-82,-128,140];let c0=0,c1=0,k=1,s0=0,s1=0,sm=1;
+bo.innerHTML=C.map((c,i)=>`<button type="button" aria-label="${c[0]}"><img src="img/b${i}.webp" width="200" height="345" alt=""></button>`).join("");
+const say=()=>{[...bo.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===c1));[...sp.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===s1));po.style.filter=`hue-rotate(${HUE[c1]}deg)`;ask.href="sms:+17135550181?body="+encodeURIComponent(`Hi! ${C[c1][0]} on ${SH[s1]} nails, please. When are you free?`)};
+[...bo.children].forEach((b,i)=>b.onclick=()=>{if(i===c1)return;if(k>.5)c0=c1;c1=i;k=calm?1:0;say()});[...sp.children].forEach((b,i)=>b.onclick=()=>{if(i===s1)return;s0=s1;s1=i;sm=calm?1:0;say()});say();
+paintStage(cv,["img/hands.webp","img/mask.webp"],F,["t","k","s0","s1","sm","a","b","g"]).then(d=>{if(!d)return cv.remove();let on=true,l=0,raf=0;const f=t=>{raf=0;const dt=Math.min(.05,(t-l)/1000);l=t;if(!calm){k=Math.min(1,k+dt/1.7);sm=Math.min(1,sm+dt/.8)}if(sm>=1)s0=s1;const W=cv.clientWidth,H=cv.clientHeight,m=innerWidth<=820;d(0,1,{t:calm?2:t/1000%600,k,s0,s1,sm,a:rgb(C[c0][1]),b:rgb(C[c1][1]),g:m?[.5,.17,H*.98]:[.74,.115,H*.99]});if(on)raf=requestAnimationFrame(f)};new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(f)}).observe(cv)}).catch(()=>cv.remove());
 </script>
 <script src="../sample.js"></script>
 </body></html>

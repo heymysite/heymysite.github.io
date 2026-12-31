@@ -1,0 +1,8 @@
+/* Shared by the La Esquina pages: ink, paper and buttons. */
+:root{--ink:#14100E;--cream:#F6E8CB;--pink:#E5317A;--teal:#0C7F7C;--sun:#F5AE1C;--red:#D92B26;--nav-bg:#F6E8CB;--nav-ink:#14100E;--nav-on:#E5317A;--nav-on-ink:#fff;--nav-r:10px}
+body{background:var(--cream);color:var(--ink);font-family:Cabin,sans-serif}
+h1,h2,h3,.b{font-family:"Lilita One",sans-serif;font-weight:400}.b{font-size:1.6rem}
+.links{border:3px solid var(--ink)}
+.go{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;padding:15px 26px;border-radius:10px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:.15s}.go:hover{translate:3px 3px;box-shadow:2px 2px 0 var(--ink)}
+.nav>.b{background:var(--cream);border:3px solid var(--ink);border-radius:10px;padding:7px 14px;color:var(--ink)}
+@media(max-width:900px){.nav>.b{font-size:1.2rem}.menu{border:3px solid var(--ink)}}

@@ -65,69 +65,120 @@ function choice(box, fn) {
 }
 
 
-/* ---------- Home: your name on the sign, your site in the window ---------- */
+// The things in each shop, the biggest one first.
+const toys = {"pets":["s4","duck","brush","s2","dryer","scissors","shampoo","pug"],"bakery":["cinnamon","croissant","muffin","pie","sourdough","cinnamon-cut","muffin-cut","baguette-cut"],"barber":["chair-up","scissors","comb","brush","clipper","razor","towel"],"tacos":["cook","t-asada","lime","soda","bowl","t-pastor","chips","avocado"],"music":["piano","guitar","n6","n2","drums","trumpet","maracas","n7"],"nails":["hand","b0","b2","cherry","b3","daisy","b4","flame"],"plumber":["box","wrench","faucet","valve","shower","burst","plunger","elbow"],"party":["gifts","flamingo","balloons","disco","cake","lantern","bouquet","palm"],"auto":["tire","brake","battery","oil","plug","star","muffler","steam"],"dental":["crown","brush","apple","mirror","paste","floss","aligner"],"cleaning":["vacuum","glove","spray","duster","mop","lemon","towels"],"painting":["can","brush","roller","b0","b1","b3","tape","b4"],"gym":["bell","dumb","p10","chalk","rope","p35","wraps","belt"],"garden":["p-tree","p-mower","p-bed","p-patio","p-veg"],"handyman":["drill","hammer","tape","wrench","pliers","saw","putty","chair"],"law":["scales","key","pen","rings","house"],"cafe":["plate-bun","plate-toast","plate-bread","plate-cheese"],"spa":["stones","towel","oil","orchid","candle","salt"],"builder":["garage","stair","kitchen","bath","deck"],"tattoo":["heart","snake","moth","moon","dagger","eye","fern","candle"],"electrician":["/assets/img/toys/electrician/1bulb","/assets/img/toys/electrician/2hat","/assets/img/toys/electrician/3meter","/assets/img/toys/electrician/4strip","/assets/img/toys/electrician/5cable","/assets/img/toys/electrician/6switch","/assets/img/toys/electrician/7breaker","/assets/img/toys/electrician/8wire"],"tailor":["/assets/img/toys/tailor/1machine","/assets/img/toys/tailor/2pins","/assets/img/toys/tailor/3thread","/assets/img/toys/tailor/4shears","/assets/img/toys/tailor/5suit","/assets/img/toys/tailor/6tape","/assets/img/toys/tailor/7button","/assets/img/toys/tailor/8tie"],"detailing":["/assets/img/toys/detailing/1car","/assets/img/toys/detailing/2bucket","/assets/img/toys/detailing/3spray","/assets/img/toys/detailing/4polish","/assets/img/toys/detailing/5wheel","/assets/img/toys/detailing/6towel","/assets/img/toys/detailing/7brush","/assets/img/toys/detailing/8gun"],"salon":["/assets/img/toys/salon/1dryer","/assets/img/toys/salon/2spray","/assets/img/toys/salon/3mirror","/assets/img/toys/salon/4brush","/assets/img/toys/salon/5hair","/assets/img/toys/salon/6scissors","/assets/img/toys/salon/7iron","/assets/img/toys/salon/8rollers"]};
+/* ---------- Home: what is in the shop jumps out of the window, and goes back in ---------- */
 const hero = $("[data-hero]");
 if (hero) {
-  const shop = $(".shop", hero), win = $(".wn", shop), shot = $("img", win), shut = $(".sh", shop), copy = $(".copy", hero), input = $("#h-name"), kind = $("#h-trade"), inside = $(".inside", hero), go = $("a", inside);
-  let trade = samples[store.get("trade")] ? store.get("trade") : "bakery", f = null, timers = [], n = 0;
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const name = () => input.value.trim();
-  const paint = t => { sign(shop, t || name() || samples[trade][2]); go.href = url(trade, name()); };
-  // The page in the window is as wide as the visitor's screen, so nothing is cut off once they are inside. s: zoom of the shop, x and y: its shift.
-  let zoom = [1, 0, 0];
-  const size = () => {
-    if (!f) return;
-    const [s, x, y] = zoom, W = document.documentElement.clientWidth, w = win.clientWidth, h = win.clientHeight, H = Math.ceil(Math.max(innerHeight, W * h / w));
-    const l = shop.offsetLeft + shop.offsetWidth * .3645 + x - w * s / 2, t = shop.offsetTop + shop.offsetHeight * .523 + y - h * s / 2;
-    const a = Math.max(0, l), k = (Math.min(W, l + w * s) - a) / W;
-    f.style.width = W + "px"; f.style.height = H + "px";
-    f.style.transform = `translate(${(a - l) / s}px,${(Math.max(0, t) - t) / s}px) scale(${k / s})`;
+  const shop = $(".shop", hero), win = $(".wn", shop), shot = $("img", win), shut = $(".sh", shop), board = $(".sg b", shop), input = $("#h-name"), kind = $("#h-trade"), hold = $(".hold-it", hero), box = $(".toys", hero);
+  const order = Object.keys(toys);
+  let trade = samples[store.get("trade")] ? store.get("trade") : "pets", f = null, n = 0, timer = 0, playing = false;
+  const name = () => input.value.trim(), label = () => name() || samples[trade][2];
+  const pic = t => `/assets/shots/${t}-d.webp`, toy = (t, k) => (k[0] === "/" ? k : `/samples/${t}/img/${k}`) + ".webp";
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* The things. Each one hangs on a spring at its own place around the window. */
+  // x and y: place on the shop, w: size, all in hundredths of its width and height; d: how near it is.
+  const far = [[73, 76, 25, 1], [21, 88, 16, 1.3], [7, 47, 13, .8], [22, 3, 13, .5], [82, 5, 15, .6], [92, 41, 12, .9], [52, 90, 11, 1.2], [51, -3, 11, .4]];
+  const slim = [[50, 84, 19, 1], [17, 87, 15, 1.3], [12, 53, 10, .8], [14, 8, 11, .5], [58, 9, 12, .6], [62, 55, 10, .9], [33, 93, 9, 1.2]];
+  let things = [], W = 0, H = 0, run = 0, before = 0;
+  const mouse = {x: -9999, y: -9999}, tilt = {x: 0, y: 0};
+  const measure = () => { W = box.clientWidth; H = box.clientHeight; };
+  const at = (o, i) => { const [x, y, w, d] = o.place; o.d = d; o.w = W * w / 100; o.hx = W * x / 100; o.hy = H * y / 100; };
+  const draw = o => { o.el.style.transform = `translate(${(o.x - o.w / 2).toFixed(1)}px,${(o.y - o.w / 2).toFixed(1)}px) rotate(${o.r.toFixed(2)}deg) scale(${Math.max(0, o.s).toFixed(3)})`; };
+  const door = () => [W * .3645, H * .523];
+  function frame(now) {
+    const dt = Math.min(.032, (now - before) / 1000 || .016); before = now;
+    const [cx, cy] = door();
+    for (const o of things) {
+      if (now < o.go) continue;
+      let tx = o.hx, ty = o.hy, ts = 1, k = 46, c = 6.5;
+      if (o.home) { tx = cx; ty = cy; ts = 0; k = 120; c = 15; }
+      else if (!o.held) { tx += tilt.x * 26 * o.d; ty += tilt.y * 16 * o.d + Math.sin(now / 1100 + o.i * 1.7) * W * .006; }
+      if (o.held) { const px = o.x, py = o.y; o.x += (mouse.x + o.gx - o.x) * .45; o.y += (mouse.y + o.gy - o.y) * .45; o.vx = (o.x - px) / dt; o.vy = (o.y - py) / dt; }
+      else {
+        const dx = o.x - mouse.x, dy = o.y - mouse.y, q = Math.hypot(dx, dy) || 1, near = o.w * .5 + W * .05;
+        let ax = (tx - o.x) * k - o.vx * c, ay = (ty - o.y) * k - o.vy * c;
+        if (!o.home && q < near && !box.classList.contains("grab")) { const p = (1 - q / near) * W * 3.4; ax += dx / q * p; ay += dy / q * p; }
+        o.vx += ax * dt; o.vy += ay * dt; o.x += o.vx * dt; o.y += o.vy * dt;
+      }
+      o.vr += ((o.tr + o.vx * .012 - o.r) * 40 - o.vr * 5) * dt; o.r += o.vr * dt;
+      o.vs += ((ts - o.s) * (o.home ? 160 : 90) - o.vs * (o.home ? 22 : 11)) * dt; o.s += o.vs * dt;
+      draw(o);
+    }
+    run = near(hero) && !document.hidden ? requestAnimationFrame(frame) : 0;
+  }
+  const wake = () => { if (!run && !calm && things.length) { before = performance.now(); run = requestAnimationFrame(frame); } };
+  addEventListener("scroll", wake, {passive: true}); document.addEventListener("visibilitychange", wake);
+  const load = t => Promise.all((toys[t] || []).slice(0, (wide.matches ? far : slim).length).map(k => { const el = new Image(); el.alt = ""; el.draggable = false; el.src = toy(t, k); return el.decode().then(() => el, () => null); })).then(l => l.filter(Boolean));
+  const out = els => {
+    measure();
+    const [cx, cy] = door(), spots = wide.matches ? far : slim, now = performance.now();
+    things = els.map((el, i) => {
+      const k = el.naturalWidth / el.naturalHeight, o = {el, i, place: spots[i], x: cx, y: cy, r: 0, s: 0, vs: 5, tr: [-3, 8, -10, 7, -8, 9, -6, 5][i], go: now + i * 65};
+      at(o);
+      // Same visual weight for long and tall things; the image is centred in a square.
+      el.style.width = o.w + "px"; el.style.height = o.w + "px";
+      o.vx = (o.hx - cx) * 5.5; o.vy = (o.hy - cy) * 5.5 - H * .9; o.vr = (i % 2 ? 1 : -1) * 340;
+      if (calm) { o.x = o.hx; o.y = o.hy; o.s = 1; o.r = o.tr; draw(o); } else draw(o);
+      return o;
+    });
+    box.replaceChildren(...els); wake();
   };
-  // The page in the window is the real sample. On a phone a picture of it is enough.
-  const live = () => {
+  const back = async () => { const now = performance.now(); things.forEach((o, i) => { o.home = true; o.held = false; o.go = now + i * 35; }); if (things.length && !calm) await wait(520); };
+  const spot = e => { const r = box.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
+  hero.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; spot(e); tilt.x = .5 - e.clientX / innerWidth; tilt.y = .5 - e.clientY / innerHeight; }, {passive: true});
+  hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; tilt.x = tilt.y = 0; });
+  box.addEventListener("pointerdown", e => {
+    const o = things.find(o => o.el === e.target); if (!o || o.home || calm) return;
+    // A finger gives it a push, so the page can still scroll; a mouse picks it up.
+    if (e.pointerType !== "mouse") { o.vy -= H * 1.5; o.vr += 520; return; }
+    e.preventDefault(); spot(e); play(false);
+    o.held = true; o.gx = o.x - mouse.x; o.gy = o.y - mouse.y; box.classList.add("grab"); o.el.style.zIndex = 5;
+    addEventListener("pointerup", () => { o.held = false; o.el.style.zIndex = ""; box.classList.remove("grab"); const v = Math.hypot(o.vx, o.vy), m = W * 3; if (v > m) { o.vx *= m / v; o.vy *= m / v; } }, {once: true});
+  });
+
+  /* The window: a picture of the sample, or the real page once there is a name to show. */
+  const size = () => { if (f) { const k = win.clientWidth / 1280; f.style.cssText = `width:1280px;height:${Math.ceil(win.clientHeight / k)}px;transform:scale(${k})`; } measure(); things.forEach(o => { at(o); o.el.style.width = o.el.style.height = o.w + "px"; if (calm) { o.x = o.hx; o.y = o.hy; draw(o); } }); };
+  const real = () => {
     f?.remove(); f = null;
-    if (!wide.matches) return;
-    f = Object.assign(document.createElement("iframe"), {tabIndex: -1, title: "Sample website", src: url(trade, name())});
-    const me = f; f.addEventListener("load", () => setTimeout(() => me.classList.add("ok"), 300));
-    win.append(f); size();
+    if (!name() || !wide.matches) return;
+    const me = f = Object.assign(document.createElement("iframe"), {tabIndex: -1, title: "Sample website", src: url(trade, name())});
+    f.addEventListener("load", () => setTimeout(() => me.classList.add("ok"), 300)); win.append(f); size();
   };
   const up = v => shut.style.setProperty("--up", v);
-  const swap = t => {
-    const id = ++n; trade = t; store.set("trade", t); kind.value = t; paint();
-    const put = () => { if (id !== n) return; shot.src = `/assets/shots/${t}-d.webp`; live(); (shot.decode ? shot.decode().catch(() => {}) : Promise.resolve()).then(() => setTimeout(() => id === n && up(1), 260)); };
-    if (calm) return put();
-    up(0); setTimeout(put, 580);
+  const show = async t => {
+    const id = ++n, els = load(t), img = new Image(); img.src = pic(t);
+    await back(); if (id !== n) return;
+    if (!calm) { up(0); await wait(430); if (id !== n) return; }
+    const ready = await Promise.race([els, wait(4000).then(() => [])]); await Promise.race([img.decode().catch(() => {}), wait(4000)]);
+    if (id !== n) return;
+    trade = t; kind.value = t; shot.src = pic(t); real(); sign(shop, label());
+    if (!calm && !name()) board.animate({translate: ["0 120%", "0 0"], opacity: [0, 1]}, {duration: 480, easing: "cubic-bezier(.2,.8,.2,1)"});
+    await wait(calm ? 0 : 120); if (id !== n) return;
+    up(1); await wait(calm ? 0 : 230); if (id !== n) return;
+    out(ready);
   };
-  const stop = () => { timers.forEach(clearTimeout); timers = []; if (!name()) paint(); };
-  input.value = store.get("name");
+  const next = () => order[(order.indexOf(trade) + 1) % order.length];
+  const tick = async () => {
+    clearTimeout(timer); if (!playing) return;
+    // Not while somebody is reaching for one of the things.
+    if (!document.hidden && near(hero) && !things.some(o => Math.hypot(o.x - mouse.x, o.y - mouse.y) < o.w)) { await show(next()); load(next()); }
+    clearTimeout(timer); if (playing) timer = setTimeout(tick, 4600);
+  };
+  const play = on => { playing = on; hold.classList.toggle("off", !on); hold.setAttribute("aria-label", on ? "Stop changing the shop" : "Keep changing the shop"); clearTimeout(timer); if (on) timer = setTimeout(tick, 5200); };
+  input.value = store.get("name"); kind.value = trade; sign(shop, label());
   shut.firstElementChild.style.transition = "none"; if (!calm) up(0); shut.offsetWidth; shut.firstElementChild.style.transition = "";
-  kind.value = trade; paint();
-  kind.addEventListener("change", () => { stop(); swap(kind.value); });
-  input.addEventListener("focus", stop);
-  input.addEventListener("input", () => { store.set("name", name()); paint(); f?.contentWindow?.postMessage({name: name()}, location.origin); });
-  $("form", hero).addEventListener("submit", e => { e.preventDefault(); location.href = url(trade, name()); });
-  $$("a,button", copy).forEach(b => b.addEventListener("pointerdown", stop));
-  setTimeout(() => swap(trade), calm ? 0 : 60);
-  // Left alone, it writes one name on the sign and opens two more shops.
-  if (!calm && !name() && !store.get("trade")) {
-    const type = (text, at) => [...text].forEach((_, i) => later(() => paint(text.slice(0, i + 1)), at + i * 70));
-    type("Rosa’s Bakery", 2300);
-    later(() => { swap("pets"); store.set("trade", ""); }, 6500); type("Happy Tails", 8000);
-    later(() => { swap("barber"); store.set("trade", ""); }, 11800); type("Miller & Sons", 13300);
-  }
+  hold.addEventListener("click", () => { play(!playing); if (playing) tick(); });
+  kind.addEventListener("pointerdown", () => play(false));
+  kind.addEventListener("change", () => { play(false); store.set("trade", kind.value); show(kind.value); });
+  input.addEventListener("focus", () => play(false));
+  input.addEventListener("input", () => { store.set("name", name()); sign(shop, label()); if (f) f.contentWindow?.postMessage({name: name()}, location.origin); else real(); });
+  const open = () => { store.set("trade", trade); location.href = url(trade, name()); };
+  win.addEventListener("click", open);
+  $("form", hero).addEventListener("submit", e => { e.preventDefault(); open(); });
   new ResizeObserver(size).observe(win);
-  if (!calm) scenes.push(() => {
-    if (!wide.matches) { shop.style.transform = copy.style.cssText = ""; return; }
-    if (!near(hero)) return;
-    const p = along(hero), z = ease(clamp((p - .06) / .66)), W = document.documentElement.clientWidth, H = innerHeight, sw = shop.offsetWidth, sh = shop.offsetHeight;
-    const cx = shop.offsetLeft + sw * .3645, cy = shop.offsetTop + sh * .523, S = Math.max(W / (sw * .488), H / (sh * .396)), s = Math.pow(S, z), m = (s - 1) / (S - 1);
-    zoom = [s, (W / 2 - cx) * m, (H / 2 - cy) * m]; size();
-    shop.style.transform = `translate(${zoom[1]}px,${zoom[2]}px) scale(${s})`;
-    copy.style.opacity = 1 - clamp(p / .16); copy.style.translate = `${-p * 90}vw 0`; copy.style.visibility = p > .17 ? "hidden" : "";
-    $(".pave", hero).style.opacity = 1 - clamp(p / .3);
-    inside.classList.toggle("on", p > .74);
-    if (p > .02) stop();
-  });
+  show(trade); play(!calm);
 }
 
 /* ---------- Home: walk down the street while it gets dark ---------- */

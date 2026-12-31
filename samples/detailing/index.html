@@ -7,38 +7,98 @@
 <style>@font-face{font-family:"Krona One";src:url(../fonts/krona-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
 <link rel="stylesheet" href="../base.css">
 <style>
-body{background:#0B3A42;color:#E6F5F4;font-family:Manrope,sans-serif}
+body{background:#0B2A30;color:#E6F5F4;font-family:Manrope,sans-serif}
 h1,h2,.b{font-family:"Krona One",sans-serif;font-weight:400}
-.go{background:#FF5A4E;color:#25090A;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:99px;display:inline-block}
-.hero{overflow:clip;padding-bottom:36px}
-h1{font-size:clamp(2.1rem,5.6vw,5rem);padding:38px 0 14px;max-width:15ch}
-.hero p{max-width:44ch;font-size:1.15rem}
-.car{position:relative;margin-top:44px;z-index:0}.car::before{content:"";position:absolute;inset:-4% -50vw 17%;background:linear-gradient(#FF8F7A,#FFC9A8);z-index:-1}
-.car svg{width:100%;height:auto}
-.car .clean{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,42%))}
-.car::after{content:"";position:absolute;top:0;bottom:10%;left:var(--x,42%);width:4px;margin-left:-2px;background:#fff}
-.hero label{display:block;font-weight:700;margin-top:18px}
-input[type=range]{accent-color:#FF5A4E}
-.pk{padding:96px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.pk article{padding:0 34px;border-left:2px solid #2F6871}
-.pk .b{font-size:1.15rem}.pk strong{display:block;font:400 clamp(2.2rem,4.4vw,3.6rem)/1 "Krona One";margin:18px 0;color:#FFB9A0}
-.pk li{padding:7px 0}
-.end{background:#DDF3F2;color:#0B3A42;padding:84px 0}
-.end .w{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.end h2{font-size:clamp(1.6rem,3.4vw,2.8rem)}.end p{margin:16px 0 26px}
-@media(max-width:760px){.pk,.end .w{grid-template-columns:1fr;gap:44px}.pk article{padding:0 0 0 22px}}
+.go{background:#FF5A4E;color:#25090A;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:99px;display:inline-block;border:0}
+.hero{position:relative;height:max(60vw,640px);overflow:clip;background:#C56056;color:#0A2126;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.hero>img,.hero>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero>img{object-fit:cover;object-position:50% 0}
+.hero .w:not(.low){position:relative;z-index:2}.nav .go{background:#0A2126;color:#fff;padding:13px 24px}
+h1{font-size:clamp(1.75rem,4.1vw,4.4rem);line-height:1.1;padding-top:1vw}
+.low{position:absolute;z-index:2;left:0;right:0;bottom:26px;color:#E6F5F4;display:flex;justify-content:space-between;align-items:end;gap:40px}
+.low p{max-width:44ch;font-size:1.1rem}
+.met{display:flex;align-items:center;gap:20px;white-space:nowrap}.met output{font:400 clamp(1.6rem,3vw,2.8rem)/1 "Krona One";min-width:3.2em;text-align:right;color:#FFB9A0}
+.met button{border:2px solid #E6F5F4;background:#0B2A30b3;color:#fff;font-weight:700;border-radius:99px;padding:13px 22px}
+.pk{padding:110px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pic{position:relative;overflow:clip;aspect-ratio:4/5;border-radius:4px}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0B2A3000,#0B2A30)}
+.pic div{position:absolute;z-index:1;left:24px;right:20px;bottom:18px}
+.pk .b{font-size:1.1rem}.pk strong{display:block;font:400 clamp(2.4rem,4.4vw,3.8rem)/1 "Krona One";margin-top:12px;color:#FFB9A0}
+.pk ul{padding:20px 24px 0}.pk li{padding:7px 0}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pic img,.van img{animation:zoom linear both;animation-timeline:view()}}}
+@keyframes zoom{from{transform:scale(1.22)}to{transform:scale(1)}}
+.van{background:#FFC9A8;color:#0A2126;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+.van figure{overflow:clip;height:100%}.van img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.van>div{padding:64px clamp(24px,5vw,72px)}.van h2,.end h2{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.15}.van p{margin:18px 0 28px;font-size:1.15rem}
+.end{position:relative;background:#04181b url(img/beads.webp) 100% 50%/cover;padding:clamp(110px,14vw,210px) 0}
+.end p{margin:18px 0 28px;font-size:1.15rem}.end .w>*{max-width:32ch}.end h2{max-width:14ch!important}
+@media(max-width:760px){.hero{height:700px}.nav .b{font-size:.95rem}h1{padding-top:0;font-size:1.72rem}h1 br{display:none}.low{flex-direction:column;align-items:start;gap:14px;bottom:20px}.low p{font-size:1rem}.met{width:100%;justify-content:space-between}.met output{text-align:left}.pk,.van{grid-template-columns:1fr;gap:44px}.van{gap:0}.pk{padding:64px 0}.pic{aspect-ratio:1}.van img{min-height:0;aspect-ratio:3/2}.end{background-image:linear-gradient(90deg,#04181be0,#04181b40),url(img/beads.webp)}}
 </style></head><body>
-<div class="hero"><div class="w"><div class="nav"><b class="b" data-name>Tidewater Auto Detail</b><a class="go" href="tel:+13055550127">Book a wash</a></div>
-<h1>Remember the day you bought it?</h1><p>We bring that shine back. Hand wash, polish and a clean interior, at your home or at our shop in <span data-city>Miami</span>.</p>
-<div class="car" id="car"><svg viewBox="0 0 1200 380" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#8b7d6d"/><stop offset="1" stop-color="#5f554b"/></linearGradient></defs><g id="c1"></g></svg>
-<svg class="clean" viewBox="0 0 1200 380" aria-hidden="true"><defs><linearGradient id="r" x2="0" y2="1"><stop stop-color="#1599A5"/><stop offset=".42" stop-color="#0A5C67"/><stop offset=".5" stop-color="#C8FBFF"/><stop offset=".55" stop-color="#0E7683"/><stop offset="1" stop-color="#053941"/></linearGradient></defs><g id="c2"></g></svg></div>
-<label for="s">Drag to wash it</label><input type="range" id="s" min="0" max="100" value="42"></div></div>
-<section class="w pk"><article><h2 class="b">Outside</h2><strong>$79</strong><ul><li>Hand wash and dry</li><li>Wheels and tires</li><li>Spray wax</li></ul></article><article><h2 class="b">Inside and out</h2><strong>$159</strong><ul><li>Everything outside</li><li>Seats and carpets shampooed</li><li>Glass, dash and doors</li></ul></article><article><h2 class="b">Full polish</h2><strong>$340</strong><ul><li>Everything above</li><li>Light scratches polished out</li><li>Coating that beads water</li></ul></article></section>
-<section class="end"><div class="w"><div><h2>No garage? No problem.</h2><p>We bring our own water and power. All we need is the car and the keys.</p><a class="go" href="tel:+13055550127">Call (305) 555-0127</a></div><p>Monday to Saturday, 8 am to 6 pm<br><span data-city>Miami</span> and 25 miles around</p></div></section>
+<div class="hero" id="hero"><img id="pic" src="img/clean.webp" width="1536" height="1024" alt="A dark teal sedan in a coral studio, half covered in mud and half washed" fetchpriority="high"><canvas id="gl" aria-hidden="true"></canvas><canvas id="wt" aria-hidden="true"></canvas>
+<div class="w"><div class="nav"><b class="b" data-name>Tidewater Auto Detail</b><a class="go" href="tel:+13055550127">Book a wash</a></div>
+<h1>Remember the day <br>you bought it?</h1></div>
+<div class="w low" style="margin-inline:auto"><p>We bring that shine back. Hand wash, polish and a clean interior, at your home or at our shop in <span data-city>Miami</span>.</p>
+<div class="met" id="met" hidden><output id="pc">0%</output><button type="button" id="all">Wash it all</button></div></div></div>
+<section class="w pk"><article><div class="pic"><img src="img/wheel.webp" width="1080" height="720" alt="Foam sliding off a clean alloy wheel" loading="lazy"><div><h2 class="b">Outside</h2><strong>$79</strong></div></div><ul><li>Hand wash and dry</li><li>Wheels and tires</li><li>Spray wax</li></ul></article><article><div class="pic"><img src="img/inside.webp" width="1080" height="720" alt="Spotless cream leather seats" loading="lazy"><div><h2 class="b">Inside and out</h2><strong>$159</strong></div></div><ul><li>Everything outside</li><li>Seats and carpets shampooed</li><li>Glass, dash and doors</li></ul></article><article><div class="pic"><img src="img/polish.webp" width="1080" height="720" alt="A hood half scratched and half polished to a mirror" loading="lazy" style="object-position:58% 50%"><div><h2 class="b">Full polish</h2><strong>$340</strong></div></div><ul><li>Everything above</li><li>Light scratches polished out</li><li>Coating that beads water</li></ul></article></section>
+<section class="van"><figure><img src="img/van.webp" width="1536" height="1024" alt="Our van with its own water tank and power, parked at a customer’s house" loading="lazy"></figure><div><h2>No garage? No problem.</h2><p>We bring our own water and power. All we need is the car and the keys.</p><a class="go" style="background:#0A2126;color:#fff" href="tel:+13055550127">Call (305) 555-0127</a></div></section>
+<section class="end"><div class="w"><h2>Rain should roll right off</h2><p>Monday to Saturday, 8 am to 6 pm<br><span data-city>Miami</span> and 25 miles around</p><a class="go" href="tel:+13055550127">Book a wash</a></div></section>
 <script>
-const body=(f,dirt)=>`<ellipse cx="600" cy="352" rx="560" ry="14" fill="#05252b" opacity=".5"/><path d="M40 268c0-46 26-66 96-78l150-24C360 104 440 66 566 66h104c96 0 170 34 246 98l150 22c62 10 94 36 94 84v18c0 16-12 28-28 28H68c-16 0-28-12-28-28z" fill="url(#${f})"/><path d="M330 166c54-46 114-68 206-68h24v68zM592 98h70c74 0 126 22 184 68H592z" fill="${dirt?"#6f6a5f":"#D8FBFF"}"/><path d="M576 176v130M650 206h54M380 206h54" stroke="#0004" stroke-width="7" stroke-linecap="round"/><path d="M1090 214h58v26h-50z" fill="${dirt?"#b3a88b":"#fff"}"/><g fill="#101c1f"><circle cx="270" cy="296" r="70"/><circle cx="920" cy="296" r="70"/></g><g fill="${dirt?"#6b6257":"#EAF7F8"}"><circle cx="270" cy="296" r="40"/><circle cx="920" cy="296" r="40"/></g>`;
-c1.innerHTML=body("g",1)+Array.from({length:70},(_,i)=>`<circle cx="${70+(i*157)%1060}" cy="${180+(i*61)%120}" r="${2+i%6}" fill="#3f372e" opacity=".5"/>`).join("");
-c2.innerHTML=body("r",0)+`<path d="M700 40l10 26 26 10-26 10-10 26-10-26-26-10 26-10z" fill="#fff"/><path d="M1040 120l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#fff"/>`;
-s.oninput=()=>car.style.setProperty("--x",100-s.value+"%");s.value=62;s.oninput();
+// The pointer is a hose. It paints a "washed" mask, and a shader shows mud, foam or clean paint from it.
+const FS=`precision highp float;varying vec2 u;uniform sampler2D C,D,M,K;uniform vec2 r;uniform vec3 v;uniform float t,sh;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float bub(vec2 p){vec2 i=floor(p),f=fract(p);float d=1.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);d=min(d,length(g+vec2(h(i+g),h(i+g+9.))-f));}return d;}
+void main(){vec2 q=(u*r-v.yz)/(v.x*r.x*vec2(1.,.66667));
+vec2 m=texture2D(M,q).rg;float k=texture2D(K,q).r*step(0.,q.x)*step(q.x,1.)*step(0.,q.y)*step(q.y,1.);
+float g=n(q*vec2(90.,60.))*.6+n(q*vec2(260.,170.))*.4;
+float c=smoothstep(.3,.62,m.r+(g-.5)*.35);
+float f=smoothstep(.12,.75,m.g+(g-.5)*.3)*k;
+vec2 w=q+(vec2(n(q*70.+t),n(q*70.-t))-.5)*.006*m.g*k;
+if(q.y<0.||q.y>1.){vec3 z=vec3(0.);for(int i=-6;i<=6;i++)z+=texture2D(C,vec2(q.x+float(i)*.03,clamp(q.y,.004,.996))).rgb;gl_FragColor=vec4(z/13.,1.);return;}
+vec3 a=texture2D(D,w).rgb,b=texture2D(C,w).rgb,o=mix(a,b,c);
+float e=c*(1.-c)*4.;o=mix(o,vec3(.27,.19,.12),e*.35*k);
+float s1=bub(q*vec2(150.,100.)),s2=bub(q*vec2(330.,220.)+4.);
+vec3 foam=vec3(.86,.93,.94)+.16*smoothstep(.5,.0,s1)-.22*smoothstep(.45,.85,s1)-.08*smoothstep(.4,.8,s2);
+o=mix(o,foam,f*.93);
+float l=q.x+q.y*.35-sh*1.7+.2;o+=vec3(1.,.86,.78)*exp(-l*l*180.)*.75*k*c*step(.001,sh);
+gl_FragColor=vec4(o,1.);}`;
+(()=>{const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,g=gl.getContext("webgl",{alpha:false,antialias:false});
+const off=()=>{gl.remove();wt.remove();met.hidden=true;hero.style.cursor="auto";pic.alt="A clean dark teal sedan in a coral studio"};if(!g)return off();
+const sd=(k,c)=>{const s=g.createShader(k);g.shaderSource(s,c);g.compileShader(s);return s},P=g.createProgram();
+g.attachShader(P,sd(g.VERTEX_SHADER,"attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}"));g.attachShader(P,sd(g.FRAGMENT_SHADER,FS));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return off();
+g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const al=g.getAttribLocation(P,"a");g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(P,k),ur=U("r"),uv=U("v"),ut=U("t"),us=U("sh");["C","D","M","K"].forEach((k,i)=>g.uniform1i(U(k),i));
+const put=(i,src)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,src);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR)};
+const get=n=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=`img/${n}.webp`});
+// mask: red = washed, green = foam
+const MW=384,MH=256,mk=document.createElement("canvas");mk.width=MW;mk.height=MH;const m=mk.getContext("2d",{willReadFrequently:true});
+const x=wt.getContext("2d");let W,H,V,dp=1,car=[],drops=[],drips=[],hose=null,raf=0,seen=false,ready=false,last=0,shine=0,done=false,user=false,auto=calm?null:0,rinse=0,tick=0;
+const size=()=>{W=hero.clientWidth;H=hero.clientHeight;dp=Math.min(devicePixelRatio||1,1.5);gl.width=W*dp;gl.height=H*dp;g.viewport(0,0,gl.width,gl.height);wt.width=W;wt.height=H;
+const small=W<=760,s=small?1.72:1;V={s,x:small?-W*s*.42:0,y:small?H*.2:0};go()};
+const dab=(a,b,rx,ry,red,green)=>{m.globalCompositeOperation="lighter";m.save();m.translate(a*MW,b*MH);m.scale(rx*MW,ry*MH);const q=m.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,`rgb(${red},${green},0)`);q.addColorStop(1,"#000");m.fillStyle=q;m.fillRect(-1,-1,2,2);m.restore()};
+const uvOf=(px,py)=>[(px-V.x)/(V.s*W),(py-V.y)/(V.s*W/1.5)];
+const wash=(px,py,dt)=>{const[a,b]=uvOf(px,py),z=W<=760?1.1:1;dab(a,b,.062*z,.095*z,3000*dt,2600*dt);if(Math.random()<dt*9)drips.push({x:a+(Math.random()-.5)*.09,y:b,v:.08+Math.random()*.12,l:.12+Math.random()*.16})};
+const reset=()=>{m.globalCompositeOperation="source-over";m.fillStyle="#000";m.fillRect(0,0,MW,MH);drips=[];done=false;shine=0;rinse=0;all.textContent="Wash it all"};reset();
+const count=()=>{const d=m.getImageData(0,0,MW,MH).data;let n=0;for(const i of car)if(d[i]>115)n++;const p=Math.round(100*n/car.length);pc.textContent=p+"%";if(p>=90&&!done&&!rinse)rinse=.001;if(p>=99&&!done){done=true;shine=.001;all.textContent="Make it muddy again"}};
+const spray=(px,py,dt)=>{const nx=W*(W<=760?.5:.62),ny=H+30;for(let i=0;i<Math.ceil(dt*520);i++){const T=.16+Math.random()*.05,j=(Math.random()-.5)*26,k=(Math.random()-.5)*26,o=Math.random()*T;drops.push({x:nx+(px+j-nx)*o/T,y:ny+(py+k-ny)*o/T,vx:(px+j-nx)/T,vy:(py+k-ny)/T,l:T-o,r:1+Math.random()*1.5,h:1})}
+for(let i=0;i<Math.ceil(dt*150);i++){const a=Math.random()*6.3,v=60+Math.random()*260;drops.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,l:.25+Math.random()*.4,r:.8+Math.random()*2.2})}};
+const frame=now=>{raf=0;if(!seen||!ready)return;const dt=Math.min(40,now-last||16)/1000;last=now;tick++;
+if(auto!==null&&!user){auto+=dt;const q=Math.min(1,auto/2.6),a=.08+q*.4,b=.5+Math.sin(auto*11)*.17;if(q<1){hose=[V.x+a*V.s*W,V.y+b*V.s*W/1.5];if(W<=760)hose[0]=W*q*.5}else{hose=null;auto=null}}
+if(hose&&!done){wash(...hose,dt);if(!calm)spray(...hose,dt)}
+if(rinse){rinse+=dt;const y=rinse/1.1;for(let i=0;i<14;i++)dab(Math.random(),.24+y*.55-Math.random()*.1,.1,.09,150,70);if(rinse>1.2){m.globalCompositeOperation="lighter";m.fillStyle="#f00";m.fillRect(0,0,MW,MH);rinse=0}}
+drips=drips.filter(d=>{d.y+=d.v*dt;d.l-=d.v*dt;dab(d.x,d.y,.006,.02,70,90);return d.l>0&&d.y<.74});
+if(tick%2===0){m.globalCompositeOperation="multiply";m.fillStyle=hose?"rgb(255,246,255)":"rgb(255,240,255)";m.fillRect(0,0,MW,MH)}
+if(tick%15===0)count();if(shine){shine+=dt/1.3;if(shine>1)shine=0}
+g.activeTexture(g.TEXTURE2);g.texSubImage2D(g.TEXTURE_2D,0,0,0,g.RGB,g.UNSIGNED_BYTE,mk);
+g.uniform2f(ur,W,H);g.uniform3f(uv,V.s,V.x,V.y);g.uniform1f(ut,now/300%1000);g.uniform1f(us,calm?0:shine);g.drawArrays(g.TRIANGLES,0,3);
+x.clearRect(0,0,W,H);x.lineCap="round";drops=drops.filter(d=>{d.l-=dt;const ox=d.x,oy=d.y;d.x+=d.vx*dt;d.y+=d.vy*dt;if(!d.h)d.vy+=620*dt;x.strokeStyle=d.h?"rgba(236,250,252,.5)":"rgba(240,252,254,.8)";x.lineWidth=d.r;x.beginPath();x.moveTo(ox,oy);x.lineTo(d.x+.5,d.y+.5);x.stroke();return d.l>0});
+if(hose||auto!==null||drops.length||drips.length||rinse||shine||now-idle<3500)raf=requestAnimationFrame(frame)};
+let idle=0;const go=()=>{idle=performance.now();raf||=requestAnimationFrame(frame)};
+const move=e=>{if(e.target.closest("a,button")){hose=null;return}user=true;const r=hero.getBoundingClientRect();hose=[e.clientX-r.left,e.clientY-r.top];go()};
+hero.addEventListener("pointermove",move);hero.addEventListener("pointerdown",move);for(const k of["pointerleave","pointercancel"])hero.addEventListener(k,()=>{hose=null});hero.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")hose=null});
+all.onclick=()=>{user=true;hose=null;if(done)reset();else if(!rinse)rinse=.001;count();go()};
+gl.addEventListener("webglcontextlost",()=>{ready=false;off()});
+Promise.all(["clean","dirty","car"].map(get)).then(([c,d,k])=>{put(0,c);put(1,d);put(2,mk);put(3,k);const t=document.createElement("canvas");t.width=MW;t.height=MH;const y=t.getContext("2d");y.drawImage(k,0,0,MW,MH);y.getImageData(0,0,MW,MH).data.forEach((v,i)=>{if(i%4===0&&v>200)car.push(i)});
+ready=true;met.hidden=false;new ResizeObserver(size).observe(hero);new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=0;seen&&go()}).observe(hero)}).catch(off)})();
 </script>
 <script src="../sample.js"></script>
 </body></html>

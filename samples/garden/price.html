@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Fernhill Gardens</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Gloock";src:url(../fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="garden.css">
+<style>
+.pr2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:clamp(24px,4vw,64px);padding:10px 0 80px;align-items:start}
+.pr2 h1{font-size:clamp(2.6rem,5vw,4.8rem);line-height:.97;margin-bottom:22px}
+#mini{display:none}.left{position:sticky;top:16px}.plan{height:min(38vw,calc(100vh - 330px));min-height:340px;display:grid;place-items:center;overflow:clip}
+.lot{position:relative;width:calc(var(--s)*min(100%,(100vh - 340px)*1.25,46vw));min-width:270px;aspect-ratio:5/4;transition:width .5s cubic-bezier(.2,.8,.3,1)}.lot>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lot img{position:absolute;height:auto;translate:-50% -50%;touch-action:none;cursor:grab;filter:drop-shadow(2px 5px 4px #1d332345);transition:opacity .35s,scale .6s cubic-bezier(.2,1.6,.4,1)}.lot img.no{opacity:0;scale:.3;pointer-events:none}.lot img:active{cursor:grabbing}#mw{transition:opacity .4s;pointer-events:none;z-index:3}
+.f{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #1d332326;padding:11px 0;font-size:1.15rem;cursor:default}label.f{cursor:pointer}.f small{display:block;font-size:1rem;opacity:.78}.f input[type=checkbox]{width:28px;height:28px;accent-color:#2F6B33;flex:none}
+.st{display:flex;align-items:center;gap:6px}.st button{width:44px;height:44px;border-radius:50%;border:2px solid #1D3323;background:none;font-size:1.4rem;line-height:1}.st button:disabled{opacity:.3}.st output{width:1.6em;text-align:center;font-weight:600}
+.sz{padding:6px 0 10px}.sz b{float:right}#sq{accent-color:#2F6B33}
+#sum{background:#23402B;color:#EAF4DC;border-radius:18px;padding:26px 28px;margin-top:14px}#sum p{font-size:1.1rem}#sum .n{display:flex;flex-wrap:wrap;gap:6px 34px;margin-bottom:10px}#sum .n b{font:400 clamp(2.2rem,3.6vw,3.1rem)/1.05 Gloock;display:block}#sum .go{background:#EAF4DC;color:#1D3323;margin-top:18px}
+@media(max-width:900px){.pr2{grid-template-columns:1fr;gap:12px;padding-bottom:56px}.left,.right{display:contents}.plan{position:sticky;top:0;z-index:4;background:#FBFAF4;min-height:0;height:calc(min(70vw,300px) + 44px);margin:0 -20px;grid-template-rows:1fr 40px}.lot{width:calc(var(--s)*min(86vw,370px));min-width:0}#mini{display:block;font-weight:600;font-size:1.1rem}.pr2 h1{order:-1;margin:0}#sum{order:3}}
+</style></head><body>
+<div class="w nav"><a class="b" data-p href="./" data-name>Fernhill Gardens</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html">Gardens</a><a data-p href="price.html" aria-current="page">Get a price</a></nav></div>
+<main class="w pr2"><div class="left"><div class="plan"><div class="lot" id="lot"><svg viewBox="0 0 500 400" aria-hidden="true"><defs><filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .85  0 0 0 -.75 .5"/><feComposite in2="d" operator="in" result="p"/><feMerge><feMergeNode in="d"/><feMergeNode in="p"/></feMerge></filter></defs><g filter="url(#wc)"><rect x="6" y="6" width="488" height="388" rx="10" fill="#5F8F3A"/><g id="rows"></g></g></svg></div><p id="mini" aria-hidden="true"></p></div><div id="sum" aria-live="polite"><div class="n"><p id="wk"></p><p id="on"></p></div><p id="tx"></p><a class="go" href="tel:+19165550118">Ask for a visit</a></div></div>
+<div class="right"><h1>Draw your yard, see the price</h1><form id="fm"><div class="f sz" style="display:block"><label for="sq">Yard size</label> <b id="so"></b><input type="range" id="sq" min="1000" max="10000" step="500" value="4000"></div>
+<label class="f"><span>Weekly mowing<small>edges and leaves too</small></span><input type="checkbox" id="mow" checked></label>
+<div class="f" data-c="tree"><span>Trees to prune<small>from $180 each</small></span></div><div class="f" data-c="bed"><span>New flower beds<small>from $300 each</small></span></div><div class="f" data-c="veg"><span>Vegetable beds<small>from $240 each</small></span></div>
+<label class="f"><span>Hedge trim<small>from $95</small></span><input type="checkbox" id="hedge" checked></label><label class="f"><span>Stone patio<small>from $1,900</small></span><input type="checkbox" id="patio"></label></form></div></main>
+<footer class="w foot"><span><b data-name>Fernhill Gardens</b>, <span data-city>Sacramento</span></span><a href="tel:+19165550118">(916) 555-0118</a></footer>
+<script src="garden.js"></script>
+<script>
+const C={tree:1,bed:1,veg:0},PR={tree:180,bed:300,veg:240},$=n=>"$"+n.toLocaleString("en-US"),NS="http://www.w3.org/2000/svg";
+const AT={tree:[[81,27,31],[18,25,25],[84,84,24]],bed:[[21,79,33],[18,53,25]],veg:[[48,36,23],[83,59,19]],hedge:[[50,5,60]],patio:[[53,72,28]]},IM={};
+for(const k in AT)IM[k]=AT[k].map(([x,y,w])=>{const i=new Image;i.src=`img/p-${k}.webp`;i.alt="";i.draggable=false;i.className="no";i.style.cssText=`left:${x}%;top:${y}%;width:${w}%;z-index:${k==="tree"?2:1}`;lot.append(i);
+i.onpointerdown=e=>{e.preventDefault();i.setPointerCapture(e.pointerId);i.onpointermove=m=>{const r=lot.getBoundingClientRect();i.style.left=clamp((m.clientX-r.left)/r.width*100,4,96)+"%";i.style.top=clamp((m.clientY-r.top)/r.height*100,4,96)+"%"}};i.onpointerup=i.onpointercancel=()=>i.onpointermove=null;return i});
+// The mower cuts the stripes, row by row.
+const mw=new Image;mw.id="mw";mw.src="img/p-mower.webp";mw.alt="";mw.style.width="15%";lot.append(mw);const RN=7,rh=388/RN,rs=Array.from({length:RN},(_,i)=>{const r=document.createElementNS(NS,"rect");r.setAttribute("y",6+i*rh);r.setAttribute("height",rh+.5);r.setAttribute("fill",i%2?"#A9CC63":"#8AB84A");rows.append(r);return r});let raf=0;
+const cut=p=>{const u=p*RN,n=Math.min(RN-1,Math.floor(u));rs.forEach((r,i)=>{const w=clamp(u-i,0,1)*488;r.setAttribute("width",w);r.setAttribute("x",i%2?6:494-w)});const f=clamp(u-n,0,1),x=n%2?f:1-f;mw.style.left=3+x*94+"%";mw.style.top=(6+(n+.5)*rh)/4+"%";mw.style.transform=n%2?"scaleX(-1)":"";mw.style.opacity=p>0&&p<1?1:0};
+const drive=()=>{cancelAnimationFrame(raf);if(!mow.checked)return cut(0);if(calm)return cut(1);const t0=performance.now(),f=t=>{const p=clamp((t-t0)/6500,0,1);cut(p);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const plus=(n,a,b)=>n+" "+(n>1?b:a),sum=()=>{const a=+sq.value,v=Math.round((45+Math.max(0,a-2000)*.008)/5)*5;so.textContent=a.toLocaleString("en-US")+" sq ft";sq.setAttribute("aria-valuetext",so.textContent);lot.style.setProperty("--s",.64+.34*Math.sqrt((a-1000)/9000));
+let o=0;const l=[];for(const k in C){o+=C[k]*PR[k];if(C[k])l.push(plus(C[k],...{tree:["tree","trees"],bed:["flower bed","flower beds"],veg:["vegetable bed","vegetable beds"]}[k]))}if(hedge.checked){o+=95;l.push("a hedge")}if(patio.checked){o+=1900;l.push("a patio")}
+for(const k in IM)IM[k].forEach((i,n)=>i.classList.toggle("no",k in C?n>=C[k]:!document.getElementById(k).checked));
+wk.innerHTML=mow.checked?`<b>${$(v)}</b> each week`:"";on.innerHTML=o?`<b>${$(o)}</b> one time`:"";mini.textContent=[mow.checked&&$(v)+" each week",o&&$(o)+" one time"].filter(Boolean).join(", ");tx.textContent=mow.checked||o?`About right for ${so.textContent}${l.length?" with "+l.join(", ").replace(/, ([^,]*)$/," and $1"):""}. We confirm the price after we walk the yard.`:"Pick something and the price shows up here."};
+document.querySelectorAll("[data-c]").forEach(d=>{const k=d.dataset.c,m=AT[k].length,b=document.createElement("div");b.className="st";b.innerHTML=`<button type="button" aria-label="One less">\u2212</button><output>${C[k]}</output><button type="button" aria-label="One more">+</button>`;d.append(b);const[l,o,r]=b.children,s=n=>{C[k]=clamp(C[k]+n,0,m);o.textContent=C[k];l.disabled=!C[k];r.disabled=C[k]===m;sum()};l.onclick=()=>s(-1);r.onclick=()=>s(1);s(0)});
+sq.oninput=sum;hedge.onchange=patio.onchange=sum;mow.onchange=()=>{sum();drive()};fm.onsubmit=e=>e.preventDefault();cut(0);sum();drive();
+</script>
+<script src="../sample.js"></script>
+</body></html>

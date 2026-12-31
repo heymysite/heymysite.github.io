@@ -5,47 +5,100 @@
 <title>Fernhill Gardens</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Gloock";src:url(../fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="garden.css">
 <style>
-body{--sky:#DCEBC8;--leaf:#4F8A3C;--leaf2:#2F6231;--bloom:#E8709A;--ground:#23402B;background:#F7FAF1;color:#1D3323;font-family:"Hanken Grotesk",sans-serif}
-[data-season=summer]{--sky:#BFE6EE;--leaf:#3E8E41;--leaf2:#1F6B37;--bloom:#FFC531}
-[data-season=fall]{--sky:#F7D9A8;--leaf:#C8641E;--leaf2:#8F3B17;--bloom:#E3A21A}
-[data-season=winter]{--sky:#DDE6EE;--leaf:#6F8E86;--leaf2:#3F625E;--bloom:#fff}
+body{--sky:#DCEBC8;--leaf2:#2F6231;--ground:#23402B;background:#F7FAF1;color:#1D3323;font-family:"Hanken Grotesk",sans-serif}
+[data-season=summer]{--sky:#BFE6EE;--leaf2:#1F6B37;--ground:#17463A}
+[data-season=fall]{--sky:#F7D9A8;--leaf2:#8F3B17;--ground:#5A2A17}
+[data-season=winter]{--sky:#DDE6EE;--leaf2:#3F625E;--ground:#26414F}
 h1,h2,.b{font-family:Gloock,serif;font-weight:400}
-.hero{background:var(--sky);transition:background .8s;position:relative;overflow:clip;min-height:760px;text-align:center}
+.hero{background:var(--sky);transition:background .8s;position:relative;overflow:clip;height:max(58vw,660px);text-align:center;cursor:pointer}
+.hero img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero img{object-fit:cover;object-position:var(--fx,50%) 100%}
+.nav{z-index:5}
 .b{font-size:1.5rem}
-h1{font-size:clamp(3rem,8vw,7.4rem);padding-top:26px;position:relative;z-index:2}
-.hero p{font-size:1.2rem;max-width:42ch;margin:16px auto 24px;position:relative;z-index:2}
-.sea{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#ffffffb8;border-radius:99px;padding:6px;position:relative;z-index:2}
+.say{position:relative;z-index:2;width:44vw;margin-left:25vw}
+h1{font-size:clamp(2.9rem,6.3vw,6.8rem);line-height:.96}
+.hero p{font-size:1.15rem;max-width:40ch;margin:14px auto 18px}
+.sea{display:inline-flex;gap:4px;background:#F7FAF1e6;border-radius:99px;padding:6px}
 .sea button{border:0;background:none;border-radius:99px;padding:11px 20px;font-weight:600}.sea button[aria-pressed=true]{background:var(--ground);color:#fff}
-#bed{position:absolute;left:0;right:0;bottom:0;width:100%;height:360px}
-#bed .p{transform-box:fill-box;transform-origin:50% 100%;animation:wv 6s ease-in-out infinite alternate}
-@keyframes wv{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-#bed path,#bed circle,#bed ellipse{transition:fill .8s,stroke .8s}
-.now{background:var(--ground);color:#EAF4DC;padding:72px 0}.now .w{display:grid;grid-template-columns:1fr 1.4fr;gap:40px 72px}.now h2{font-size:clamp(2rem,4.4vw,3.6rem)}
-.now li{padding:14px 0;border-bottom:1px solid #54745a;font-size:1.2rem}
+.tip{position:absolute;z-index:2;right:clamp(20px,5vw,72px);bottom:22px;background:#F7FAF1e6;border-radius:99px;padding:8px 18px;font-weight:600;font-size:1rem;pointer-events:none}
+.now{background:var(--ground);transition:background .8s;color:#EAF4DC;padding:72px 0}.pr h3 a{text-decoration-thickness:1px;text-underline-offset:5px}.now .w{display:grid;grid-template-columns:1fr 1.4fr;gap:40px 72px}.now h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+.now li{padding:14px 0;border-bottom:1px solid #ffffff3d;font-size:1.2rem}
 .pr{padding:100px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.pr img{width:100%;height:auto;aspect-ratio:3/2;margin-bottom:22px;filter:url(#torn)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pr img{-webkit-mask:linear-gradient(105deg,#000 40%,#0000 60%) 100% 0/300% 100%;mask:linear-gradient(105deg,#000 40%,#0000 60%) 100% 0/300% 100%;animation:wash linear both;animation-timeline:view();animation-range:entry 10% cover 42%}}}
+@keyframes wash{to{-webkit-mask-position:0 0;mask-position:0 0}}
 .pr h3{font:400 1.9rem Gloock}.pr p{margin:10px 0 14px}.pr b{font-size:1.2rem;color:var(--leaf2)}
 .end{padding:0 0 100px;text-align:center}.go{display:inline-block;background:#1D3323;color:#fff;font-weight:600;text-decoration:none;border-radius:99px;padding:18px 34px;margin-top:20px}
-@media(max-width:760px){.hero{min-height:720px}.sea button{padding:10px 14px}.now .w,.pr{grid-template-columns:1fr;gap:32px}.pr{padding:64px 0}}
+@media(max-width:760px){.hero{--fx:30%;height:720px}.say{width:auto;margin:0;padding:0 16px}.sea button{padding:10px 14px}.tip{right:50%;transform:translateX(50%);white-space:nowrap}.now .w,.pr{grid-template-columns:1fr;gap:32px}.pr{padding:64px 0}}
 </style></head><body data-season="spring">
-<div class="hero"><div class="w nav"><span class="b" data-name>Fernhill Gardens</span><a href="tel:+19165550118">(916) 555-0118</a></div>
-<h1>A yard for every season</h1><p>Planting, mowing and tree care in <span data-city>Sacramento</span>. Pick a season and see what we would be doing in your yard.</p>
-<div class="sea" id="sea"><button value="spring">Spring</button><button value="summer">Summer</button><button value="fall">Fall</button><button value="winter">Winter</button></div>
-<svg id="bed" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
-<section class="now"><div class="w"><h2 id="nh"></h2><ul id="nl"></ul></div></section>
-<section class="w pr"><div><h3>Weekly care</h3><p>Mowing, edging and leaves, on the same day each week.</p><b>from $45 a visit</b></div><div><h3>New planting</h3><p>We choose plants that like your soil and your sun.</p><b>from $300</b></div><div><h3>Trees</h3><p>Pruning, shaping and safe removal.</p><b>from $180</b></div></section>
-<section class="w end"><h2 style="font-size:clamp(2rem,4.4vw,3.4rem)">Walk the yard with us</h2><a class="go" href="tel:+19165550118">Ask for a visit</a></section>
+<div class="hero" id="hero"><div class="w nav"><a class="b" data-p href="./" data-name>Fernhill Gardens</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html">Gardens</a><a data-p href="price.html" class="ask">Get a price</a></nav></div>
+<img id="pic" src="img/spring.webp" width="1536" height="1024" alt="Watercolor of a front garden with a lawn, flower beds, a stone path and a tree" fetchpriority="high"><canvas id="gl" aria-hidden="true"></canvas><canvas id="air" aria-hidden="true"></canvas>
+<div class="say"><h1>A yard for every season</h1><p>Planting, mowing and tree care in <span data-city>Sacramento</span>. Pick a season and see what we would be doing in your yard.</p>
+<div class="sea" id="sea"><button value="spring">Spring</button><button value="summer">Summer</button><button value="fall">Fall</button><button value="winter">Winter</button></div></div>
+<span class="tip" aria-hidden="true">Touch the painting</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn" x="0" y="0" width="100%" height="100%"><feFlood x="2.5%" y="3.5%" width="95%" height="93%" result="f"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="4" result="n"/><feDisplacementMap in="f" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" x="0" y="0" width="100%" height="100%" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<section class="now"><div class="w"><div><h2 id="nh"></h2><a class="go" data-p href="year.html" style="background:#EAF4DC;color:#1D3323;margin-top:26px">See the whole year</a></div><ul id="nl"></ul></div></section>
+<section class="w pr"><div><img src="img/mowing.webp" width="960" height="640" alt="" loading="lazy"><h3><a data-p href="services.html">Weekly care</a></h3><p>Mowing, edging and leaves, on the same day each week.</p><b>from $45 a visit</b></div><div><img src="img/planting.webp" width="960" height="640" alt="" loading="lazy"><h3><a data-p href="gardens.html">New planting</a></h3><p>We choose plants that like your soil and your sun.</p><b>from $300</b></div><div><img src="img/trees.webp" width="960" height="640" alt="" loading="lazy"><h3><a data-p href="services.html">Trees</a></h3><p>Pruning, shaping and safe removal.</p><b>from $180</b></div></section>
+<section class="w end"><h2 style="font-size:clamp(2rem,4.4vw,3.4rem)">Walk the yard with us</h2><a class="go" data-p href="price.html">Get a price</a></section>
+<footer class="w foot"><span><b data-name>Fernhill Gardens</b>, <span data-city>Sacramento</span></span><a href="tel:+19165550118">(916) 555-0118</a></footer>
+<script src="garden.js"></script>
 <script>
-const N=46,plant=i=>{const x=(i*331)%1440,hh=110+(i*73)%190,k=i%4,y=350;
-const stem=`<path d="M${x} ${y}Q${x+10} ${y-hh/2} ${x} ${y-hh}" stroke="var(--leaf2)" stroke-width="5" fill="none"/>`;
-const lv=(n,r)=>Array.from({length:n},(_,j)=>{const ly=y-20-j*(hh-30)/n,s=j%2?1:-1;return`<path d="M${x} ${ly}q${s*r} ${-r*.9} ${s*r*1.7} ${-r*.2}q${-s*r*.7} ${r*.7} ${-s*r*1.7} ${r*.2}" fill="var(--leaf${j%3?"":"2"})"/>`}).join("");
-const top=k===0?Array.from({length:7},(_,j)=>`<ellipse cx="${x}" cy="${y-hh-17}" rx="9" ry="18" fill="var(--bloom)" transform="rotate(${j*51} ${x} ${y-hh})"/>`).join("")+`<circle cx="${x}" cy="${y-hh}" r="10" fill="#7A3B12"/>`:k===1?Array.from({length:9},(_,j)=>`<circle cx="${x+(j%2?9:-9)}" cy="${y-hh+j*11}" r="8" fill="var(--bloom)"/>`).join(""):"";
-return`<g class="p" style="animation-delay:-${i%7}s">${stem}${lv(k===2?9:5,k===3?26:15)}${top}</g>`};
-bed.innerHTML=Array.from({length:N},(_,i)=>plant(i)).join("")+`<path d="M0 336q360-26 720 0t720 0v24H0z" fill="var(--ground)"/>`;
 const T={spring:["In spring we wake it up",["Feed the lawn and fill the bare spots","Plant beds while the ground is soft","Check the sprinklers before the heat"]],summer:["In summer we keep it alive",["Mow higher so roots stay cool","Water early, before the sun is up","Trim hedges and pull weeds"]],fall:["In fall we tidy and prepare",["Clear leaves before they smother the grass","Plant trees and bulbs","Cut back what is finished"]],winter:["In winter we shape it",["Prune trees while they sleep","Repair paths, fences and edging","Plan what to plant next"]]};
-const bs=[...sea.children],set=v=>{document.body.dataset.season=v;bs.forEach(b=>b.setAttribute("aria-pressed",b.value===v));nh.textContent=T[v][0];nl.innerHTML=T[v][1].map(t=>`<li>${t}</li>`).join("")};
-bs.forEach(b=>b.onclick=()=>set(b.value));set("spring");
+const names=Object.keys(T),bs=[...sea.children];
+let season="spring",paint=null;
+const set=(v,x=.5,y=.5)=>{season=v;document.body.dataset.season=v;bs.forEach(b=>b.setAttribute("aria-pressed",b.value===v));nh.textContent=T[v][0];nl.innerHTML=T[v][1].map(t=>`<li>${t}</li>`).join("");paint?paint(v,x,y):pic.src=`img/${v}.webp`};
+const at=e=>{const r=hero.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+bs.forEach(b=>b.onclick=e=>{e.stopPropagation();const r=b.getBoundingClientRect();set(b.value,...at({clientX:r.left+r.width/2,clientY:r.top+r.height/2}))});
+hero.onclick=e=>{if(!e.target.closest("a,button"))set(names[(names.indexOf(season)+1)%4],...at(e))};
+
+// The painting: the next season soaks into the paper from the point that was touched.
+const FS=`precision highp float;varying vec2 u;uniform sampler2D A,B;uniform vec2 o,r;uniform float p,t,fx;
+float h(vec2 v){v=fract(v*vec2(123.34,456.21));v+=dot(v,v+45.32);return fract(v.x*v.y);}
+float n(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 v){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(v);v=v*2.03+7.1;a*=.5;}return s;}
+vec2 cover(vec2 q){float c=r.x/r.y,k=1.5;return c>k?vec2(q.x,1.-(1.-q.y)*k/c):vec2(fx+(q.x-fx)*c/k,q.y);}
+void main(){vec2 q=u,m=vec2(r.x/r.y,1.);float f=fbm(q*m*3.2),g=fbm(q*m*11.);
+float d=distance(q*m,o*m)/length(m)+(f-.5)*.42+(g-.5)*.1;float e=p*1.5-.25-d;
+float wet=exp(-e*e*260.)*step(.001,p)*step(p,.999);
+vec2 c=cover(q);c.x+=sin(t*.9+c.y*9.+c.x*5.)*.0011*smoothstep(.12,.5,c.y);
+c+=(vec2(g,f)-.5)*wet*.05;
+vec3 a=texture2D(A,c).rgb,b=texture2D(B,c).rgb;
+vec3 k=mix(a,b,smoothstep(-.02,.05,e));
+k=mix(k,vec3(.97,.98,.945),exp(-pow(e+.045,2.)*900.)*.6*step(.001,p)*step(p,.999));
+k*=1.-.22*exp(-pow(e-.02,2.)*2600.)*step(.001,p)*step(p,.999);
+gl_FragColor=vec4(k,1.);}`;
+(()=>{if(calm)return;const g=gl.getContext("webgl",{alpha:false,antialias:false});if(!g)return;
+const sh=(k,c)=>{const s=g.createShader(k);g.shaderSource(s,c);g.compileShader(s);return s},P=g.createProgram();
+g.attachShader(P,sh(g.VERTEX_SHADER,"attribute vec2 v;varying vec2 u;void main(){u=vec2(v.x*.5+.5,.5-v.y*.5);gl_Position=vec4(v,0.,1.);}"));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);
+if(!g.getProgramParameter(P,g.LINK_STATUS)){gl.remove();return}
+g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,"v");g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(P,k),[uo,ur,up,ut,uf]=["o","r","p","t","fx"].map(U);g.uniform1i(U("B"),1);
+const tex={},load=v=>tex[v]??=new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const x=g.createTexture();g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,x);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,i);for(const[k,w]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,w);ok(x)};i.onerror=()=>{delete tex[v];no()};i.src=`img/${v}.webp`});
+let A,B,p=0,o=[.5,.5],t0=0,dur=1300,want=null,seen=true,raf=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);gl.width=gl.clientWidth*d;gl.height=gl.clientHeight*d;g.viewport(0,0,gl.width,gl.height)};
+const draw=now=>{raf=0;if(!A||!seen)return;
+if(B){p=Math.min(1,(now-t0)/dur);if(p===1){A=B;B=null;p=0;if(want){const w=want;want=null;paint(...w)}}}
+g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,A);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,B||A);
+g.uniform2f(uo,...o);g.uniform2f(ur,gl.width,gl.height);g.uniform1f(up,p*(1.6-.6*p));g.uniform1f(ut,now/1000%6283);g.uniform1f(uf,innerWidth<=760?.3:.5);g.drawArrays(g.TRIANGLES,0,3);raf=requestAnimationFrame(draw)};
+const go=()=>{raf||=requestAnimationFrame(draw)};
+load("spring").then(x=>{A=x;size();new ResizeObserver(size).observe(gl);new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen&&go()}).observe(hero);
+paint=(v,x,y)=>{if(B){want=[v,x,y];if(dur>300){const now=performance.now();dur=260;t0=now-p*dur}return}load(v).then(n=>{if(B){want=[v,x,y];return}if(n===A||season!==v)return;B=n;o=[x,y];p=0;dur=1300;t0=performance.now();go()},()=>{})};
+if(season!=="spring")paint(season,.5,.5);go();names.forEach(v=>load(v).catch(()=>{}))},()=>gl.remove());
+gl.addEventListener("webglcontextlost",()=>{paint=null;gl.remove();pic.src=`img/${season}.webp`})})();
+
+// What is in the air: petals, pollen, leaves, snow.
+(()=>{if(calm)return;const x=air.getContext("2d"),K={spring:["#F3A6BC","#F9CBD6"],summer:["#FFE58A","#FFF4C2"],fall:["#C8641E","#E3A21A","#9C3A1B"],winter:["#fff","#F4F8FC"]};
+let W,H,F=[],raf=0,seen=true,last=0;const size=()=>{W=air.width=air.clientWidth;H=air.height=air.clientHeight};size();new ResizeObserver(size).observe(air);
+const born=top=>({x:Math.random()*1.2,y:top?-.05:Math.random(),z:.5+Math.random(),a:Math.random()*6,s:season,c:Math.random()});F=Array.from({length:innerWidth<760?16:34},()=>born(0));
+const f=now=>{raf=0;if(!seen)return;const dt=Math.min(50,now-last)/1000;last=now;x.clearRect(0,0,W,H);
+F.forEach((q,i)=>{const s=q.s,up=s==="summer";q.a+=dt*(s==="fall"?1.6:1);q.y+=dt*(up?-.018:s==="winter"?.07:.055)*q.z;q.x+=dt*(Math.sin(q.a)*.03-(up?0:.022));
+if(q.y>1.05||q.y<-.08||q.x<-.05){F[i]=born(!up&&season!=="summer");return}
+const c=K[s],r=(s==="winter"?3.2:up?2.4:7)*q.z;q.o=Math.max(0,Math.min(1,(q.o||0)+dt*(s===season?1.2:-1.2)));if(s!==season&&q.o===0){F[i]=born(season!=="summer"&&Math.random()<.5);return}
+x.save();x.globalAlpha=q.o*.85;x.fillStyle=c[q.c*c.length|0];x.translate(q.x*W,q.y*H);if(s==="spring"||s==="fall"){x.rotate(q.a);x.scale(1,.35+.65*Math.abs(Math.cos(q.a*1.3)));x.beginPath();x.moveTo(-r,0);x.quadraticCurveTo(0,-r,r,0);x.quadraticCurveTo(0,r*.8,-r,0)}else{x.beginPath();x.arc(0,0,r,0,7)}x.fill();x.restore()});raf=requestAnimationFrame(f)};
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen){last=performance.now();raf||=requestAnimationFrame(f)}}).observe(hero)})();
+set("spring");
 </script>
 <script src="../sample.js"></script>
 </body></html>

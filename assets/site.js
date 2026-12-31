@@ -30,7 +30,9 @@ menu.addEventListener("click", () => {
   menu.setAttribute("aria-expanded", on); menu.textContent = on ? "Close" : "Menu";
   document.documentElement.style.overflow = on ? "hidden" : "";
 });
+const shutMenu = () => head.classList.contains("on") && menu.click();
 addEventListener("keydown", e => e.key === "Escape" && head.classList.contains("on") && (menu.click(), menu.focus()));
+wide.addEventListener("change", shutMenu); addEventListener("pagehide", shutMenu);
 
 /* ---------- Scroll: one loop for every scene ---------- */
 const scenes = [];
@@ -71,7 +73,16 @@ if (hero) {
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const name = () => input.value.trim();
   const paint = t => { sign(shop, t || name() || samples[trade][2]); go.href = url(trade, name()); };
-  const size = () => { if (f) { const w = 1280, k = win.clientWidth / w; f.style.cssText = `width:${w}px;height:${Math.ceil(win.clientHeight / k)}px;transform:scale(${k})`; } };
+  // The page in the window is as wide as the visitor's screen, so nothing is cut off once they are inside. s: zoom of the shop, x and y: its shift.
+  let zoom = [1, 0, 0];
+  const size = () => {
+    if (!f) return;
+    const [s, x, y] = zoom, W = document.documentElement.clientWidth, w = win.clientWidth, h = win.clientHeight, H = Math.ceil(Math.max(innerHeight, W * h / w));
+    const l = shop.offsetLeft + shop.offsetWidth * .3645 + x - w * s / 2, t = shop.offsetTop + shop.offsetHeight * .523 + y - h * s / 2;
+    const a = Math.max(0, l), k = (Math.min(W, l + w * s) - a) / W;
+    f.style.width = W + "px"; f.style.height = H + "px";
+    f.style.transform = `translate(${(a - l) / s}px,${(Math.max(0, t) - t) / s}px) scale(${k / s})`;
+  };
   // The page in the window is the real sample. On a phone a picture of it is enough.
   const live = () => {
     f?.remove(); f = null;
@@ -108,9 +119,10 @@ if (hero) {
   if (!calm) scenes.push(() => {
     if (!wide.matches) { shop.style.transform = copy.style.cssText = ""; return; }
     if (!near(hero)) return;
-    const p = along(hero), z = ease(clamp((p - .06) / .66)), W = innerWidth, H = innerHeight, sw = shop.offsetWidth, sh = shop.offsetHeight;
+    const p = along(hero), z = ease(clamp((p - .06) / .66)), W = document.documentElement.clientWidth, H = innerHeight, sw = shop.offsetWidth, sh = shop.offsetHeight;
     const cx = shop.offsetLeft + sw * .3645, cy = shop.offsetTop + sh * .523, S = Math.max(W / (sw * .488), H / (sh * .396)), s = Math.pow(S, z), m = (s - 1) / (S - 1);
-    shop.style.transform = `translate(${(W / 2 - cx) * m}px,${(H / 2 - cy) * m}px) scale(${s})`;
+    zoom = [s, (W / 2 - cx) * m, (H / 2 - cy) * m]; size();
+    shop.style.transform = `translate(${zoom[1]}px,${zoom[2]}px) scale(${s})`;
     copy.style.opacity = 1 - clamp(p / .16); copy.style.translate = `${-p * 90}vw 0`; copy.style.visibility = p > .17 ? "hidden" : "";
     $(".pave", hero).style.opacity = 1 - clamp(p / .3);
     inside.classList.toggle("on", p > .74);
@@ -196,7 +208,7 @@ if (tool) {
   const size = () => { front.classList.toggle("phone", phone); const w = phone ? 390 : 1280, k = box.clientWidth / w; if (!k) return; if (phone && !wide.matches) box.style.height = 700 * k + "px"; else box.style.height = ""; f.style.width = w + "px"; f.style.height = Math.ceil(box.clientHeight / k) + "px"; f.style.transform = `scale(${k})`; };
   const load = () => {
     const n = $$(".cards .b").findIndex(b => b.dataset.id === trade) % 6 + 1;
-    front.className = `front b${n}` + (phone ? " phone" : ""); face.src = `/assets/img/b${n}.webp`;
+    front.className = `front b${n}` + (phone ? " phone" : "") + (front.classList.contains("live") ? " live" : ""); face.src = `/assets/img/b${n}.webp`;
     f.src = here(); text();
   };
   const pick = t => { kind.value = trade = t; store.set("trade", t); load(); size(); };
@@ -212,6 +224,11 @@ if (tool) {
   });
   new ResizeObserver(size).observe(box);
   load(); size();
+  // The page keeps scrolling until you ask to use the sample; leaving the window gives the scroll back.
+  const use = $(".use", front), live = on => { front.classList.toggle("live", on); use.firstElementChild.textContent = on ? "Done" : "Try it here"; };
+  use.addEventListener("click", () => live(!front.classList.contains("live")));
+  front.addEventListener("pointerleave", e => e.pointerType === "mouse" && live(false));
+  addEventListener("keydown", e => e.key === "Escape" && live(false));
 }
 
 /* ---------- Contact: the letter writes itself ---------- */

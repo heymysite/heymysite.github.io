@@ -1,0 +1,6 @@
+/* Shared by the Corner Table pages: colours, headings and buttons. */
+:root{--nav-bg:#FFE3DF;--nav-ink:#6E0D19;--nav-on:#6E0D19;--nav-on-ink:#fff}
+body{background:#F1B3B0;color:#6E0D19;font-family:"Albert Sans",sans-serif}
+h1,h2,h3,.b{font-family:"Young Serif",serif;font-weight:400}.b{font-size:1.45rem}
+.go{display:inline-block;background:#6E0D19;color:#fff;font-weight:600;text-decoration:none;padding:17px 28px;border-radius:99px;border:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:2px solid currentColor;background:none;border-radius:99px;padding:11px 20px;font-weight:600}.seg button[aria-pressed=true]{background:#6E0D19;border-color:#6E0D19;color:#fff}

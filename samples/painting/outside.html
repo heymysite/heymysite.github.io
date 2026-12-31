@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Second Coat Painting</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/bricolage-grotesque.woff2) format("woff2");font-weight:400 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="painting.css">
+<style>
+.story{height:640vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.fb{position:absolute;inset:0;width:100%;height:200%;object-fit:fill}.stage>.w{position:relative;z-index:5}.stage .b{background:#fff;padding:8px 14px}
+.cd{position:absolute;z-index:4;left:max(5vw,calc(50vw - 620px));bottom:clamp(24px,7vh,64px);background:#fff;padding:26px 30px 30px;width:min(90vw,430px)}.cd::before{content:"";display:block;height:110px;margin:-26px -30px 20px;background:var(--c,#F4F2EC);transition:background .3s}.cd h1{font-size:clamp(2.6rem,4.8vw,4rem);line-height:.88}.cd p{margin:12px 0 18px}
+.calm .story{height:auto}.calm .stage{position:relative}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><img class="fb" src="img/house.webp" alt="A two story wooden house with a front porch"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Second Coat Painting</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="colors.html">Colors</a><a data-p href="outside.html" aria-current=page>Outside</a><a data-p href="prices.html">Prices</a></nav></div></div><div class="cd" id="cd"><h1 id="nm" aria-live="polite">White again</h1><p id="tx">Scroll. The neighbors will need a minute.</p><a class="go" id="ask" href="tel:+15855550146">We come and look, free</a></div></div></div>
+<script src="../site.js"></script>
+<script>
+// Every board of the siding is painted in turn, from the bottom up.
+const F=`uniform float k,m,z;uniform vec3 c,d;void main(){float a=r.x/r.y;vec2 q=u;if(a>1.5)q.y=(u.y-.42)*1.5/a+.42;else q.x=(u.x-.5)*a/1.5+m;q=(q-vec2(.5,.45))*z+vec2(.5,.45);q.y=clamp(q.y,.002,.998);vec3 o=texture2D(A,vec2(q.x,q.y*.5)).rgb;float w=smoothstep(.25,.75,texture2D(A,vec2(q.x,.5+q.y*.5)).r);float L=dot(o,vec3(.3,.55,.15));float b=floor(q.y*62.);float dr=mod(b,2.)<.5?q.x:1.-q.x;float th=(1.-(b/62.-.02)/.76)*.86+dr*.13;float g=smoothstep(0.,.006,k*1.02-th+(n(q*vec2(300.,300.))-.5)*.008);vec3 P=mix(c,d,g)*(.10+L*1.03);gl_FragColor=vec4(mix(o,P,w),1.);}`;
+const H=[["White again", [0.9568627450980393, 0.9490196078431372, 0.9254901960784314], "#F4F2EC"], ["Tomato soup", [0.788235294117647, 0.25098039215686274, 0.16470588235294117], "#C9402A"], ["Morning toast", [0.8901960784313725, 0.6980392156862745, 0.2901960784313726], "#E3B24A"], ["Quiet moss", [0.5529411764705883, 0.6666666666666666, 0.5333333333333333], "#8DAA88"], ["Deep pool", [0.17254901960784313, 0.4235294117647059, 0.4392156862745098], "#2C6C70"], ["After ten", [0.2, 0.3137254901960784, 0.4980392156862745], "#33507F"]],X=["Scroll. The neighbors will need a minute.","You will never have to explain which house is yours.","Friendly, even in February. Especially in February.","It was always supposed to be this one.","Looks expensive. Costs the same.","Very good with a brass door number."];let had=-1;const name=n=>{if(n===had)return;had=n;nm.textContent=H[n][0];tx.textContent=X[n];cd.style.setProperty("--c",H[n][2]);ask.href="sms:+15855550146?body="+encodeURIComponent(`Hello. We are thinking about the outside of the house, maybe "${H[n][0]}". When can you come and look?`)};name(0);
+paintStage(cv,["img/house.webp"],F,["k","m","z","c","d"]).then(d=>{if(!d)throw 0;const draw=(p)=>{const q=Math.min(5,p),i=Math.min(4,Math.floor(q)),f=q-i,k=clamp((f-.18)/.74,0,1);d(0,0,{k,m:.5,z:1-.05*Math.min(1,p/5),c:H[i][1],d:H[i+1][1]});name(k>.55?i+1:i)};if(calm){document.documentElement.classList.add("calm");draw(3);new ResizeObserver(()=>draw(3)).observe(cv)}else pinned(story,stage,5.3,draw)}).catch(()=>{document.documentElement.classList.add("calm");cv.remove()});
+</script>
+<script src="../sample.js"></script>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Stonebridge Builders</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Big Shoulders Display";src:url(../fonts/big-shoulders-display.woff2) format("woff2");font-weight:900;font-display:swap}@font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="builder.css">
+<style>
+.story{height:420vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}.stage>.w{position:relative;z-index:6}
+.md{position:absolute;left:50%;top:50%;width:max(min(108vw,150vh),760px);aspect-ratio:1.5;translate:-50% -46%}.md img{position:absolute;inset:0;width:100%;height:100%}#fr{clip-path:circle(var(--r,0%) at var(--x,50%) var(--y,40%))}.ln{position:absolute;left:var(--x,50%);top:var(--y,40%);width:calc(var(--R,100px)*2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 9px #B98A3C,0 0 0 11px #6d4d1a,inset 0 0 50px #2a211b66,0 30px 50px #2a211b66}.ln::after{content:"";position:absolute;left:84%;top:84%;width:26px;height:150px;border-radius:10px;background:linear-gradient(90deg,#7c5a22,#D8AE62 45%,#7c5a22);transform:rotate(-45deg);transform-origin:50% 0}
+.tx{position:absolute;z-index:7;left:max(5vw,calc(50vw - 620px));bottom:clamp(26px,8vh,80px);width:min(90vw,430px)}.tx>div{position:absolute;left:0;bottom:0;right:0;opacity:0;visibility:hidden;transition:.4s;background:#F3EEEAf2;padding:24px 28px 28px;border-radius:4px}.tx .on{opacity:1;visibility:visible}.tx h1,.tx h2{font-size:clamp(2.6rem,5vw,4.4rem);line-height:.9;margin-bottom:10px}
+.calm .story{height:auto}.calm .stage{position:static;height:auto;padding-bottom:50px}.calm .md{position:relative;left:0;top:0;translate:0 0;width:100%}.calm .ln{display:none}.calm #fr{clip-path:inset(0 0 0 50%)}.calm .tx,.calm .tx>div{position:static;opacity:1;visibility:visible;width:auto;margin:16px 5vw 0}
+@media(max-width:820px){.md{translate:-50% -72%}}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Stonebridge Builders</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="parts.html">What we build</a><a data-p href="inside.html" aria-current=page>Inside the walls</a><a data-p href="weeks.html">Week by week</a></nav></div></div><div class="md" id="md"><img src="img/h3.webp" alt="A model house with white walls and a metal roof"><img id="fr" src="img/h2.webp" alt="The same house as an open timber frame"><div class="ln" id="ln" aria-hidden="true"></div></div><div class="tx" id="tx"><div class="on"><h1>Look behind the paint</h1><p>This is the part nobody sees again. So we photograph it for you, wall by wall.</p></div><div><h2>Roof</h2><p>Rafters every 16 inches. A Texas storm counts them.</p></div><div><h2>Walls</h2><p>Straight studs only. We send the bent ones back, and there are always bent ones.</p></div><div><h2>Garage</h2><p>One beam across the door, twice as strong as the rule asks for.</p></div></div></div></div>
+<main class="w" style="padding:80px 0;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:end"><h2 style="font-size:clamp(3rem,7vw,6rem);line-height:.88;max-width:11ch">Visit one while it’s open</h2><a class="go" href="tel:+12145550193">Call (214) 555-0193</a></main>
+<footer class="w foot"><span><b data-name>Stonebridge Builders</b>, <span data-city>Dallas</span></span><a href="tel:+12145550193">(214) 555-0193</a></footer>
+<script src="../site.js"></script>
+<script>
+// A brass magnifier that sees through the siding. It follows the scroll, or the mouse when you move it.
+const T=[...tx.children],K=[[.45,.43,0],[.44,.30,.15],[.40,.47,.14],[.655,.50,.12],[.655,.50,.12]];let mx=null,my=0,x=.45,y=.43,mt=0;
+if(calm)document.documentElement.classList.add("calm");else{stage.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const b=md.getBoundingClientRect();mx=(e.clientX-b.left)/b.width;my=(e.clientY-b.top)/b.height;mt=performance.now()});addEventListener("scroll",()=>{mx=null},{passive:true});
+pinned(story,stage,3.4,(p,t,dt)=>{const i=Math.min(3,Math.floor(p)),f=p-i,k=clamp((f-.35)/.6,0,1),e=k*k*(3-2*k),L=j=>K[i][j]+(K[i+1][j]-K[i][j])*e;let X=L(0)+Math.sin(t*.7)*.012,Y=L(1)+Math.cos(t*.9)*.010,r=L(2);if(mx!==null){X=clamp(mx,.12,.88);Y=clamp(my,.12,.8);r=Math.max(r,.13)}const q=1-Math.exp(-(dt||.016)*7);x+=(X-x)*q;y+=(Y-y)*q;const W=md.offsetWidth,R=r>.03?r*W:0,S=md.style;S.setProperty("--x",x*100+"%");S.setProperty("--y",y*100+"%");S.setProperty("--R",R+"px");fr.style.clipPath=`circle(${R}px at ${x*100}% ${y*100}%)`;ln.style.opacity=r>.03?1:0;const n=p<.75?0:p<1.75?1:p<2.75?2:3;T.forEach((c,j)=>c.classList.toggle("on",j===n))})}
+</script>
+<script src="../sample.js"></script>
+</body></html>

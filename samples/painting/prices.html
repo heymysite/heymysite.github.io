@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Second Coat Painting</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/bricolage-grotesque.woff2) format("woff2");font-weight:400 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="painting.css">
+<style>
+h1{font-size:clamp(3.2rem,8.6vw,8.2rem);line-height:.84;padding:10px 0 34px;max-width:11ch}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(30px,6vw,90px);padding-bottom:80px}.cl label{display:grid;grid-template-columns:1fr auto;font-weight:700;font-size:1.2rem;margin-bottom:22px}.cl input[type=range]{grid-column:1/-1;width:100%;height:40px;accent-color:var(--rd)}.cl output{font-weight:400}
+.ad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ad button{border:5px solid #1d1a181f;background:none;color:inherit;padding:14px 10px;font-weight:700;line-height:1.2}.ad button[aria-pressed=true]{border-color:var(--rd)}.ad img{display:block;height:110px;width:100%;object-fit:contain;margin-bottom:10px}
+.rs{position:sticky;top:20px;align-self:start;background:var(--rd);padding:36px 36px 40px;overflow:clip}.rs strong{font-size:clamp(5rem,12vw,10.4rem);line-height:.8;letter-spacing:-.05em;display:block}.rs p{font-size:1.2rem;margin:16px 0 22px}.cn{display:flex;align-items:end;min-height:190px;margin:20px 0 0;padding-left:10px}.cn img{height:180px;width:auto;margin-right:-52px;filter:drop-shadow(16px 14px 9px #0004);animation:dp .45s cubic-bezier(.3,1.5,.5,1) both}@keyframes dp{from{transform:translateY(-120px) rotate(12deg);opacity:0}}@media(prefers-reduced-motion:reduce){.cn img{animation:none}}
+@media(max-width:820px){.cl{grid-template-columns:minmax(0,1fr)}.rs{position:static;margin:0 -5vw;padding:30px 5vw 40px}.ad img{height:80px}.cn img{height:140px;margin-right:-46px}}
+</style></head><body>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Second Coat Painting</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="colors.html">Colors</a><a data-p href="outside.html">Outside</a><a data-p href="prices.html" aria-current=page>Prices</a></nav></div><h1>Measure with your feet</h1></div><main class="w cl"><div><label for="le">Room, long side <output id="o1"></output><input type="range" id="le" min="6" max="30" value="14"></label><label for="wi">Short side <output id="o2"></output><input type="range" id="wi" min="6" max="24" value="11"></label><label for="he">Ceiling height <output id="o3"></output><input type="range" id="he" min="7" max="14" value="8"></label><div class="ad" id="ad"></div></div>
+<div class="rs"><strong id="pr" aria-live="polite"></strong><p id="tx"></p><a class="go" id="ask" href="tel:+15855550146">Text us this room</a><div class="cn" id="cn" aria-hidden="true"></div></div></main>
+<footer class="w foot"><span><b data-name>Second Coat Painting</b>, <span data-city>Rochester</span></span><a href="tel:+15855550146">(585) 555-0146</a></footer>
+<script src="../site.js"></script>
+<script>
+// Two coats on every wall: a gallon covers about 350 square feet.
+const A=[["ladder","Ceiling too"],["brush","Doors and trim"],["cloth","Move the furniture"]],on=[0,0,1];let had=0;ad.innerHTML=A.map(a=>`<button type="button"><img src="img/${a[0]}.webp" alt="">${a[1]}<br><span></span></button>`).join("");
+const say=()=>{const l=+le.value,w=+wi.value,h=+he.value,S=2*(l+w)*h,c=l*w,g=Math.max(1,Math.ceil((S*2+(on[0]?c*2:0))/350)),P=[Math.max(120,Math.round(c*.9/10)*10),120,0],t=Math.max(280,Math.round((S*.75)/10)*10)+P.reduce((s,p,i)=>s+on[i]*p,0);o1.textContent=l+" feet";o2.textContent=w+" feet";o3.textContent=h+" feet";[...ad.children].forEach((b,i)=>{b.setAttribute("aria-pressed",!!on[i]);b.querySelector("span").textContent=P[i]?"$"+P[i]:"free"});pr.textContent="$"+t;tx.textContent=`About ${g} gallon${g>1?"s":""} of paint, two coats, ${S+c>900?"three days":S+c>560?"two days":"one day"}. We confirm it when we see the room.`;const n=Math.min(7,g);if(n!==had){while(cn.children.length>n)cn.lastChild.remove();while(cn.children.length<n){const i=new Image();i.src="img/can.webp";i.alt="";cn.append(i)}had=n}ask.href="sms:+15855550146?body="+encodeURIComponent(`Hello. A room of ${l} by ${w} feet, ${h} feet high${A.filter((a,i)=>on[i]).map(a=>", "+a[1].toLowerCase()).join("")}. About $${t}? When can you come and look?`)};
+[...ad.children].forEach((b,i)=>b.onclick=()=>{on[i]^=1;say()});[le,wi,he].forEach(e=>e.oninput=say);say();
+</script>
+<script src="../sample.js"></script>
+</body></html>

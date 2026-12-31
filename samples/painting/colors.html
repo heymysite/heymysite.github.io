@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Second Coat Painting</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/bricolage-grotesque.woff2) format("woff2");font-weight:400 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="painting.css">
+<style>
+.story{height:720vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#D9381E}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage>.w{position:relative;z-index:5}
+.nm{position:absolute;z-index:3;left:max(5vw,calc(50vw - 620px));right:5vw;bottom:clamp(28px,8vh,80px);color:var(--t,#1D1A18)}.nm>div{position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden}.nm .on{opacity:1;visibility:visible}.nm h1,.nm h2{font-size:clamp(3.8rem,14vw,13.6rem);line-height:.8}.nm p{font-size:1.45rem;font-weight:600;margin-top:22px}
+.stage .b{background:#fff;padding:8px 14px}
+.calm .story{height:auto}.calm .stage{position:static;height:auto}.calm .stage canvas{display:none}.calm .nm,.calm .nm>div{position:static;opacity:1;visibility:visible}.calm .nm>div{padding:60px 5vw;background:var(--k);color:var(--q)}
+.end{padding:80px 0;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:end}.end h2{font-size:clamp(2.8rem,6.6vw,6rem);line-height:.88;max-width:13ch}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Second Coat Painting</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="colors.html" aria-current=page>Colors</a><a data-p href="outside.html">Outside</a><a data-p href="prices.html">Prices</a></nav></div></div><div class="nm" id="nmx"><div class=on style="--k:#D9381E;--q:#1D1A18"><h1>Tomato soup</h1><p>Good with oak, bad with orange sofas.</p></div><div style="--k:#EDB01E;--q:#1D1A18"><h2>Morning toast</h2><p>Makes a north room think it is June.</p></div><div style="--k:#8DAA88;--q:#1D1A18"><h2>Quiet moss</h2><p>The color people pick on the second visit.</p></div><div style="--k:#0F5C60;--q:#FFFFFF"><h2>Deep pool</h2><p>Two coats, then turn the lamp on.</p></div><div style="--k:#D98A93;--q:#1D1A18"><h2>Grandma’s kitchen</h2><p>Nobody admits they love it. Everybody does.</p></div><div style="--k:#21407D;--q:#FFFFFF"><h2>After ten</h2><p>For bedrooms and big decisions.</p></div></div></div></div>
+<main class="w end"><h2>We bring a brush and paint a square on your wall. Free.</h2><a class="go" href="tel:+15855550146">Call (585) 555-0146</a></main>
+<footer class="w foot"><span><b data-name>Second Coat Painting</b>, <span data-city>Rochester</span></span><a href="tel:+15855550146">(585) 555-0146</a></footer>
+<script src="../site.js"></script>
+<script>
+// One photograph of wet white paint, tinted live. The next color is dragged across with a palette knife.
+const F=`uniform float k,s;uniform vec3 c,d;void main(){float a=r.x/r.y;vec2 q=u;if(a>1.5)q.y=(u.y-.5)*1.5/a+.5;else q.x=(u.x-.5)*a/1.5+.5;q=(q-.5)*(.86-.05*sin(s*.5))+.5+vec2(.02*sin(s),.0);float L0=dot(texture2D(A,q).rgb,vec3(.333));float ang=u.x*.86+u.y*.30;float e=k*1.55-.16;float D=e-ang-(L0-.75)*.34-(n(vec2(u.y*9.,2.))-.5)*.10-(n(vec2(u.y*90.,ang*3.))-.5)*.035;float w=smoothstep(0.,.008,D);float rd=smoothstep(.0,.014,D)*smoothstep(.07,.015,D)*step(.001,k)*step(k,.999);vec2 g=vec2(-rd*.05,0.);vec3 x=texture2D(A,q+g).rgb;float L=dot(x,vec3(.333));L=clamp((L-.36)/.60,0.,1.25);vec3 col=mix(c,d,w);vec3 o=col*(.34+.80*L)+pow(clamp(L,0.,1.),14.)*.34;o+=rd*.16;o*=1.-.40*smoothstep(-.035,.0,D)*(1.-w)*step(.001,k);gl_FragColor=vec4(o,1.);}`;
+const C=[["Tomato soup", [0.8509803921568627, 0.2196078431372549, 0.11764705882352941], "#1D1A18"], ["Morning toast", [0.9294117647058824, 0.6901960784313725, 0.11764705882352941], "#1D1A18"], ["Quiet moss", [0.5529411764705883, 0.6666666666666666, 0.5333333333333333], "#1D1A18"], ["Deep pool", [0.058823529411764705, 0.3607843137254902, 0.3764705882352941], "#FFFFFF"], ["Grandma’s kitchen", [0.8509803921568627, 0.5411764705882353, 0.5764705882352941], "#1D1A18"], ["After ten", [0.12941176470588237, 0.25098039215686274, 0.49019607843137253], "#FFFFFF"]],T=[...nmx.children],plain=()=>document.documentElement.classList.add("calm");
+if(calm)plain();else paintStage(cv,["img/wet.webp"],F,["k","s","c","d"]).then(d=>{if(!d)throw 0;pinned(story,stage,5.4,(p,t)=>{const q=Math.min(5,p),i=Math.min(4,Math.floor(q)),f=q-i,k=clamp((f-.30)/.7,0,1);d(0,0,{k,s:p,c:C[i][1],d:C[i+1][1]});const n=k>.5?i+1:i;T.forEach((e,j)=>e.classList.toggle("on",j===n));stage.style.setProperty("--t",C[n][2])})}).catch(plain);
+</script>
+<script src="../sample.js"></script>
+</body></html>

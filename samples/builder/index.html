@@ -4,45 +4,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Stonebridge Builders</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<style>@font-face{font-family:"Big Shoulders Display";src:url(../fonts/big-shoulders-display.woff2) format("woff2");font-weight:700 900;font-display:swap}@font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans.woff2) format("woff2");font-weight:400 600;font-stretch:100%;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css">
+<style>@font-face{font-family:"Big Shoulders Display";src:url(../fonts/big-shoulders-display.woff2) format("woff2");font-weight:900;font-display:swap}@font-face{font-family:"IBM Plex Sans";src:url(../fonts/ibm-plex-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="builder.css">
 <style>
-body{background:#fff;color:#1c2a3c;font-family:"IBM Plex Sans",sans-serif}
-h1,h2,h3,.b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:none}
-.b{font-size:1.7rem}
-.hero{background-color:#1F4E8C;background-image:linear-gradient(#ffffff1f 1px,transparent 1px),linear-gradient(90deg,#ffffff1f 1px,transparent 1px);background-size:36px 36px;color:#fff}
-.hero .g{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:end;min-height:600px}
-.t{padding-bottom:64px}
-h1{font-size:clamp(3.4rem,7.6vw,7rem);line-height:.88}
-.t p{margin:22px 0 28px;font-size:1.15rem;max-width:36ch}
-.go{display:inline-block;background:#fff;color:#1F4E8C;font-weight:600;padding:16px 26px;text-decoration:none}
-.house svg{width:100%;height:auto}
-.house g{transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1)}
-.line{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:9 7}
-[data-s="0"] .s1,[data-s="0"] .s2,[data-s="0"] .s3,[data-s="1"] .s2,[data-s="1"] .s3,[data-s="2"] .s3{opacity:0;transform:translateY(-34px)}
-.st{background:#0f2f58;color:#fff}.st ol{display:grid;grid-template-columns:repeat(4,1fr)}
-.st button{width:100%;text-align:left;background:none;border:0;border-top:6px solid #3b689f;padding:20px 16px 26px 0;min-height:112px}
-.st button[aria-pressed=true]{border-color:#F2B632}.st b{display:block;font:700 1.5rem "Big Shoulders Display"}
-.jobs{padding:100px 0;display:grid;grid-template-columns:1fr 2fr;gap:56px}
-h2{font-size:clamp(2.4rem,5vw,4.2rem);line-height:.95}
-.jobs dl{display:grid;gap:0}.jobs dl div{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:24px 0;border-top:3px solid #1F4E8C}
-dt{font:700 1.7rem/1 "Big Shoulders Display"}
-.end{background:#A8432B;color:#fff;padding:76px 0}.end .w{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}.end .go{color:#A8432B}
-@media(max-width:800px){.hero .g{grid-template-columns:1fr;min-height:0;gap:0}.t{padding:30px 0 20px}.st ol{grid-template-columns:1fr 1fr}.jobs{grid-template-columns:1fr;padding:64px 0}.jobs dl div{grid-template-columns:1fr;gap:8px}}
+.story{height:640vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:var(--bg)}.stage canvas,.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:100% 50%}.stage>.w{position:relative;z-index:4}
+.say{position:absolute!important;left:0;right:0;margin-inline:auto;bottom:clamp(30px,10vh,100px);color:var(--tc,#2A211B)}.say>div{position:absolute;left:0;bottom:0;width:min(40%,500px);opacity:0;visibility:hidden;translate:0 20px;transition:opacity .4s,translate .4s}.say .on{opacity:1;visibility:visible;translate:0 0}.say h1,.say h2{font-size:clamp(3.4rem,6.3vw,6.4rem);line-height:.86}.say p{font-size:1.2rem;margin:16px 0 24px;max-width:30ch}.say b{font-size:1.15rem;display:block;margin-bottom:10px}
+.stage .b{color:var(--tc,#2A211B)}.calm .story{height:auto}.calm .stage{position:relative}
+.jb{background:#F3EEEA;padding:90px 0}.jb .w{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.jb a{color:inherit;text-decoration:none}.jb img{height:210px;width:100%;object-fit:contain;transition:transform .35s}.jb a:hover img{transform:translateY(-14px)}.jb h3{font-size:2.1rem;line-height:1;margin:14px 0 8px}
+.nk{background:var(--wd);padding:90px 0}.nk .w{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:end}.nk h2{font-size:clamp(3.2rem,8vw,7.4rem);line-height:.86;max-width:9ch}
+@media(max-width:820px){.say{bottom:26px}.say>div{width:100%}.say h1,.say h2{font-size:3.3rem}.say p{font-size:1.08rem;margin:8px 0 16px}.stage>img{object-position:50% 16%}.jb{padding:56px 0}.jb .w{grid-template-columns:1fr 1fr}.jb img{height:130px}.jb h3{font-size:1.6rem}}
 </style></head><body>
-<div class="hero"><div class="w"><div class="nav"><span class="b" data-name>Stonebridge Builders</span><a href="tel:+12145550193">(214) 555-0193</a></div>
-<div class="g"><div class="t"><h1>From a sketch to a front door</h1><p>New homes, additions and remodels in <span data-city>Dallas</span>. One crew from the first line to the last nail.</p><a class="go" href="tel:+12145550193">Talk about your project</a></div>
-<div class="house" id="h" data-s="0"><svg viewBox="0 0 700 520" aria-hidden="true"><g class="line"><path d="M90 470V250L350 90l260 160v220zM90 250h520M200 470V340h90v130M380 340h150v80H380zM455 340v80M350 90v160"/></g>
-<g class="s1"><path d="M60 462h580v40H60z" fill="#C9CDD2"/><path d="M60 502h580v18H60z" fill="#8d949c"/></g>
-<g class="s2" fill="none" stroke="#E8B873" stroke-width="13"><path d="M96 462V256h508v206M96 256L350 98l254 158M170 462V256M250 462V256M350 462V98M430 462V256M520 462V256"/></g>
-<g class="s3"><path d="M90 462V250h520v212z" fill="#A8432B"/><path d="M90 250h520v212H90z" fill="url(#br)"/><path d="M50 262L350 74l300 188-20 24L350 112 70 286z" fill="#2B3642"/><path d="M106 250L350 98l244 152z" fill="#F1E7DA"/><path d="M200 462V340h90v122z" fill="#F2B632"/><circle cx="276" cy="404" r="5" fill="#5b3c08"/><path d="M372 332h166v96H372z" fill="#fff"/><path d="M382 342h68v76h-68zM460 342h68v76h-68z" fill="#BFE3F5"/><circle cx="350" cy="196" r="26" fill="#BFE3F5" stroke="#fff" stroke-width="9"/><path d="M590 462c-10-40 10-70 34-70s44 30 34 70zM30 462c-6-28 8-50 28-50s34 22 28 50z" fill="#4E8A4B"/></g>
-<defs><pattern id="br" width="40" height="24" patternUnits="userSpaceOnUse"><path d="M0 0h40M0 12h40M10 0v12M30 12v12" stroke="#8c341f" stroke-width="2"/></pattern></defs></svg></div></div></div></div>
-<div class="st"><div class="w"><ol id="o"><li><button><b>1. Plan</b>We draw it and price it</button></li><li><button><b>2. Foundation</b>Ground, concrete, drains</button></li><li><button><b>3. Frame</b>Walls and roof go up</button></li><li><button><b>4. Move in</b>We walk it with you</button></li></ol></div></div>
-<section class="w jobs"><h2>What we build</h2><dl><div><dt>Additions</dt><dd>A bedroom, a second floor, or a garage that finally fits the car.</dd></div><div><dt>Kitchens and baths</dt><dd>Taken out and put back, with a date you can plan around.</dd></div><div><dt>Roofs and siding</dt><dd>Repairs after a storm, or a full replacement.</dd></div><div><dt>Concrete and brick</dt><dd>Driveways, patios, steps and walls.</dd></div></dl></section>
-<section class="end"><div class="w"><h2>Bring us the napkin drawing</h2><a class="go" href="tel:+12145550193">Call (214) 555-0193</a></div></section>
+<div class="story" id="story"><div class="stage" id="stage"><img src="img/h4.webp" width="1536" height="1024" alt="A finished wooden scale model of a house with trees, a path and a small wooden dog"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Stonebridge Builders</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="parts.html">What we build</a><a data-p href="inside.html">Inside the walls</a><a data-p href="weeks.html">Week by week</a></nav></div></div><div class="w say" id="say"><div class="on"><h1>From a sketch to a front door</h1><p>New homes, additions and remodels in <span data-city>Dallas</span>.</p><a class="go" href="tel:+12145550193">Talk about your project</a></div><div><b>Week 3</b><h2>Ground first</h2><p>Drains, concrete, and a surprising amount of waiting for it to dry.</p></div><div><b>Week 9</b><h2>Suddenly, a house</h2><p>The frame goes up in days. This is when neighbors start asking.</p></div><div><b>Week 16</b><h2>Closed before the rain</h2><p>Roof, walls, windows, garage door.</p></div><div><b>Week 30</b><h2>Lights on</h2><p>We walk it with you, room by room, with a pencil and tape.</p><a class="go" data-p href="weeks.html">Week by week</a></div></div></div></div>
+<main><section class="jb"><div class="w"><a data-p href="parts.html"><img src="img/stair.webp" alt="" loading="lazy"><h3>Additions</h3>A bedroom, a second floor, or a garage that finally fits the car.</a><a data-p href="parts.html"><img src="img/kitchen.webp" alt="" loading="lazy"><h3>Kitchens and baths</h3>Taken out and put back, with a date you can plan around.</a><a data-p href="parts.html"><img src="img/window.webp" alt="" loading="lazy"><h3>Roofs and siding</h3>Repairs after a storm, or a full replacement.</a><a data-p href="parts.html"><img src="img/deck.webp" alt="" loading="lazy"><h3>Decks and concrete</h3>Driveways, patios, steps and walls.</a></div></section>
+<section class="nk"><div class="w"><h2>Bring us the napkin drawing</h2><a class="go" href="tel:+12145550193">Call (214) 555-0193</a></div></section></main>
+<footer class="w foot"><span><b data-name>Stonebridge Builders</b>, <span data-city>Dallas</span></span><a href="tel:+12145550193">(214) 555-0193</a></footer>
+<script src="../site.js"></script>
 <script>
-const bs=[...o.querySelectorAll("button")],set=i=>{h.dataset.s=i;bs.forEach((b,n)=>b.setAttribute("aria-pressed",n===i))};let ts=[];
-bs.forEach((b,i)=>b.onclick=()=>{ts.forEach(clearTimeout);set(i)});set(0);ts=[1,2,3].map(i=>setTimeout(set,i*900,i));
+// Five photographs of one model. The scroll drops every next piece into place, from the ground up.
+const F=`uniform float k,t,e;uniform vec3 g;const vec3 BG=vec3(226.,218.,213.)/255.;float box(vec2 q,vec4 b){vec2 d=max(b.xy-q,q-b.zw);return max(d.x,d.y);}void main(){vec2 q=vec2((u.x-g.x)*r.x/(g.z*1.5)+.5,(u.y-g.y)*r.y/g.z);vec2 z=clamp(q,.002,.998);vec3 a=texture2D(A,z).rgb,o=a;
+if(k>0.){vec2 G=vec2(38.,25.);float best=0.;for(int i=0;i<2;i++){float fall=0.;vec2 c=floor(q*G);float d=(1.-clamp((c.y/G.y-.10)/.72,0.,1.))*.60+h(c+float(i))*.16;float m=clamp((k*1.0-d)/.24,0.,1.);fall=(1.-m)*(1.-m)*.16;vec2 s=q+vec2((h(c+4.)-.5)*fall*.5,fall);if(m>0.){vec3 b=texture2D(B,clamp(s,.002,.998)).rgb;float diff=smoothstep(.07,.17,length(b-texture2D(A,clamp(s,.002,.998)).rgb));o=mix(a,b,m>=1.?1.:diff);}break;}}
+if(e>0.){float w1=box(q,vec4(.396,.340,.497,.402)),w2=box(q,vec4(.318,.470,.370,.546)),w3=box(q,vec4(.510,.470,.560,.546)),d=min(w1,min(w2,w3));float warm=smoothstep(.012,-.004,d);vec3 n1=o*vec3(.20,.24,.42);float gl=exp(-max(d,0.)*15.)*.55+exp(-length((q-vec2(.45,.66))*vec2(1.,1.7))*7.)*.30;n1+=o*vec3(1.1,.66,.26)*gl;vec3 lit=o*vec3(1.18,1.02,.80);o=mix(o,mix(n1,lit,warm),e);}
+gl_FragColor=vec4(o,1.);}`;
+const T=[...say.children],plain=()=>{document.documentElement.classList.add("calm");cv.remove()};
+if(calm)plain();else paintStage(cv,[0,1,2,3,4].map(i=>`img/h${i}.webp`),F,["k","t","e","g"]).then(d=>{if(!d)throw 0;pinned(story,stage,5,(p,t)=>{const H=stage.clientHeight,W=stage.clientWidth,m=W<=820,i=Math.min(3,Math.floor(p)),f=p>=4?1:p-i,k=clamp((f-.28)/.62,0,1),e=clamp((p-4.2)/.6,0,1),z=(m?W*.80:Math.min(H*.94,W*.50))*(1+.05*Math.min(p,4)/4);d(i,i+1,{k,t:t%600,e,g:[m?.5:.665,m?.09:(H-z)/2/H+.01,z]});stage.style.setProperty("--tc",e>.5?"#F7EBDD":"#2A211B");const n=p<.6?0:p<1.6?1:p<2.6?2:p<3.6?3:4;T.forEach((x,j)=>x.classList.toggle("on",j===n))})}).catch(plain);
 </script>
 <script src="../sample.js"></script>
 </body></html>

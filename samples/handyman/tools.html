@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Saturday List Handyman</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi-hand.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Rubik";src:url(../fonts/rubik.woff2) format("woff2");font-weight:400 800;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="handyman.css">
+<style>
+.story{height:420vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:var(--ye)}.stage>.w{position:relative;z-index:20}.stage img{position:absolute;left:0;top:0;will-change:transform;filter:drop-shadow(10px 14px 7px #17243b55)}
+.say{position:absolute;z-index:15;left:max(5vw,calc(50vw - 620px));bottom:clamp(20px,5vh,54px);right:5vw}.say>div{position:absolute;left:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .25s}.say .on{opacity:1;visibility:visible}.say h1,.say h2{font-size:clamp(3rem,8vw,7.8rem)}
+.calm .story{height:auto}.calm .stage{height:auto;position:relative;padding-bottom:40px;display:flow-root}.calm .stage img{position:static;transform:none!important;width:22%!important;margin:12px 1%;vertical-align:middle}.calm .say{position:static;padding:0 5vw}.calm .say>div{position:static;display:none}.calm .say>:last-child{display:block;opacity:1;visibility:visible}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Saturday List Handyman</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="list.html">Write your list</a><a data-p href="jobs.html">Small jobs</a><a data-p href="tools.html" aria-current=page>The toolbox</a></nav></div></div><img src="img/hammer.webp" alt="hammer"><img src="img/driver.webp" alt="driver"><img src="img/tape.webp" alt="tape"><img src="img/level.webp" alt="level"><img src="img/pliers.webp" alt="pliers"><img src="img/wrench.webp" alt="wrench"><img src="img/drill.webp" alt="drill"><img src="img/saw.webp" alt="saw"><img src="img/pencil.webp" alt="pencil"><img src="img/knife.webp" alt="knife"><img src="img/brush.webp" alt="brush"><img src="img/putty.webp" alt="putty"><div class="say" id="say"><div class="on"><h1>Friday, 6 pm</h1></div><div><h2>Friday, 6:20</h2></div><div><h2>Ready for yours</h2><a class="go" style="margin-top:16px" href="tel:+18175550151">Call (817) 555-0151</a></div></div></div></div>
+<script src="../site.js"></script>
+<script>
+// Twelve tools in a heap. The scroll lines them up, one after another.
+const I=[...stage.querySelectorAll("img")],T=[...say.children],R=n=>{const x=Math.sin(n*91.7)*4375.5;return x-Math.floor(x)};if(calm)document.documentElement.classList.add("calm");else pinned(story,stage,2.4,(p,t)=>{const W=stage.clientWidth,H=stage.clientHeight,M=W<=820,C=M?3:4,N=12/C,top=H*(M?.13:.14),bot=H*(M?.72:.74),cw=(M?W*.92:Math.min(W*.9,1240))/C,ch=(bot-top)/N,x0=(W-cw*C)/2;
+I.forEach((e,i)=>{const s=clamp((p-.25-i*.09)/.55,0,1),k=s<.5?4*s*s*s:1-Math.pow(-2*s+2,3)/2,r=e.naturalHeight/e.naturalWidth||.5,w=Math.min(cw*.84,ch*.86/r),big=M?1.5:1.5,ww=w*(big+(1-big)*k);e.style.width=w+"px";const gx=x0+(i%C+.5)*cw,gy=top+(Math.floor(i/C)+.5)*ch,hx=W*(M?.5:.6)+((i*.618+.1)%1-.5)*W*(M?.74:.66),hy=H*.44+((i*.377+.3)%1-.5)*H*.5,x=hx+(gx-hx)*k,y=hy+(gy-hy)*k-Math.sin(k*3.14)*60,a=(R(i+40)-.5)*300*(1-k);e.style.zIndex=k>0&&k<1?12:Math.floor(R(i+60)*9);e.style.transform=`translate(${x-w/2}px,${y-w*r/2}px) rotate(${a}deg) scale(${ww/w})`});const n=p<.55?0:p<1.75?1:2;T.forEach((e,j)=>e.classList.toggle("on",j===n))});
+</script>
+<script src="../sample.js"></script>
+</body></html>

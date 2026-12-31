@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Tidewater Auto Detail</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Krona One";src:url(../fonts/krona-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="detailing.css">
+<style>
+.story{height:760vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#0B2A30}
+.stage canvas,.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage>.w{position:relative;z-index:3}
+.shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#06191d00,#06191dcc);z-index:1;pointer-events:none}
+.stp{position:absolute!important;left:0;right:0;bottom:44px;margin-inline:auto;display:flex;align-items:end;justify-content:space-between;gap:30px}
+.clk{font:400 clamp(3.4rem,10vw,10.5rem)/.82 "Krona One";letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.txt{position:relative;width:min(400px,100%);height:128px;flex:none}.txt div{position:absolute;inset:auto 0 0;opacity:0;translate:0 14px;transition:.4s}.txt .on{opacity:1;translate:0}.txt h2{font-size:1.4rem;margin-bottom:8px}.txt p{font-size:1.1rem}
+.qa{padding:100px 0;display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(40px,7vw,110px)}.qa h1{font-size:clamp(1.7rem,3.6vw,3.4rem);grid-column:1/-1;max-width:18ch}.qa h3{font-size:1.15rem;margin-bottom:10px;line-height:1.3}.qa p{max-width:44ch}
+.calm .story{height:auto}.calm .stage{position:relative;height:auto}.calm .stage>img{position:static;height:auto;display:block}.calm .shade,.calm .clk{display:none}.calm .stp,.calm .txt,.calm .txt div{position:static!important;height:auto;opacity:1;translate:0;display:block;margin-bottom:22px}.calm .stp{padding-top:30px}
+@media(max-width:760px){.stp{flex-direction:column;align-items:start;gap:18px;bottom:24px}.txt{height:118px}.qa{grid-template-columns:1fr;gap:34px;padding:64px 0}}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><img src="img/van.webp" width="1536" height="1024" alt="Our van parked beside a customer’s car" id="pic"><canvas id="cv" aria-hidden="true"></canvas><div class="shade"></div><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Tidewater Auto Detail</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="packages.html">Packages</a><a data-p href="inside.html">Inside</a><a data-p href="how.html" aria-current=page>How it works</a><a data-p href="book.html">Book a wash</a></nav></div></div>
+<div class="w stp"><div class="clk" id="clk" aria-hidden="true">9:00</div><div class="txt" id="txt"><div><h2>We pull up</h2><p>Water, power and shade are in the van. You hand over the keys and go back inside.</p></div><div><h2>We look it over</h2><p>Mud, tar, scratches. You hear what comes off and what does not.</p></div><div><h2>Foam goes on</h2><p>It loosens the grit, so nothing gets dragged across the paint.</p></div><div><h2>Rinse, top to bottom</h2><p>Soft water, so it dries without spots.</p></div><div><h2>Dry, wax, wheels</h2><p>By hand, with clean towels. The black tires come last.</p></div><div><h2>Keys back</h2><p>Walk around it with us. Pay when you are happy.</p></div></div></div></div></div>
+<main class="w qa"><h1>Before you ask</h1><div><h3>Do I need to be home?</h3><p>Only to give us the keys. For an outside wash, not even that.</p></div><div><h3>What if it rains?</h3><p>We bring a canopy. In a real storm we call you and move the time, free.</p></div><div><h3>Where does the water go?</h3><p>We use about 25 gallons, a fifth of a driveway wash, and soap that is safe for grass.</p></div><div><h3>Can you come to my office?</h3><p>Yes, if we may park next to the car. Garages are fine from 7 feet high.</p></div><a class="go" data-p href="book.html" style="justify-self:start">Book a wash</a></main>
+<footer class="w foot"><span><b data-name>Tidewater Auto Detail</b>, <span data-city>Miami</span></span><a href="tel:+13055550127">(305) 555-0127</a></footer>
+<script src="../site.js"></script>
+<script>
+// One wash, from the van to the keys. Every change between two pictures has its own movement.
+const F=`uniform float m,k,t,fx,sh;void main(){float a=r.x/r.y;vec2 q=u-.5;if(a>1.5)q.y*=1.5/a;else q.x*=a/1.5;q+=vec2(fx,.5);q=clamp(q,vec2(.001),vec2(.999));
+vec3 o;float N=fbm(q*vec2(7.,5.)),fine=fbm(q*vec2(46.,30.));
+if(k<.5){float e=m*1.35-.15,d=q.x-e+(N-.5)*.22,w=exp(-d*d*180.)*sin(3.1416*m);vec2 f=(vec2(fbm(q*24.+t),fbm(q*21.-t))-.5)*w*.13;o=mix(texture2D(A,q+f).rgb,texture2D(B,q+f).rgb,smoothstep(.03,-.03,d))+w*vec3(.2,.26,.27)*(.5+fine);}
+else if(k<1.5){float e=m*1.5-.2,d=q.y-e+(N-.5)*.34+(fbm(vec2(q.x*26.,2.))-.5)*.3;float s=smoothstep(.05,-.05,d),l=smoothstep(.09,0.,abs(d))*sin(3.1416*m);vec3 A1=texture2D(A,q).rgb,B1=texture2D(B,q).rgb;o=mix(A1,B1,s);float car=smoothstep(.04,.2,length(A1-B1));o=mix(o,vec3(.93,.96,.97)-.16*fine,l*car);}
+else if(k<2.5){float e=m*1.4-.2,d=q.x-e+(fbm(vec2(q.y*9.,t*1.5))-.5)*.12;float w=exp(-d*d*120.)*sin(3.1416*m);float drip=fbm(vec2(q.x*60.,q.y*4.-t*3.));vec2 f=vec2(0.,(drip-.5)*w*.12);o=mix(texture2D(A,q+f).rgb,texture2D(B,q+f).rgb,smoothstep(.05,-.05,d));o+=vec3(.7,.85,.9)*w*smoothstep(.45,.75,drip)*.6;}
+else if(k<3.5){float d=q.x+q.y*.4-(m*1.8-.2);o=mix(texture2D(A,q).rgb,texture2D(B,q).rgb,smoothstep(.02,-.02,d));o+=vec3(1.,.82,.72)*exp(-d*d*260.)*.6*sin(3.1416*m);}
+else{float z=1.+m*.5;vec3 A1=texture2D(A,(q-vec2(.72,.5))/z+vec2(.72,.5)).rgb,B1=texture2D(B,q).rgb;float s=smoothstep(.0,1.,m*1.6-.3+(N-.5)*.5);o=mix(A1,B1,s);}
+gl_FragColor=vec4(o,1.);}`;
+const IMG=["van","dirty","foam","rinse","clean","keys"],MIN=[0,5,15,30,45,60],T=[...txt.children],FX=[.30,.34,.34,.5,.62,.68];
+if(calm){document.documentElement.classList.add("calm");cv.remove()}else paintStage(cv,IMG.map(k=>`img/${k}.webp`),F,["m","k","t","fx","sh"]).then(d=>{if(!d)throw 0;
+pinned(story,stage,5.5,(p,t)=>{const i=Math.min(4,Math.floor(p)),f=clamp((p-i-.28)/.6,0,1),n=p>5?5:i+(f>.5?1:0),W=stage.clientWidth/stage.clientHeight,half=Math.min(.5,W/3),q=f*f*(3-2*f);
+d(i,i+1,{m:p>=5?1:f,k:i,t,fx:clamp(FX[i]+(FX[i+1]-FX[i])*q,half,1-half),sh:0});
+const min=Math.round(MIN[i]+(MIN[i+1]-MIN[i])*(p>=5?1:f));clk.textContent=min>=60?"10:00":"9:"+String(min).padStart(2,"0");T.forEach((e,j)=>e.classList.toggle("on",j===n))})}).catch(()=>{document.documentElement.classList.add("calm");cv.remove()});
+</script>
+<script src="../sample.js"></script>
+</body></html>

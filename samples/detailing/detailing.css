@@ -1,0 +1,8 @@
+/* Shared by the Tidewater pages: colours, headings and buttons. */
+:root{--nav-bg:#0A2126;--nav-ink:#E6F5F4;--nav-on:#FF5A4E;--nav-on-ink:#25090A}
+body{background:#0B2A30;color:#E6F5F4;font-family:Manrope,sans-serif}
+h1,h2,h3,.b{font-family:"Krona One",sans-serif;font-weight:400}
+.go{background:#FF5A4E;color:#25090A;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:99px;display:inline-block;border:0}
+.foot{border-top:1px solid #e6f5f42e}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:2px solid #e6f5f466;background:#0A2126;color:#E6F5F4;border-radius:99px;padding:11px 20px;font-weight:700}.seg button[aria-pressed=true]{background:#E6F5F4;color:#0A2126;border-color:#E6F5F4}
+@media(max-width:900px){.nav .b{font-size:.95rem}}

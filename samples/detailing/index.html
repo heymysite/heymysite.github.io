@@ -5,14 +5,14 @@
 <title>Tidewater Auto Detail</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Krona One";src:url(../fonts/krona-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="detailing.css">
 <style>
 body{background:#0B2A30;color:#E6F5F4;font-family:Manrope,sans-serif}
 h1,h2,.b{font-family:"Krona One",sans-serif;font-weight:400}
 .go{background:#FF5A4E;color:#25090A;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:99px;display:inline-block;border:0}
 .hero{position:relative;height:max(60vw,640px);overflow:clip;background:#C56056;color:#0A2126;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .hero>img,.hero>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero>img{object-fit:cover;object-position:50% 0}
-.hero .w:not(.low){position:relative;z-index:2}.nav .go{background:#0A2126;color:#fff;padding:13px 24px}
+.hero .w:not(.low){position:relative;z-index:2}
 h1{font-size:clamp(1.75rem,4.1vw,4.4rem);line-height:1.1;padding-top:1vw}
 .low{position:absolute;z-index:2;left:0;right:0;bottom:26px;color:#E6F5F4;display:flex;justify-content:space-between;align-items:end;gap:40px}
 .low p{max-width:44ch;font-size:1.1rem}
@@ -26,7 +26,7 @@ h1{font-size:clamp(1.75rem,4.1vw,4.4rem);line-height:1.1;padding-top:1vw}
 .pk ul{padding:20px 24px 0}.pk li{padding:7px 0}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pic img,.van img{animation:zoom linear both;animation-timeline:view()}}}
 @keyframes zoom{from{transform:scale(1.22)}to{transform:scale(1)}}
-.van{background:#FFC9A8;color:#0A2126;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+.all{padding-bottom:100px}.van{background:#FFC9A8;color:#0A2126;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
 .van figure{overflow:clip;height:100%}.van img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
 .van>div{padding:64px clamp(24px,5vw,72px)}.van h2,.end h2{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.15}.van p{margin:18px 0 28px;font-size:1.15rem}
 .end{position:relative;background:#04181b url(img/beads.webp) 100% 50%/cover;padding:clamp(110px,14vw,210px) 0}
@@ -34,13 +34,14 @@ h1{font-size:clamp(1.75rem,4.1vw,4.4rem);line-height:1.1;padding-top:1vw}
 @media(max-width:760px){.hero{height:700px}.nav .b{font-size:.95rem}h1{padding-top:0;font-size:1.72rem}h1 br{display:none}.low{flex-direction:column;align-items:start;gap:14px;bottom:20px}.low p{font-size:1rem}.met{width:100%;justify-content:space-between}.met output{text-align:left}.pk,.van{grid-template-columns:1fr;gap:44px}.van{gap:0}.pk{padding:64px 0}.pic{aspect-ratio:1}.van img{min-height:0;aspect-ratio:3/2}.end{background-image:linear-gradient(90deg,#04181be0,#04181b40),url(img/beads.webp)}}
 </style></head><body>
 <div class="hero" id="hero"><img id="pic" src="img/clean.webp" width="1536" height="1024" alt="A dark teal sedan in a coral studio, half covered in mud and half washed" fetchpriority="high"><canvas id="gl" aria-hidden="true"></canvas><canvas id="wt" aria-hidden="true"></canvas>
-<div class="w"><div class="nav"><b class="b" data-name>Tidewater Auto Detail</b><a class="go" href="tel:+13055550127">Book a wash</a></div>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Tidewater Auto Detail</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="packages.html">Packages</a><a data-p href="inside.html">Inside</a><a data-p href="how.html">How it works</a><a data-p href="book.html">Book a wash</a></nav></div>
 <h1>Remember the day <br>you bought it?</h1></div>
 <div class="w low" style="margin-inline:auto"><p>We bring that shine back. Hand wash, polish and a clean interior, at your home or at our shop in <span data-city>Miami</span>.</p>
 <div class="met" id="met" hidden><output id="pc">0%</output><button type="button" id="all">Wash it all</button></div></div></div>
 <section class="w pk"><article><div class="pic"><img src="img/wheel.webp" width="1080" height="720" alt="Foam sliding off a clean alloy wheel" loading="lazy"><div><h2 class="b">Outside</h2><strong>$79</strong></div></div><ul><li>Hand wash and dry</li><li>Wheels and tires</li><li>Spray wax</li></ul></article><article><div class="pic"><img src="img/inside.webp" width="1080" height="720" alt="Spotless cream leather seats" loading="lazy"><div><h2 class="b">Inside and out</h2><strong>$159</strong></div></div><ul><li>Everything outside</li><li>Seats and carpets shampooed</li><li>Glass, dash and doors</li></ul></article><article><div class="pic"><img src="img/polish.webp" width="1080" height="720" alt="A hood half scratched and half polished to a mirror" loading="lazy" style="object-position:58% 50%"><div><h2 class="b">Full polish</h2><strong>$340</strong></div></div><ul><li>Everything above</li><li>Light scratches polished out</li><li>Coating that beads water</li></ul></article></section>
-<section class="van"><figure><img src="img/van.webp" width="1536" height="1024" alt="Our van with its own water tank and power, parked at a customer’s house" loading="lazy"></figure><div><h2>No garage? No problem.</h2><p>We bring our own water and power. All we need is the car and the keys.</p><a class="go" style="background:#0A2126;color:#fff" href="tel:+13055550127">Call (305) 555-0127</a></div></section>
-<section class="end"><div class="w"><h2>Rain should roll right off</h2><p>Monday to Saturday, 8 am to 6 pm<br><span data-city>Miami</span> and 25 miles around</p><a class="go" href="tel:+13055550127">Book a wash</a></div></section>
+<p class="w all"><a class="go" data-p href="packages.html">See the price for your car</a></p><section class="van"><figure><img src="img/van.webp" width="1536" height="1024" alt="Our van with its own water tank and power, parked at a customer’s house" loading="lazy"></figure><div><h2>No garage? No problem.</h2><p>We bring our own water and power. All we need is the car and the keys.</p><a class="go" style="background:#0A2126;color:#fff" data-p href="how.html">See how it works</a></div></section>
+<section class="end"><div class="w"><h2>Rain should roll right off</h2><p>Monday to Saturday, 8 am to 6 pm<br><span data-city>Miami</span> and 25 miles around</p><a class="go" data-p href="book.html">Book a wash</a></div></section>
+<footer class="w foot"><span><b data-name>Tidewater Auto Detail</b>, <span data-city>Miami</span></span><a href="tel:+13055550127">(305) 555-0127</a></footer>
 <script>
 // The pointer is a hose. It paints a "washed" mask, and a shader shows mud, foam or clean paint from it.
 const FS=`precision highp float;varying vec2 u;uniform sampler2D C,D,M,K;uniform vec2 r;uniform vec3 v;uniform float t,sh;
@@ -100,5 +101,6 @@ gl.addEventListener("webglcontextlost",()=>{ready=false;off()});
 Promise.all(["clean","dirty","car"].map(get)).then(([c,d,k])=>{put(0,c);put(1,d);put(2,mk);put(3,k);const t=document.createElement("canvas");t.width=MW;t.height=MH;const y=t.getContext("2d");y.drawImage(k,0,0,MW,MH);y.getImageData(0,0,MW,MH).data.forEach((v,i)=>{if(i%4===0&&v>200)car.push(i)});
 ready=true;met.hidden=false;new ResizeObserver(size).observe(hero);new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=0;seen&&go()}).observe(hero)}).catch(off)})();
 </script>
+<script src="../site.js"></script>
 <script src="../sample.js"></script>
 </body></html>

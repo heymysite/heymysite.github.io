@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Tidewater Auto Detail</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Krona One";src:url(../fonts/krona-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="detailing.css">
+<style>
+.story{height:620vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#04181b}
+.stage canvas,.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .w{position:relative;z-index:3}.stage h1{font-size:clamp(1.9rem,5vw,5.2rem);max-width:11ch;position:absolute;top:104px;transition:opacity .5s;text-shadow:0 2px 40px #04181b}
+.stage .caps{position:absolute;left:0;right:0;bottom:40px;margin-inline:auto}.caps div{position:absolute;left:0;bottom:0;max-width:30ch;opacity:0;translate:0 16px;transition:.45s;background:#04181be6;border-radius:4px;padding:22px 26px}.caps .on{opacity:1;translate:0}.caps h2{font-size:clamp(1.3rem,2.3vw,2rem);margin-bottom:8px}.caps b{color:#FFB9A0}
+.jobs{padding:100px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:40px clamp(40px,7vw,110px)}.jobs h2{font-size:clamp(1.5rem,2.8vw,2.6rem)}.jobs p{margin:16px 0 28px;font-size:1.1rem;max-width:36ch}.jobs li{display:flex;justify-content:space-between;gap:20px;font-size:1.2rem;padding:16px 0;border-bottom:1px solid #e6f5f42e}.jobs li b{color:#FFB9A0}
+.calm .story{height:auto}.calm .stage{position:relative}.calm .stage h1{position:relative;top:0}.calm .caps{display:none}
+@media(max-width:760px){.jobs{grid-template-columns:1fr;padding:64px 0}.stage .caps{bottom:24px}.caps div{right:0;max-width:none}.stage h1{top:92px}}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><img src="img/cabin.webp" width="1536" height="1024" alt="The back seat of a car, spotless after we cleaned it" id="pic"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Tidewater Auto Detail</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="packages.html">Packages</a><a data-p href="inside.html" aria-current=page>Inside</a><a data-p href="how.html">How it works</a><a data-p href="book.html">Book a wash</a></nav></div><h1 id="hd">Remember the coffee?</h1></div>
+<div class="w caps" id="caps"><div><h2>The seat</h2><p>Coffee, paws, lunch. Steamed, brushed and pulled out of the leather.</p></div><div><h2>The floor</h2><p>Sand first, then stains. Mats come out and get washed on their own.</p></div><div><h2>The dash</h2><p>Soft brushes in every vent. No greasy shine left behind.</p></div><div><h2>The doors</h2><p>Handles, pockets and the bit nobody opens the door to see.</p></div><div><h2>All of it</h2><p>Two and a half hours, from <b>$159</b>. Outside included.</p></div></div></div></div>
+<main class="w jobs"><div><h2>Only need one thing?</h2><p>Ask for a single job and we do just that. Bad stains get a photo first, so you know before we come.</p><a class="go" data-p href="book.html?pk=1">Book an inside clean</a></div><ul><li>One stained seat <b>$45</b></li><li>All seats and carpets <b>$95</b></li><li>Pet hair out <b>$30</b></li><li>Smoke or milk smell <b>$70</b></li><li>Child seat washed <b>$25</b></li></ul></main>
+<footer class="w foot"><span><b data-name>Tidewater Auto Detail</b>, <span data-city>Miami</span></span><a href="tel:+13055550127">(305) 555-0127</a></footer>
+<script src="../site.js"></script>
+<script>
+// Page scroll moves a flashlight over the dirty cabin. Where it stops, the clean cabin is left behind.
+const SP=[[.385,.70],[.66,.80],[.72,.33],[.90,.76]],R=[.26,.24,.22,.22],caps5=[...caps.children];
+const F=`uniform vec2 l;uniform vec4 c;uniform vec3 v;uniform float lr,am,t;
+float spot(vec2 q,vec2 p,float s){float d=length((q-p)*vec2(1.5,1.))+(fbm(q*11.)-.5)*.2;return smoothstep(s,s*.72,d)*step(.002,s);}
+void main(){vec2 q=(u*r-v.yz)/(v.x*vec2(1.5,1.));vec2 k=clamp(q,0.,1.);vec3 a=texture2D(A,k).rgb,b=texture2D(B,k).rgb;
+float m=max(max(spot(q,vec2(.385,.70),c.x),spot(q,vec2(.66,.80),c.y)),max(spot(q,vec2(.72,.33),c.z),spot(q,vec2(.90,.76),c.w)));m=max(m,smoothstep(.0,.25,am*1.25-(1.-q.x)*.4-.35*am*0.-.35));
+vec3 o=mix(a,b,m);float d=length((q-l)*vec2(1.5,1.));float beam=exp(-pow(d/lr,2.6)*1.1),ring=exp(-pow((d-lr*.86)/(.03),2.))*.12;
+float lit=mix(.085+beam*1.25+ring+.26*exp(-d*3.4),1.,am);
+vec3 tone=mix(vec3(1.,.96,.86),vec3(1.),am);o=o*lit*mix(tone,vec3(1.),step(.99,am));o+=vec3(1.,.95,.8)*beam*.05*(1.-am)*(.6+n(q*60.+t*.4));
+gl_FragColor=vec4(o,1.);}`;
+let mx=null,cur=[.3,.4],hand=0;stage.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){const r=stage.getBoundingClientRect();mx=[e.clientX-r.left,e.clientY-r.top]}});stage.addEventListener("pointerleave",()=>mx=null);
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+if(calm){document.documentElement.classList.add("calm");cv.remove()}else paintStage(cv,["img/cabin-dirty.webp","img/cabin.webp"],F,["l","c","v","lr","am","t"]).then(d=>{if(!d)throw 0;
+const path=[[.26,.42],...SP,[.6,.5]];
+const jump=pinned(story,stage,5.6,(p,t)=>{const i=Math.min(4,Math.floor(p)),k=smooth((p-i-.05)/.6),a=path[i],b=path[i+1];let L=p>=5?path[5]:[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];L=[L[0]+Math.sin(t*1.3)*.008,L[1]+Math.sin(t*1.9+1)*.01];
+const dp=cv.width/stage.clientWidth,W=cv.width,H=cv.height,h=Math.max(H,W/1.5),w=h*1.5,fx=W<w*.7?clamp(L[0],.02+W/w/2,.98-W/w/2):.5,v=[h,W/2-fx*w,(H-h)*.6];
+if(mx&&p<4.6){const m=[(mx[0]*dp-v[1])/w,(mx[1]*dp-v[2])/h];hand=Math.min(1,hand+.05);L=[L[0]+(m[0]-L[0])*hand,L[1]+(m[1]-L[1])*hand]}else hand*=.9;
+cur=cur.map((x,n)=>x+(L[n]-x)*.22);const c=R.map((r,n)=>r*smooth((p-n-.55)/.45)),am=smooth((p-4.3)/.8);
+d(0,1,{l:cur,c,v,lr:.2,am,t});hd.style.opacity=p>.45?0:1;hd.style.visibility=p>.8?"hidden":"";caps5.forEach((e,n)=>e.classList.toggle("on",n<4?p>n+.5&&p<n+1.42:p>4.6))})}).catch(()=>{document.documentElement.classList.add("calm");cv.remove()});
+</script>
+<script src="../sample.js"></script>
+</body></html>

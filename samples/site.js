@@ -1,8 +1,9 @@
-// Shared by the Fernhill pages: the menu, links that keep the visitor's business name, and the painting stage.
+// Shared by samples with several pages: the menu, links that keep the visitor's business name, and the picture stage.
 (() => {
   const keep = location.search + (location.hash === "#plain" ? "#plain" : "");
   document.querySelectorAll("a[data-p]").forEach(a => a.href = a.getAttribute("href") + keep);
   const m = document.querySelector(".menu"), l = document.querySelector(".links");
+  if (!m) return;
   const open = o => { l.classList.toggle("open", o); m.setAttribute("aria-expanded", o); };
   m.onclick = e => { e.stopPropagation(); open(!l.classList.contains("open")); };
   document.addEventListener("click", e => { if (!e.target.closest(".links")) open(false); });

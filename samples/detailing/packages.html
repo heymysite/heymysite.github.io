@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Tidewater Auto Detail</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Krona One";src:url(../fonts/krona-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="detailing.css">
+<style>
+.show{position:relative;height:max(min(62vw,100vh),620px);overflow:clip;background:#C56056;color:#0A2126}
+.show canvas,.show>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.show .w{position:relative;z-index:1}.show h1{font-size:clamp(1.6rem,3.3vw,3.4rem);max-width:15ch}
+.top{display:flex;justify-content:space-between;align-items:start;gap:30px}.pr{text-align:right;white-space:nowrap}.pr output{font:400 clamp(3rem,7.4vw,7.6rem)/.9 "Krona One";letter-spacing:-.04em;display:block}.pr span{font-weight:700;font-size:1.1rem}
+.ctl{position:absolute!important;left:0;right:0;bottom:26px;margin-inline:auto;display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;color:#E6F5F4}.ctl p{font-weight:700;margin-bottom:8px}
+.in{display:grid;grid-template-columns:1fr 1.5fr;gap:40px clamp(40px,7vw,110px);padding:90px 0 110px}.in h2{font-size:clamp(1.5rem,2.8vw,2.5rem)}.in .go{margin-top:30px}
+.what li{font:400 clamp(1.05rem,1.9vw,1.6rem)/1.3 "Krona One";padding:15px 0;border-bottom:1px solid #e6f5f42e;display:flex;justify-content:space-between;gap:20px;transition:opacity .4s,color .4s}.what li small{font:600 1rem/1.7 Manrope;color:#FFB9A0;white-space:nowrap}.what li.no{opacity:.34}.what li.no small{visibility:hidden}
+.ex{background:#FFC9A8;color:#0A2126;padding:80px 0}.ex h2{font-size:clamp(1.5rem,2.8vw,2.5rem);margin-bottom:26px}.ex ul{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}.ex label{display:flex;align-items:center;gap:18px;padding:17px 0;border-bottom:1px solid #0a212640;font-size:1.15rem;cursor:pointer}.ex b{margin-left:auto}.ex input{width:28px;height:28px;accent-color:#0A2126;flex:none}
+@media(max-width:760px){.show{height:760px}.top{flex-direction:column;gap:12px}.pr{text-align:left}.pr output{font-size:3.6rem}.in,.ex ul{grid-template-columns:1fr}.in{padding:60px 0}.ctl{bottom:18px;gap:14px}.seg button{padding:10px 15px;font-size:1rem}}
+</style></head><body>
+<div class="show" id="show"><img src="img/sedan.webp" width="1400" height="933" alt="A clean dark teal car in a coral studio" id="pic"><canvas id="cv" aria-hidden="true"></canvas>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Tidewater Auto Detail</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="packages.html" aria-current=page>Packages</a><a data-p href="inside.html">Inside</a><a data-p href="how.html">How it works</a><a data-p href="book.html">Book a wash</a></nav></div><div class="top"><h1>Pick your car. See the price.</h1><div class="pr"><output id="pr" aria-live="polite"></output><span id="hr"></span></div></div></div>
+<div class="w ctl"><div><p id="l1">What do you drive?</p><div class="seg" id="car" role="group" aria-labelledby="l1"><button type="button">Sedan</button><button type="button">SUV</button><button type="button">Pickup</button></div></div><div><p id="l2">How far should we go?</p><div class="seg" id="pk" role="group" aria-labelledby="l2"><button type="button">Outside</button><button type="button">Inside and out</button><button type="button">Full polish</button></div></div></div></div>
+<main class="w in"><div><h2 id="nm"></h2><a class="go" data-p href="book.html" id="bk">Book this</a></div><ul class="what" id="wh"></ul></main>
+<section class="ex"><div class="w"><h2>Anything else?</h2><ul id="ex"></ul></div></section>
+<footer class="w foot"><span><b data-name>Tidewater Auto Detail</b>, <span data-city>Miami</span></span><a href="tel:+13055550127">(305) 555-0127</a></footer>
+<script src="../site.js"></script>
+<script>
+const CARS=["sedan","suv","pickup"],PK=["Outside","Inside and out","Full polish"],BASE=[79,159,340],ADD=[0,20,30],HR=[1,2.5,5],HADD=[0,.5,.5];
+const WHAT=[["Hand wash and dry","30 min"],["Wheels and tires","20 min"],["Spray wax","10 min"],["Seats and carpets shampooed","50 min"],["Glass, dash and doors","40 min"],["Light scratches polished out","2 hours"],["Coating that beads water","30 min"]],UPTO=[3,5,7];
+const EXTRA=[["Pet hair out of the carpet",30],["Cloudy headlights cleared",60],["Engine bay cleaned",45],["Bugs and tar taken off",25]];
+let c=0,p=1,shown=0,draw=null,from=0,to=0,T=1,raf=0,last=0,gloss=0;
+wh.innerHTML=WHAT.map(([a,b])=>`<li><span>${a}</span><small>${b}</small></li>`).join("");
+ex.innerHTML=EXTRA.map(([a,b],i)=>`<li><label><input type="checkbox" value="${i}">${a}<b>$${b}</b></label></li>`).join("");
+const sum=()=>{const more=[...ex.querySelectorAll(":checked")].reduce((s,i)=>s+EXTRA[i.value][1],0),goal=BASE[p]+ADD[c]+more,h=HR[p]+HADD[c],a=shown,t0=performance.now();
+[...car.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===c));[...pk.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===p));[...wh.children].forEach((l,i)=>l.classList.toggle("no",i>=UPTO[p]));
+nm.textContent=PK[p]+" for your "+["sedan","SUV","pickup"][c];hr.textContent="about "+(h===1?"1 hour":h+" hours")+", done at your door";bk.href="book.html?"+new URLSearchParams({...Object.fromEntries(new URLSearchParams(location.search)),car:c,pk:p});
+pic.alt=`A clean dark teal ${["sedan","SUV","pickup"][c]} in a coral studio`;shown=goal;
+if(calm||!a){pr.textContent="$"+goal;return}const f=n=>{if(shown!==goal)return;const q=Math.min(1,(n-t0)/450);pr.textContent="$"+Math.round(a+(goal-a)*(1-(1-q)**3));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+// A squeegee of water sweeps over the glass and the next car is behind it. A wider band of light runs over the paint for the polish.
+const F=`uniform float t,gl,y0,z;void main(){vec2 q=vec2((u.x*r.x-.5*r.x)/(z*r.x)+.5,(u.y*r.y-y0)/(z*r.x/1.5));vec2 k=clamp(q,vec2(.002),vec2(.998));
+float e=t*1.5-.2-(1.-u.y)*.12,d=u.x-e+(fbm(vec2(u.y*7.,t*3.))-.5)*.09;float w=exp(-d*d*260.)*step(.001,t)*step(t,.999);
+vec2 o=(vec2(fbm(u*vec2(26.,9.)+t*5.),fbm(u*vec2(22.,11.)-t*4.))-.5)*w*.16;float m=smoothstep(.012,-.012,d);
+vec3 a=texture2D(A,clamp(k+o,.002,.998)).rgb,b=texture2D(B,clamp(k+o,.002,.998)).rgb,c=mix(a,b,m);
+c+=vec3(.75,.9,.95)*w*(.16+.3*n(u*vec2(60.,24.)+t*20.));
+float lum=dot(c,vec3(.3,.6,.1)),s=q.x*1.+q.y*.5-gl*2.1+.3;c+=vec3(1.,.8,.7)*exp(-s*s*70.)*smoothstep(.42,.08,abs(c.r-c.g)+lum*.4)*.5*step(.001,gl)*step(gl,.999)*step(q.y,.72);
+gl_FragColor=vec4(c,1.);}`;
+const view=()=>{const W=show.clientWidth,H=show.clientHeight,small=W<=760,z=small?1.12:Math.max(1,H/(W/1.5));return{z,y0:small?H*.27:Math.min(0,(H-z*W/1.5)*.35)}};
+const frame=n=>{raf=0;const dt=Math.min(.05,(n-last)/1000||0);last=n;T=Math.min(1,T+dt/1.05);if(gloss)gloss=gloss>=1?0:Math.min(1,gloss+dt/1.4);draw(from,to,{t:calm?1:T,gl:calm?0:gloss,...view()});if(T<1||gloss)raf=requestAnimationFrame(frame)};
+const go=()=>{if(draw){last=performance.now();raf||=requestAnimationFrame(frame)}else pic.src=`img/${CARS[c]}.webp`};
+car.onclick=e=>{const i=[...car.children].indexOf(e.target);if(i<0||i===c)return;from=c;to=c=i;T=0;sum();go()};
+pk.onclick=e=>{const i=[...pk.children].indexOf(e.target);if(i<0)return;p=i;gloss=i===2?.001:0;sum();go()};ex.onchange=sum;sum();
+paintStage(cv,CARS.map(k=>`img/${k}.webp`),F,["t","gl","y0","z"]).then(d=>{if(!d)return cv.remove();draw=d;from=to=c;T=1;go();new ResizeObserver(go).observe(show)}).catch(()=>cv.remove());
+</script>
+<script src="../sample.js"></script>
+</body></html>

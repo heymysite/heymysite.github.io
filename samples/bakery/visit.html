@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Blue Door Bakery</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Caprasimo";src:url(../fonts/caprasimo.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Mulish";src:url(../fonts/mulish.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi-hand.woff2) format("woff2");font-weight:400;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="bakery.css">
+<style>
+body{background:#FFE9C4;color:#262B6B}
+.door{position:relative;min-height:min(66vw,92vh);overflow:clip;color:#fff;background:#262B6B}.door>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}.door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11153fd9,#11153f00 58%)}
+.door .w{position:relative;z-index:2}.door h1{font-size:clamp(2.9rem,7vw,6.6rem);line-height:.92;max-width:7ch;margin-top:3vw}.door p{font-size:1.25rem;margin-top:24px;max-width:26ch}
+.door dl{display:grid;grid-template-columns:auto auto;gap:4px 26px;justify-content:start;font-size:1.15rem;margin:24px 0 60px}.door dt{font-weight:700}
+.bagw{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,80px);padding:90px 0;align-items:end}.bagw h2{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:.96;margin-bottom:24px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pick button{border:0;background:none;padding:10px 4px;font-weight:700;border-radius:14px;line-height:1.2}.pick button:hover{background:#fff8}.pick img{display:block;width:100%;height:86px;object-fit:contain;margin-bottom:8px;transition:scale .25s}.pick button:active img{scale:.9}.pick span{display:block;font-weight:400}
+.bag{position:relative;height:min(46vw,540px)}.bag .sac{position:absolute;left:50%;bottom:0;width:min(78%,480px);height:auto;translate:-50% 0;pointer-events:none}.bag .sac.fr{clip-path:inset(9% 0 0);z-index:3}.bag .f{position:absolute;z-index:1;left:50%;bottom:0;border:0;background:none;padding:0;transform:translate(-50%,-150%);transition:transform .6s cubic-bezier(.4,0,.6,1.25)}.bag .f img{display:block;width:100%}
+.bag.hit .sac{animation:sq .3s}@keyframes sq{40%{transform:scale(1.03,.97)}}
+.tot{background:#262B6B;color:#fff;padding:26px 0}.tot .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}.tot b{font:400 3rem/1 Caprasimo;color:#FFC94D}.tot .go{background:#fff;color:#262B6B}.tot p{flex:1 1 260px;font-size:1.1rem}.tot button{border:0;background:none;text-decoration:underline;padding:12px 0}
+.tot select{font:inherit;color:#262B6B;background:#fff;border:0;border-radius:14px 14px 14px 0;padding:14px 16px;font-weight:700}
+@media(max-width:760px){.door{min-height:0}.door{display:flex;flex-direction:column-reverse}.door>img{position:static;height:92vw;object-position:66% 50%}.door::after{display:none}.door dl{margin-bottom:34px}.door h1{font-size:3.5rem}.bagw{grid-template-columns:1fr;padding:56px 0 0}.bag{height:86vw;margin-top:20px}.tot .w{gap:12px 20px}}
+</style></head><body>
+<div class="door"><img src="img/door.webp" width="1536" height="1024" alt="Our open blue door at sunrise, with baguettes on the step" fetchpriority="high"><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Blue Door Bakery</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="menu.html">Menu</a><a data-p href="cakes.html">Cakes</a><a data-p href="night.html">Our morning</a><a data-p href="visit.html" aria-current=page>Visit</a></nav></div><h1>Look for the blue door</h1><p>12 Harbor Street, <span data-city>Newport</span>. Two steps up. When we are in, the door is open.</p><dl><dt>Tue to Sat</dt><dd>6 am to 4 pm</dd><dt>Sunday</dt><dd>7 am to 1 pm</dd><dt>Monday</dt><dd>We sleep</dd></dl></div></div>
+<main class="w bagw"><div><h2>Fill a bag. We hold it for you.</h2><div class="pick" id="pick"></div></div><div class="bag" id="bag"><img class="sac" src="img/bag.webp" width="900" height="534" alt="A paper bag"><img class="sac fr" id="sac" src="img/bag.webp" width="900" height="534" alt=""></div></main>
+<div class="tot"><div class="w"><b id="pr">$0</b><p id="tx" aria-live="polite">Tap something to put it in the bag.</p><button type="button" id="cl" hidden>Empty the bag</button><label><span class="sr">Pick-up time</span><select id="hr"></select></label><a class="go" id="ask" href="tel:+14015550166">Text my order</a></div></div>
+<footer class="w foot"><span><b data-name>Blue Door Bakery</b>, <span data-city>Newport</span></span><a href="tel:+14015550166">(401) 555-0166</a></footer>
+<script src="../site.js"></script>
+<script>
+const D=[["croissant","Croissant",4,.4],["muffin","Muffin",3.75,.36],["sourdough","Sourdough",8,.52],["baguette","Baguette",4,.86],["cinnamon","Cinnamon roll",4.5,.42],["pie","Cherry pie",24,.6]],B=[],$=n=>"$"+(n%1?n.toFixed(2):n);
+pick.innerHTML=D.map(d=>`<button type="button"><img src="img/${d[0]}.webp" alt="">${d[1]}<span>${$(d[2])}</span></button>`).join("");hr.innerHTML=["7 am","8 am","9 am","10 am","noon","2 pm"].map(x=>`<option>${x}</option>`).join("");hr.value="8 am";
+const say=()=>{const n=D.map((d,i)=>[B.filter(b=>b.i===i).length,d[1].toLowerCase()]).filter(x=>x[0]).map(([a,b])=>`${a} × ${b}`).join(", "),t=B.reduce((s,b)=>s+D[b.i][2],0);pr.textContent=$(t);tx.textContent=n||"Tap something to put it in the bag.";cl.hidden=!n;ask.href="sms:+14015550166"+(n?"?body="+encodeURIComponent(`Hi! Please hold a bag for me at ${hr.value}: ${n}. ${$(t)}`):"")};
+// Bread drops in from above and stays standing behind the front of the bag.
+const lay=()=>{const w=sac.offsetWidth,h=sac.offsetHeight,vis=B.slice(-7);B.forEach(b=>{const j=vis.indexOf(b);b.e.hidden=j<0;if(j<0)return;const d=D[b.i],s=d[3]*w,tall=d[0]==="baguette",k=vis.length,x=k===1?0:(j/(k-1)-.5)*w*(tall?.5:.56);b.e.style.width=s+"px";const e=b.e.firstChild,ih=s*e.naturalHeight/(e.naturalWidth||1)||s*.7;b.y=-(h*.86)+(tall?s*.1:ih*.42)+(j%2)*h*.05;b.e.style.transform=`translate(calc(-50% + ${x}px),${b.drop?-h*2.1:b.y}px) rotate(${tall?-74+(j%3)*9:((j*37)%31)-15}deg)`;b.e.style.zIndex=tall?0:1})};
+const put=i=>{const e=document.createElement("button");e.type="button";e.className="f";e.setAttribute("aria-label","Take out "+D[i][1].toLowerCase());const m=new Image;m.src=`img/${D[i][0]}.webp`;m.alt="";e.append(m);const b={i,e,drop:!calm};e.onclick=()=>{B.splice(B.indexOf(b),1);e.remove();lay();say()};B.push(b);bag.append(e);m.decode().catch(()=>{}).then(()=>{lay();e.offsetWidth;b.drop=false;lay();setTimeout(()=>{bag.classList.add("hit");setTimeout(()=>bag.classList.remove("hit"),300)},420)});say()};
+pick.onclick=e=>{const b=e.target.closest("button");if(b)put([...pick.children].indexOf(b))};cl.onclick=()=>{B.splice(0).forEach(b=>b.e.remove());say()};hr.onchange=say;new ResizeObserver(lay).observe(bag);
+[3,0,2].forEach(put);
+</script>
+<script src="../sample.js"></script>
+</body></html>

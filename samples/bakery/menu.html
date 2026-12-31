@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Blue Door Bakery</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Caprasimo";src:url(../fonts/caprasimo.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Mulish";src:url(../fonts/mulish.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi-hand.woff2) format("woff2");font-weight:400;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="bakery.css">
+<style>
+.story{height:900vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;color:#262B6B;background:#FFD07C}
+.stage>.w{position:relative;z-index:5}
+.big{position:absolute;inset:0;display:none;place-items:center;z-index:0;font:400 clamp(5rem,21vw,22rem)/.8 Caprasimo;text-align:center;color:#fff;white-space:nowrap;will-change:transform}
+.it{position:absolute;left:50%;top:50%;width:min(48vw,56vh*var(--r));translate:-50% -60%;z-index:2;visibility:hidden;will-change:transform}
+.it img{display:block;width:100%;height:auto}.it .h{position:absolute;inset:0}.it .h img{height:100%}.it .c{position:relative}
+.it .l{clip-path:inset(-5% 50% -5% -5%)}.it .r{clip-path:inset(-5% -5% -5% 50%)}
+.knife{position:absolute;left:50%;top:-10%;width:5px;margin-left:-2px;height:120%;background:linear-gradient(#fff0,#fff,#fff0);transform-origin:50% 0;opacity:0}
+.say{position:absolute!important;left:0;right:0;bottom:34px;margin-inline:auto;height:120px;z-index:4}.say div{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:end;gap:30px;opacity:0;translate:0 14px;transition:.35s}.say .on{opacity:1;translate:0}.say p{font-size:1.2rem;max-width:36ch}.say strong{display:block;white-space:nowrap;font:400 clamp(2.2rem,4.6vw,4.2rem)/1 Caprasimo;margin-bottom:6px}.say b{font:400 clamp(2.8rem,6vw,5.4rem)/.9 Caprasimo}
+.all{background:#fff;color:#262B6B;padding:90px 0 110px}.all h1{font-size:clamp(2.3rem,5vw,4.4rem);margin-bottom:34px}
+.all table{width:100%;border-collapse:collapse;font-size:1.15rem}.all td,.all th{text-align:left;padding:15px 16px 15px 0;border-bottom:2px solid #D9DBF4;vertical-align:middle}.all th{font-weight:700}.all td:last-child{text-align:right;font-weight:700;padding-right:0}.all img{width:78px;height:56px;object-fit:contain;display:block}.all .go{margin-top:36px}
+.calm .story{display:none}.calm .all{padding-top:40px}
+@media(max-width:760px){.it{width:min(84vw,46vh*var(--r));translate:-50% -62%}.say strong{display:none}.big{display:grid;white-space:normal;font-size:min(27vw,154vw/var(--n));align-items:start;padding-top:110px}.say{height:170px;bottom:20px}.say div{flex-direction:column;align-items:start;gap:8px}.all{padding:60px 0}.all td:nth-child(3),.all thead{display:none}.all td{padding-right:12px;font-size:1.05rem}.all img{width:58px;height:44px}}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><div class="big" id="big" aria-hidden="true"></div><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Blue Door Bakery</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="menu.html" aria-current=page>Menu</a><a data-p href="cakes.html">Cakes</a><a data-p href="night.html">Our morning</a><a data-p href="visit.html">Visit</a></nav></div></div><div id="its"></div><div class="w say" id="say"></div></div></div>
+<main class="all"><div class="w"><h1>Everything on the shelf</h1><table><thead><tr><th colspan="2"></th><th>What is in it</th><th></th></tr></thead><tbody id="tb"></tbody></table><a class="go" data-p href="visit.html">Fill a bag to pick up</a></div></main>
+<footer class="w foot"><span><b data-name>Blue Door Bakery</b>, <span data-city>Newport</span></span><a href="tel:+14015550166">(401) 555-0166</a></footer>
+<script src="../site.js"></script>
+<script>
+// Every item is sliced by the page scroll: two halves slide apart and the inside is behind them.
+const D=[["croissant","Butter croissant","$4","Three days of folding. Eighty-one layers of butter.","Wheat, butter, milk, egg","#FFD07C",472/318,"Croissant"],["sourdough","Sourdough loaf","$8","Flour, water, salt, and a starter older than the shop.","Wheat, rye, salt","#FFB08F",499/348,"Sour dough"],["muffin","Blueberry muffin","$3.75","More berries than is sensible. Lemon in the crumb.","Wheat, butter, egg, milk","#B9C4FF",439/403,"Muffin"],["baguette","Baguette","$4","Crisp for four hours. Eat it on the walk home.","Wheat, salt","#FFDF9A",516/135,"Baguette"],["cinnamon","Cinnamon roll","$4.50","One long ribbon, rolled up with brown sugar.","Wheat, butter, egg, milk","#F9B6C3",462/370,"Cinnamon"],["pie","Cherry pie","$24","Sour cherries, a little almond, a whole table of forks.","Wheat, butter, almond","#FF9C8C",498/451,"Pie"]];
+tb.innerHTML=D.map(d=>`<tr><td><img src="img/${d[0]}.webp" alt="" loading="lazy"></td><th scope="row">${d[1]}</th><td>${d[4]}</td><td>${d[2]}</td></tr>`).join("");
+if(calm)document.documentElement.classList.add("calm");else{
+its.innerHTML=D.map(d=>`<div class="it" style="--r:${d[6]}"><img class="c" src="img/${d[0]}-cut.webp" alt="${d[1]}, cut open"><div class="h l"><img src="img/${d[0]}.webp" alt=""></div><div class="h r"><img src="img/${d[0]}.webp" alt=""></div><i class="knife"></i></div>`).join("");
+say.innerHTML=D.map(d=>`<div><p><strong>${d[1]}</strong>${d[3]}</p><b>${d[2]}</b></div>`).join("");
+const E=[...its.children].map(e=>({e,c:e.querySelector(".c"),l:e.querySelector(".l"),r:e.querySelector(".r"),k:e.querySelector(".knife")})),T=[...say.children],sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},hex=(h,i)=>parseInt(h.substr(1+i*2,2),16);let was=-1;
+pinned(story,stage,5.86,p=>{const i=Math.min(5,Math.floor(p)),f=p-i,out=i<5?sm((f-.84)/.16):0,W=innerWidth;
+E.forEach((o,j)=>{const x=j===i?-out:j===i+1?1-out:null;o.e.style.visibility=x===null||x===1?"hidden":"visible";if(x===null)return;const g=j===i?f:0,cut=sm((g-.16)/.1),ap=sm((g-.26)/.3),w=o.e.clientWidth;
+o.e.style.transform=`translateX(${x*W*.95}px) rotate(${x*24}deg)`;o.k.style.opacity=cut*(1-ap)*(cut<1||ap<1?1:0);o.k.style.transform=`scaleY(${cut})`;
+o.l.style.transform=`translate(${-ap*w*.62}px,${ap*w*.04}px) rotate(${-ap*15}deg)`;o.r.style.transform=`translate(${ap*w*.62}px,${ap*w*.04}px) rotate(${ap*15}deg)`;o.l.style.opacity=o.r.style.opacity=1-sm((ap-.55)/.45);o.c.style.opacity=ap>0?1:0;o.c.style.transform=`scale(${.9+ap*.12})`});
+const a=D[i][5],b=D[Math.min(5,i+1)][5];stage.style.background=`rgb(${[0,1,2].map(n=>Math.round(hex(a,n)+(hex(b,n)-hex(a,n))*out))})`;
+const now=out>.5?i+1:i;if(now!==was){was=now;big.textContent=D[now][7];big.style.setProperty("--n",Math.max(...D[now][7].split(" ").map(w=>w.length)))}big.style.transform=`translateX(${(out>.5?(1-out):-out)*W*.7}px)`;
+T.forEach((t,j)=>t.classList.toggle("on",j===i&&out<.3))})}
+</script>
+<script src="../sample.js"></script>
+</body></html>

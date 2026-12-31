@@ -1,0 +1,5 @@
+/* Shared by the Blue Door pages: colours, headings and buttons. */
+:root{--nav-bg:#262B6B;--nav-ink:#fff;--nav-on:#FFC94D;--nav-on-ink:#262B6B;--nav-r:14px}
+body{background:#262B6B;color:#fff;font-family:Mulish,sans-serif}
+h1,h2,h3,.b{font-family:Caprasimo,serif;font-weight:400}.b{font-size:1.5rem}
+.go{display:inline-block;background:#262B6B;color:#fff;font-weight:700;text-decoration:none;padding:17px 28px;border-radius:14px 14px 14px 0;border:0}

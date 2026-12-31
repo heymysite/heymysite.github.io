@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Blue Door Bakery</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Caprasimo";src:url(../fonts/caprasimo.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Mulish";src:url(../fonts/mulish.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi-hand.woff2) format("woff2");font-weight:400;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="bakery.css">
+<style>
+body{background:#F79BB0;color:#262B6B}
+.mk{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:70px}
+.view{position:sticky;top:0;height:min(100vh - 90px,820px);display:flex;align-items:end;justify-content:center;background:radial-gradient(circle at 50% 46%,#FFE0D6 0,#F79BB000 62%)}#cv{width:100%;height:100%}
+.mk h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:.95;margin:8px 0 26px}
+.mk fieldset{margin-bottom:24px}.mk legend,.mk label.t{font-weight:700;margin-bottom:10px;padding:0;display:block;font-size:1.1rem}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op button{border:2px solid #262B6B;background:none;border-radius:14px 14px 14px 0;padding:11px 18px;font-weight:700}.op button[aria-pressed=true]{background:#262B6B;color:#fff}
+.sw button{width:52px;height:52px;padding:0;border-radius:50%;background:var(--c)!important;box-shadow:inset 0 0 0 0 #fff}.sw button[aria-pressed=true]{outline:4px solid #262B6B;outline-offset:3px}.sw{gap:14px}
+#who{width:100%;background:#fff;border:2px solid #262B6B;border-radius:14px 14px 14px 0;padding:13px 18px;font-size:1.15rem}
+.ca{display:flex;align-items:center;gap:14px}.ca button{width:48px;height:48px;border:2px solid #262B6B;border-radius:50%;background:none;font-size:1.4rem;line-height:1}.ca output{font:400 1.7rem Caprasimo;width:1.6em;text-align:center}
+.sum{background:#262B6B;color:#fff;border-radius:22px 22px 22px 0;padding:24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px}.sum b{font:400 3.2rem/1 Caprasimo;color:#FFC94D}.sum .go{background:#fff;color:#262B6B}.sum p{flex:1 1 100%}
+@media(max-width:760px){.mk{grid-template-columns:1fr;gap:10px}.mk h1{order:-1;margin:0}.mk .ct{display:contents}.view{height:47vh;z-index:2;background:#F79BB0;margin-inline:-20px;box-shadow:0 14px 14px -8px #f79bb0}}
+</style></head><body>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Blue Door Bakery</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="menu.html">Menu</a><a data-p href="cakes.html" aria-current=page>Cakes</a><a data-p href="night.html">Our morning</a><a data-p href="visit.html">Visit</a></nav></div></div><main class="w mk"><div class="view"><canvas id="cv" role="img" aria-label="Your cake"></canvas></div><div class="ct"><h1>Build the cake</h1><form id="fm" onsubmit="return false">
+<fieldset><legend>How many people?</legend><div class="op" id="tier"><button type="button">12</button><button type="button">30</button><button type="button">60</button></div></fieldset>
+<fieldset><legend>Icing</legend><div class="op sw" id="col"></div></fieldset>
+<fieldset><legend>On top</legend><div class="op" id="top1"></div></fieldset>
+<fieldset><legend>Add</legend><div class="op" id="add"><button type="button">Chocolate drip</button><button type="button">Sprinkles</button></div></fieldset>
+<fieldset><legend>Candles</legend><div class="ca"><button type="button" aria-label="One candle less">−</button><output id="cn">4</output><button type="button" aria-label="One candle more">+</button></div></fieldset>
+<fieldset><label class="t" for="who">Name on the cake</label><input id="who" maxlength="12" value="Maya" autocomplete="off"></fieldset></form>
+<div class="sum" aria-live="polite"><p id="tx"></p><b id="pr"></b><a class="go" id="ask" href="tel:+14015550166">Text us this cake</a></div></div></main>
+<footer class="w foot"><span><b data-name>Blue Door Bakery</b>, <span data-city>Newport</span></span><a href="tel:+14015550166">(401) 555-0166</a></footer>
+<script src="../site.js"></script>
+<script>
+// The cake is drawn from photographed pieces: white tiers tinted with the chosen icing, then the decorations on top.
+const COL=[["Vanilla","#FFF3DC"],["Pink","#FFB3C6"],["Butter yellow","#FFD978"],["Sky","#A9CBFF"],["Mint","#B8E6C8"],["Chocolate","#7A4A32"]],TOP=[["Berries",12,"berries"],["Flowers",18,"flowers"],["Cream",6,"cream"],["Nothing",0,""]],P=[45,95,160];
+const S={t:1,c:1,o:0,drip:false,spr:false,n:4,w:"Maya"},IM={};let W,H,dp,born=performance.now(),raf=0,on=true,cake=document.createElement("canvas"),flames=[];
+col.innerHTML=COL.map(([n,c])=>`<button type="button" style="--c:${c}" aria-label="${n}"></button>`).join("");top1.innerHTML=TOP.map(t=>`<button type="button">${t[0]}</button>`).join("");
+const load=k=>new Promise(r=>{const i=new Image;i.onload=()=>{IM[k]=i;r()};i.onerror=r;i.src=`img/${k}.webp`});
+const rnd=s=>{let a=s;return()=>{a=(a*16807)%2147483647;return a/2147483647}};
+const tint=(im,w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(im,0,0,w,h);x.globalCompositeOperation="multiply";x.fillStyle=COL[S.c][1];x.fillRect(0,0,w,h);x.globalCompositeOperation="multiply";const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,"rgba(120,70,60,.35)");g.addColorStop(.22,"rgba(255,255,255,0)");g.addColorStop(.7,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(90,40,50,.5)");x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation="destination-in";x.drawImage(im,0,0,w,h);return c};
+// All sizes are in units of the biggest tier (618 wide). dy: where a tier's front lip is below its top edge.
+const build=()=>{const U=700,big=[618,433,319],th=[262,238,212],n=S.t+1,first=3-n===2?0:0;const T=[];for(let i=0;i<n;i++)T.push({im:IM["t"+(i+1)],w:big[i],h:th[i]});
+const total=T.reduce((s,t)=>s+t.h-16,0)+16,topRoom=170,plate=74;cake.width=U*2;cake.height=(total+topRoom+plate)*2;const x=cake.getContext("2d");x.scale(2,2);const cx=U/2;let y=topRoom+total;
+// stand
+const g=x.createLinearGradient(0,y,0,y+plate);g.addColorStop(0,"#fff");g.addColorStop(1,"#C9CDE6");x.fillStyle="#262b6b30";x.beginPath();x.ellipse(cx,y+plate-6,190,9,0,0,7);x.fill();x.fillStyle=g;x.beginPath();x.moveTo(cx-60,y+8);x.quadraticCurveTo(cx-34,y+44,cx-120,y+plate-8);x.quadraticCurveTo(cx,y+plate+6,cx+120,y+plate-8);x.quadraticCurveTo(cx+34,y+44,cx+60,y+8);x.fill();x.fillStyle="#DADDF2";x.beginPath();x.ellipse(cx,y+4,344,19,0,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.ellipse(cx,y-3,344,18,0,0,7);x.fill();
+const R=rnd(77);let topY,topW;T.forEach((t,i)=>{y-=t.h;if(i){x.fillStyle="#5b203055";x.filter="blur(5px)";x.beginPath();x.ellipse(cx,y+t.h-5,t.w*.51,11,0,0,7);x.fill();x.filter="none"}x.drawImage(tint(t.im,t.w*2,t.h*2),cx-t.w/2,y,t.w,t.h);
+if(S.spr){const C=["#FF5C8A","#FFC94D","#fff","#262B6B","#5CC8FF"];for(let k=0;k<t.w*.42;k++){const u=R()*2-1,v=Math.pow(R(),2.1),px=cx+Math.sin(u*1.45)*t.w*.485,edge=14*Math.sqrt(Math.max(0,1-Math.pow((px-cx)/(t.w/2),2))),py=y+t.h-7-14+edge-v*t.h*.55,a=R()*3.1;x.save();x.translate(px,py);x.scale(Math.max(.35,Math.cos(u*1.35)),1);x.rotate(a);x.lineCap="round";x.lineWidth=5;x.strokeStyle="#0003";x.beginPath();x.moveTo(-5,1.5);x.lineTo(5,1.5);x.stroke();x.strokeStyle=C[k%5];x.lineWidth=4.4;x.beginPath();x.moveTo(-5,0);x.lineTo(5,0);x.stroke();x.restore()}}
+if(S.drip&&i===n-1){const w=t.w*1.035,h=w*.36;x.fillStyle="#3A1A10";x.beginPath();x.ellipse(cx,y+12,t.w*.485,13,0,0,7);x.fill();x.drawImage(IM.drip,cx-w/2,y-8,w,h)}
+topY=y;topW=t.w;y+=16});
+// name on the biggest tier
+if(S.w){const t=T[0],ny=topRoom+total-t.h*.44,dark=S.c===5;let f=112;x.font=`${f}px "Gochi Hand"`;const m=x.measureText(S.w).width;f*=Math.min(1,430/m);x.font=`${f}px "Gochi Hand"`;x.textBaseline="middle";const ww=x.measureText(S.w).width;let px=-ww/2;for(const ch of S.w){const cw=x.measureText(ch).width,u=(px+cw/2)/(t.w/2);x.save();x.translate(cx+px+cw/2,ny+15*(1-u*u)-12);x.rotate(-u*.07);x.textAlign="center";x.lineJoin="round";x.shadowColor="#0005";x.shadowBlur=5;x.shadowOffsetY=5;x.fillStyle=x.strokeStyle=dark?"#FFF3DC":"#343A86";x.lineWidth=5;x.strokeText(ch,0,0);x.fillText(ch,0,0);x.shadowColor="transparent";x.globalAlpha=.4;x.fillStyle="#fff";x.lineWidth=1.4;x.strokeStyle="#fff";x.translate(-1.6,-2);x.strokeText(ch,0,0);x.restore();px+=cw}}
+const o=TOP[S.o][2],cy=topY+12;flames=[];const candle=()=>{const k=S.n,sp=Math.min(40,topW*.74/Math.max(1,k-1)),h=118,w=h*44/361;for(let i=0;i<k;i++){const px=cx+(i-(k-1)/2)*sp,py=cy-2+(i%2?5:-3);x.drawImage(IM.candle,px-w/2,py-h,w,h);flames.push([px*2,(py-h+1)*2,i])}};
+if(o==="flowers"){candle();const w=topW*.74,h=w*331/476;x.drawImage(IM.flowers,cx-topW*.16,cy-h*.72,w,h)}else if(o){const w=topW*(o==="cream"?.98:.95),h=w*(o==="cream"?.33:202/515),im=IM[o];const yy=cy+15-h;x.drawImage(im,0,0,im.width,im.height*.45,cx-w/2,yy,w,h*.45);candle();x.drawImage(im,0,im.height*.45,im.width,im.height*.55,cx-w/2,yy+h*.45,w,h*.55)}else candle()};
+const draw=t=>{raf=0;const x=cv.getContext("2d");x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);const k=Math.min(cv.width*.98/cake.width,cv.height*.95/cake.height),q=calm?1:Math.min(1,(t-born)/520),b=1+Math.sin(q*9)*(1-q)*.05;x.translate(cv.width/2,cv.height*.985);x.scale(k/b,k*b);x.translate(-cake.width/2,-cake.height);x.drawImage(cake,0,0);
+for(const[fx,fy,i]of flames){const s=calm?0:Math.sin(t/90+i*2.1)*.09+Math.sin(t/53+i)*.05,h=62*(1+s),w=17*(1-s*.6),l=calm?0:Math.sin(t/160+i)*4;let g=x.createRadialGradient(fx,fy-28,2,fx,fy-28,66);g.addColorStop(0,"rgba(255,215,120,.55)");g.addColorStop(1,"rgba(255,180,80,0)");x.fillStyle=g;x.fillRect(fx-70,fy-100,140,140);g=x.createLinearGradient(0,fy-h,0,fy);g.addColorStop(0,"#FFB02E");g.addColorStop(.55,"#FFE27A");g.addColorStop(.86,"#fff");g.addColorStop(1,"#7C8BFF");x.fillStyle=g;x.beginPath();x.moveTo(fx+l,fy-h);x.bezierCurveTo(fx+w,fy-h*.45,fx+w*1.1,fy,fx,fy);x.bezierCurveTo(fx-w*1.1,fy,fx-w,fy-h*.45,fx+l,fy-h);x.fill()}
+if(!calm&&on&&(flames.length||q<1))raf=requestAnimationFrame(draw)};
+const go=()=>raf||=requestAnimationFrame(draw),set=(b,i)=>[...b.children].forEach((e,j)=>e.setAttribute("aria-pressed",j===i));
+const up=()=>{set(tier,S.t);set(col,S.c);set(top1,S.o);add.children[0].setAttribute("aria-pressed",S.drip);add.children[1].setAttribute("aria-pressed",S.spr);cn.textContent=S.n;const price=P[S.t]+TOP[S.o][1]+(S.drip?8:0)+(S.spr?5:0),what=`${["One tier","Two tiers","Three tiers"][S.t]}, ${COL[S.c][0].toLowerCase()} icing${S.o<3?", "+TOP[S.o][0].toLowerCase()+" on top":""}${S.drip?", chocolate drip":""}${S.spr?", sprinkles":""}${S.n?`, ${S.n} candle${S.n>1?"s":""}`:""}${S.w?`, “${S.w}”`:""}.`;pr.textContent="$"+price;tx.textContent=what+" Ready two days after you order.";cv.setAttribute("aria-label","Your cake: "+what);ask.href="sms:{TEL}?body=".replace("{TEL}","+14015550166")+encodeURIComponent("Hi! I would like this cake: "+what+" $"+price);build();born=performance.now();go()};
+tier.onclick=e=>{const i=[...tier.children].indexOf(e.target);if(i>=0){S.t=i;up()}};col.onclick=e=>{const i=[...col.children].indexOf(e.target);if(i>=0){S.c=i;up()}};top1.onclick=e=>{const i=[...top1.children].indexOf(e.target);if(i>=0){S.o=i;up()}};
+add.onclick=e=>{const i=[...add.children].indexOf(e.target);if(i===0)S.drip=!S.drip;if(i===1)S.spr=!S.spr;if(i>=0)up()};document.querySelectorAll(".ca button").forEach((b,i)=>b.onclick=()=>{S.n=clamp(S.n+(i?1:-1),0,12);up()});who.oninput=()=>{S.w=who.value.trim();up()};
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;if(IM.t1)go()};
+Promise.all([...["t1","t2","t3","berries","flowers","cream","drip","candle"].map(load),document.fonts.load('60px "Gochi Hand"')]).then(()=>{size();up();new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>{on=e[0].isIntersecting;on&&go()}).observe(cv)});
+</script>
+<script src="../sample.js"></script>
+</body></html>

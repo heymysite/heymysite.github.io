@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Blue Door Bakery</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Caprasimo";src:url(../fonts/caprasimo.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Mulish";src:url(../fonts/mulish.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi-hand.woff2) format("woff2");font-weight:400;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="bakery.css">
+<style>
+.story{height:680vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#050A2E}
+.stage canvas,.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage>.w{position:relative;z-index:3}
+.stage::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#050a2e00,#050a2ed9);pointer-events:none}
+.ln{position:absolute!important;left:0;right:0;bottom:40px;margin-inline:auto;display:flex;align-items:end;gap:clamp(22px,4vw,56px)}
+#ck{width:clamp(110px,15vw,210px);flex:none;height:auto;filter:drop-shadow(0 10px 30px #0008)}
+.tx{position:relative;flex:1;height:170px}.tx div{position:absolute;inset:auto 0 0;opacity:0;translate:0 16px;transition:.45s}.tx .on{opacity:1;translate:0}.tx h2{font-size:clamp(2rem,5vw,4.6rem);line-height:.95}.tx p{font-size:1.2rem;margin-top:10px;max-width:42ch}
+.end{background:#fff;color:#262B6B;padding:100px 0}.end .w{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 90px;align-items:center}.end h1{font-size:clamp(2.3rem,5vw,4.6rem);line-height:.98}.end p{font-size:1.2rem;margin-bottom:26px;max-width:42ch}
+.calm .story{height:auto}.calm .stage{position:relative;height:auto}.calm .stage>img{position:static;height:auto;display:block}.calm .stage::after,.calm #ck{display:none}.calm .ln,.calm .tx,.calm .tx div{position:static!important;height:auto;opacity:1;translate:0;display:block;margin-bottom:22px}.calm .ln{padding-top:30px}
+@media(max-width:760px){.ln{flex-direction:column;align-items:start;gap:18px;bottom:22px}.tx{width:100%;flex:none;height:150px}.end .w{grid-template-columns:1fr}.end{padding:64px 0}}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><img src="img/morning.webp" width="1536" height="1024" alt="Our bakery at six in the morning, shelves full of bread"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Blue Door Bakery</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="menu.html">Menu</a><a data-p href="cakes.html">Cakes</a><a data-p href="night.html" aria-current=page>Our morning</a><a data-p href="visit.html">Visit</a></nav></div></div>
+<div class="w ln"><svg id="ck" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#FFF8E8"/><circle r="96" fill="none" stroke="#FFC94D" stroke-width="8"/><g id="tk" stroke="#262B6B" stroke-width="6" stroke-linecap="round"></g><path id="hh" d="M0 10V-46" stroke="#262B6B" stroke-width="11" stroke-linecap="round"/><path id="mh" d="M0 14V-72" stroke="#262B6B" stroke-width="7" stroke-linecap="round"/><circle r="8" fill="#FF7A59"/></svg>
+<div class="tx" id="tx"><div><h2>Four in the morning</h2><p>One lamp. The dough has been resting since yesterday.</p></div><div><h2>Flour first</h2><p>Every loaf is shaped by hand. No two come out the same.</p></div><div><h2>Into the oven</h2><p>Stone floor, 480 degrees, forty minutes. Nobody talks.</p></div><div><h2>Shelves are full</h2><p>The first tray cools while the sun comes up.</p></div><div><h2>Door’s open</h2><p>Six o’clock. The blue one, on the corner.</p></div></div></div></div></div>
+<main class="end"><div class="w"><h1>By four in the afternoon it is gone</h1><div><p>We bake once a day and stop when the shelf is empty. What is left at closing goes to the shelter on Broad Street.</p><a class="go" data-p href="visit.html">Keep one for me</a></div></div></main>
+<footer class="w foot"><span><b data-name>Blue Door Bakery</b>, <span data-city>Newport</span></span><a href="tel:+14015550166">(401) 555-0166</a></footer>
+<script src="../site.js"></script>
+<script>
+const F=`uniform float m,k,t,fx;vec2 z(vec2 q,vec2 c,float s){return clamp((q-c)/s+c,vec2(.002),vec2(.998));}
+void main(){float a=r.x/r.y;vec2 q=u-.5;if(a>1.5)q.y*=1.5/a;else q.x*=a/1.5;q+=vec2(fx,.5);q=clamp(q,vec2(.002),vec2(.998));vec3 o;float N=fbm(q*6.),e=m*m*(3.-2.*m);float fl=.94+.06*n(vec2(t*3.,1.));
+if(k<.5){vec3 A1=texture2D(A,z(q,vec2(.44,.68),1.+e*1.7)).rgb,B1=texture2D(B,z(q,vec2(.49,.5),1.6-e*.6)).rgb;float c=smoothstep(.45,.75,m);o=mix(A1*mix(1.,fl,1.-m),B1,c);float d=length((q-.5)*vec2(1.5,1.));o+=vec3(1.,.97,.9)*smoothstep(.55,.9,fbm(q*9.+vec2(t*.5,-t*.3)))*exp(-pow((m-.6)/.16,2.))*(1.2-d)*.9;}
+else if(k<1.5){float d=N*.7+q.y*-.35+.35-(m*1.5-.25);float s=smoothstep(.06,-.06,d);vec3 A1=texture2D(A,q).rgb,B1=texture2D(B,q).rgb;o=mix(A1,B1,s);o+=vec3(1.,.42,.08)*exp(-d*d*420.)*1.3*sin(3.1416*m);o*=mix(1.,.93+.09*n(vec2(t*4.,3.)),s);}
+else if(k<2.5){float d=length((q-vec2(.17,.28))*vec2(1.5,1.))+(N-.5)*.3-(m*2.3-.35);float s=smoothstep(.22,-.22,d);o=mix(texture2D(A,q).rgb,texture2D(B,q).rgb,s)+vec3(1.,.6,.3)*exp(-d*d*14.)*.4*sin(3.1416*m);}
+else{vec3 A1=texture2D(A,z(q,vec2(.17,.3),1.+e*2.4)).rgb,B1=texture2D(B,z(q,vec2(.66,.5),1.25-e*.25)).rgb;float c=smoothstep(.35,.7,m);o=mix(A1,B1,c)+vec3(1.,.75,.45)*exp(-pow((m-.52)/.17,2.))*.45;}
+gl_FragColor=vec4(o,1.);}`;
+tk.innerHTML=Array.from({length:12},(_,i)=>`<path d="M0-82V-${i%3?76:70}" transform="rotate(${i*30})"/>`).join("");
+const IMG=["four","dough","oven","morning","door"],MIN=[240,275,310,345,360],T=[...tx.children],FX=[.5,.45,.72,.55,.66];
+const plain=()=>{document.documentElement.classList.add("calm");cv.remove()};
+if(calm)plain();else paintStage(cv,IMG.map(k=>`img/${k}.webp`),F,["m","k","t","fx"]).then(d=>{if(!d)throw 0;pinned(story,stage,4.5,(p,t)=>{const i=Math.min(3,Math.floor(p)),f=p>=4?1:clamp((p-i-.3)/.65,0,1),n=i+(f>.5?1:0),half=Math.min(.5,stage.clientWidth/stage.clientHeight/3);
+d(i,i+1,{m:f,k:i,t,fx:clamp(FX[i]+(FX[i+1]-FX[i])*f,half,1-half)});const w=MIN[i]+(MIN[i+1]-MIN[i])*f;mh.setAttribute("transform",`rotate(${w*6})`);hh.setAttribute("transform",`rotate(${w/2})`);T.forEach((e,j)=>e.classList.toggle("on",j===n))})}).catch(plain);
+</script>
+<script src="../sample.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+/* Header, footer and page layout of this site only. */
+.mast{min-height:136px;align-items:flex-start;padding-top:22px}.mast .b{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+@media(min-width:901px){.links{flex-direction:column-reverse;align-items:center;font:400 1.02rem/1 Marcellus,serif;color:#fff}.links a{display:grid;place-items:center;border-radius:50%;margin-top:-3px;height:42px;width:206px;background:radial-gradient(ellipse at 40% 15%,#8f9c84,#5F6E54 70%);box-shadow:0 5px 9px -3px #0007}.links a:nth-child(2){width:164px;height:38px;translate:7px 0;background:radial-gradient(ellipse at 40% 15%,#a89f8f,#756b5b 70%)}.links a:nth-child(3){width:122px;height:34px;translate:-5px 0;background:radial-gradient(ellipse at 40% 15%,#6d6f69,#3f423d 70%)}.links a:hover,.links a[aria-current]{text-decoration:underline;text-underline-offset:4px}}
+.say>div{text-align:center;margin-inline:auto;left:0!important;right:0!important;max-width:none!important;width:100%!important}.say p{margin-inline:auto!important}
+.w.end{display:block!important;text-align:center}.w.end h2{margin:0 auto 26px;max-width:none}
+.base{position:relative;background:#33382F;color:#EAE2D3;text-align:center;padding:150px 20px;overflow:clip;background-image:repeating-radial-gradient(circle at 50% 50%,#0000 0 58px,#eae2d333 59px 60px)}.base>div{position:relative}.base b{display:block;font:400 clamp(2rem,4vw,3.2rem)/1.1 Marcellus,serif;margin-bottom:10px}.base .tel{display:inline-block;margin-top:14px;font:400 1.4rem Marcellus,serif}
+@media(max-width:900px){.mast{min-height:92px}.menu{border-radius:50%;width:96px;height:54px;padding:0}.m-over .links{background:#5F6E54;color:#fff;align-items:center;gap:26px;font:400 2.2rem/1.1 Marcellus,serif}}
+

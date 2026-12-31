@@ -1,0 +1,8 @@
+/* Header, footer and page layout of this site only. */
+.mast{flex-direction:column;justify-content:flex-start;gap:0;min-height:132px;padding-top:20px}.mast .b{font-size:clamp(1.7rem,3.7vw,3.2rem);text-align:center;padding-bottom:12px}.links{align-self:stretch;justify-content:space-between;border-block:1px solid #D2A654;font:400 1.25rem "Libre Caslon Display",serif}.links a{flex:1;text-align:center;padding:9px 0}.links a:first-child{text-align:left}.links a:last-child{text-align:right}.links a:hover,.links a[aria-current]{color:#D2A654}
+.fi{align-items:center!important}.fi .w{display:grid!important;justify-items:start;gap:26px}.stage>.hd{padding-top:44px}
+@media(min-width:901px){.stage .say>div{text-align:center;left:0!important;right:0!important;margin-inline:auto;max-width:none!important;width:100%!important}.stage .say p{margin-inline:auto!important}}
+main.w.end{display:grid!important;justify-items:center!important;text-align:center}main.w.end h2{max-width:none!important}
+.base{width:min(1240px,90%);margin:auto;padding:26px 0 60px;border-top:3px double #D2A654;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;font-size:1.02rem;line-height:1.7}.base b{font:400 1.7rem/1.1 "Libre Caslon Display",serif}.base>:nth-child(2){text-align:center}.base>:nth-child(3){text-align:right}
+@media(max-width:900px){.mast{min-height:118px}.links{font-size:1.08rem}.links a{min-height:0;padding:11px 0}.base{grid-template-columns:1fr}.base>*{text-align:left!important}}
+

@@ -1,0 +1,9 @@
+/* Header, footer and page layout of this site only. */
+.mast{flex-direction:row-reverse;min-height:96px}.mast .b{font-size:clamp(1.5rem,2.4vw,2.2rem);text-align:right}
+.links{gap:0;font:400 1.15rem "Young Serif",serif}.links a{padding:8px 0}.links a+a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 18px;vertical-align:middle;opacity:.55}.links a:hover,.links a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.menu{border-radius:0 0 18px 18px;align-self:flex-start;padding:22px 18px 14px}
+.base{background:#6E0D19;padding:80px 20px}.base>div{width:min(370px,100%);margin:auto;background:#FFF6F0;color:#3A070E;padding:44px 30px;font-size:1.05rem;--z:12px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/24px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/24px 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/24px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/24px 51% repeat-x}
+.base b{display:block;font:400 1.6rem/1.1 "Young Serif",serif;text-align:center;margin-bottom:6px}.base p{text-align:center;padding-bottom:18px;border-bottom:2px dashed #3a070e66;margin-bottom:14px}.base li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}.base li:last-child{border-top:2px dashed #3a070e66;margin-top:14px;padding-top:16px;font-weight:700;font-size:1.25rem}
+.end{justify-content:center}.dk{direction:rtl}.dk>*{direction:ltr}
+@media(max-width:900px){.links{background:#6E0D19;color:#fff;border-radius:28px 28px 0 0;padding:26px 28px 34px;font-size:1.9rem}.links a+a::before{display:none}.links a{padding:12px 0}.dk{direction:ltr}}
+

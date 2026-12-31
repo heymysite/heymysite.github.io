@@ -1,0 +1,8 @@
+/* Header, footer and page layout of this site only. */
+.mast{flex-direction:column;justify-content:center;gap:0;min-height:112px;background:#FDEED3;color:#16294B;padding-top:14px;padding-bottom:6px;border-bottom:4px solid #16294B}.mast::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(115deg,#C83C2C 0 22px,#FDEED3 22px 44px,#16294B 44px 66px,#FDEED3 66px 88px)}
+.mast .b,.stage .mast>.b{font-size:clamp(1.3rem,2.7vw,2.2rem);text-align:center;background:none;padding:6px 0 0;color:#16294B}.links{gap:0;font:400 1.02rem "Alfa Slab One",serif}.links a{padding:5px 26px}.links a+a{border-left:4px solid #16294B}.links a:hover,.links a[aria-current]{color:#C83C2C}
+.base{display:grid;grid-template-columns:1.3fr 1fr 1fr;color:#fff;font-size:1.15rem}.base>div{padding:54px clamp(20px,4vw,56px)}.base>div:nth-child(1){background:#16294B}.base>div:nth-child(2){background:#C83C2C}.base>div:nth-child(3){background:#F3B63F;color:#16294B}.base b{display:block;font:400 clamp(1.7rem,3vw,2.8rem)/1 "Alfa Slab One",serif;margin-bottom:14px}.base .tel{font:400 1.5rem "Alfa Slab One",serif}
+.end .w{display:grid!important;grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:26px}.end p{max-width:none}
+.in .w{display:block!important}.in .w>div{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px 40px;padding:34px 0;border-top:6px solid #16294B}.in h3{font-size:clamp(2rem,5vw,4.4rem);grid-row:span 3}
+@media(max-width:900px){.mast{min-height:104px}.links{font-size:.9rem}.links a{padding:10px 12px;min-height:0}.links a+a{border-left-width:3px}.base{grid-template-columns:1fr}.base>div{padding:34px 24px}.pn h1,.pn h2{font-size:16vw!important}.in .w>div{grid-template-columns:1fr}}
+

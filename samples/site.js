@@ -4,7 +4,14 @@
   document.querySelectorAll("a[data-p]").forEach(a => a.href = a.getAttribute("href") + keep);
   const m = document.querySelector(".menu"), l = document.querySelector(".links");
   if (!m) return;
-  const open = o => { l.classList.toggle("open", o); m.setAttribute("aria-expanded", o); };
+  // The header sits inside the first scene, so an open menu lifts that scene above the rest of the page.
+  const up = [];
+  for (let e = m.parentElement; e && e !== document.body; e = e.parentElement) up.push(e);
+  const word = m.textContent;
+  const open = o => {
+    l.classList.toggle("open", o); m.setAttribute("aria-expanded", o); m.textContent = o ? "Close" : word;
+    up.forEach(e => e.style.zIndex = o && getComputedStyle(e).position !== "static" ? 99 : "");
+  };
   m.onclick = e => { e.stopPropagation(); open(!l.classList.contains("open")); };
   document.addEventListener("click", e => { if (!e.target.closest(".links")) open(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && l.classList.contains("open")) { open(false); m.focus(); } });

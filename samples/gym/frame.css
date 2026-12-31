@@ -1,0 +1,7 @@
+/* Header, footer and page layout of this site only. */
+@media(min-width:901px){body{padding-right:96px}.mast{min-height:92px}.mast .b{font-size:clamp(1.8rem,3vw,2.8rem)}.links{position:fixed;right:0;top:0;bottom:0;width:96px;flex-direction:column;gap:0;background:#1b1b1d;color:#F3F1EC;font:400 1.75rem/1 Anton,sans-serif;text-transform:uppercase}.links a{flex:1;display:grid;place-items:center;writing-mode:vertical-rl;border-bottom:3px solid #0B0B0C}.links a:hover{background:#F3F1EC;color:#0B0B0C}.links a[aria-current]{background:#FF5A14;color:#0B0B0C}}
+section.end .w{display:grid!important;gap:30px}section.end h2{font-size:clamp(4.4rem,15vw,15rem)!important}section.end .go{justify-self:stretch;text-align:center;font:400 clamp(1.6rem,4vw,3.4rem) Anton,sans-serif;padding:24px}
+main.w.end{flex-direction:row-reverse}
+.base{background:#0B0B0C;color:#F3F1EC;padding:60px 5vw;font:400 clamp(2rem,6.4vw,6.4rem)/1 Anton,sans-serif;text-transform:uppercase}.base>div{border-top:3px solid #F3F1EC;padding:.16em 0 .2em}.base>div:last-child{color:#FF5A14}.base a{text-decoration:none}.base b{font-weight:400}
+@media(max-width:900px){.menu{background:#FF5A14;color:#0B0B0C}.m-over .links{background:#FF5A14;color:#0B0B0C;padding:30px 24px;gap:14px;font:400 4.2rem/1 Anton,sans-serif;text-transform:uppercase}main.w.end{flex-direction:row}}
+html{overflow-x:clip}

@@ -1,0 +1,8 @@
+/* Header, footer and page layout of this site only. */
+@media(min-width:901px){.mast{min-height:100px;display:grid;grid-template-columns:1.5fr 4fr;gap:30px;align-items:start;padding-top:24px}.links{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:n;font:400 .84rem/1.2 "Krona One",sans-serif}.links a{border-top:3px solid currentColor;padding:10px 0;counter-increment:n;transition:padding .25s}.links a::before{content:"0" counter(n);display:block;font:600 .95rem Manrope,sans-serif;margin-bottom:3px}.links a:hover{padding-top:16px}.links a[aria-current]{border-color:#FF5A4E;border-top-width:9px}}
+.mast .b,.nav .b{font-size:clamp(1rem,1.5vw,1.35rem)!important}
+.fm,.jobs{direction:rtl}.fm>*,.jobs>*{direction:ltr}
+@media(min-width:901px){.end .w{text-align:right}.end h2{margin-left:auto}}
+.base{background:#C56056;padding:80px 20px;border:0}.base>div{width:min(640px,100%);margin:auto;background:linear-gradient(#fff,#e4eceb);color:#0B2A30;border-radius:26px;padding:20px 26px 24px;text-align:center;border:5px solid #0B2A30;box-shadow:0 24px 40px -18px #000a;position:relative}.base>div::before,.base>div::after{content:"";position:absolute;top:18px;width:16px;height:16px;border-radius:50%;background:radial-gradient(#fff,#7c8c8c)}.base>div::before{left:22px}.base>div::after{right:22px}.base b{font:400 1.05rem "Krona One",sans-serif}.base .tel{display:block;font:400 clamp(1.6rem,5.8vw,3.3rem)/1.1 "Krona One",sans-serif;text-decoration:none;margin:14px 0 10px;white-space:nowrap}
+@media(max-width:900px){.menu{border-radius:99px}.m-over .links{background:#0A2126;color:#E6F5F4;padding:30px 24px;gap:26px;font:400 1.7rem/1.1 "Krona One",sans-serif}.fm,.jobs{direction:ltr}}
+

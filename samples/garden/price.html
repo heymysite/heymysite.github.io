@@ -5,7 +5,7 @@
 <title>Fernhill Gardens</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Gloock";src:url(../fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="garden.css">
 <style>
 .pr2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:clamp(24px,4vw,64px);padding:10px 0 80px;align-items:start}
 .pr2 h1{font-size:clamp(2.6rem,5vw,4.8rem);line-height:.97;margin-bottom:22px}
@@ -17,14 +17,15 @@
 .sz{padding:6px 0 10px}.sz b{float:right}#sq{accent-color:#2F6B33}
 #sum{background:#23402B;color:#EAF4DC;border-radius:18px;padding:26px 28px;margin-top:14px}#sum p{font-size:1.1rem}#sum .n{display:flex;flex-wrap:wrap;gap:6px 34px;margin-bottom:10px}#sum .n b{font:400 clamp(2.2rem,3.6vw,3.1rem)/1.05 Gloock;display:block}#sum .go{background:#EAF4DC;color:#1D3323;margin-top:18px}
 @media(max-width:900px){.pr2{grid-template-columns:1fr;gap:12px;padding-bottom:56px}.left,.right{display:contents}.plan{position:sticky;top:0;z-index:4;background:#FBFAF4;min-height:0;height:calc(min(70vw,300px) + 44px);margin:0 -20px;grid-template-rows:1fr 40px}.lot{width:calc(var(--s)*min(86vw,370px));min-width:0}#mini{display:block;font-weight:600;font-size:1.1rem}.pr2 h1{order:-1;margin:0}#sum{order:3}}
-</style></head><body>
-<div class="w nav"><a class="b" data-p href="./" data-name>Fernhill Gardens</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html">Gardens</a><a data-p href="price.html" aria-current="page">Get a price</a></nav></div>
+</style><link rel="stylesheet" href="frame.css">
+</head><body>
+<div class="w"><header class="mast m-over m-all"><a class="b" data-p href="./" data-name>Fernhill Gardens</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html">Gardens</a><a data-p href="price.html" aria-current=page>Get a price</a></nav><a class="price" data-p href="price.html">Get a price</a></header></div>
 <main class="w pr2"><div class="left"><div class="plan"><div class="lot" id="lot"><svg viewBox="0 0 500 400" aria-hidden="true"><defs><filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .85  0 0 0 -.75 .5"/><feComposite in2="d" operator="in" result="p"/><feMerge><feMergeNode in="d"/><feMergeNode in="p"/></feMerge></filter></defs><g filter="url(#wc)"><rect x="6" y="6" width="488" height="388" rx="10" fill="#5F8F3A"/><g id="rows"></g></g></svg></div><p id="mini" aria-hidden="true"></p></div><div id="sum" aria-live="polite"><div class="n"><p id="wk"></p><p id="on"></p></div><p id="tx"></p><a class="go" href="tel:+19165550118">Ask for a visit</a></div></div>
 <div class="right"><h1>Draw your yard, see the price</h1><form id="fm"><div class="f sz" style="display:block"><label for="sq">Yard size</label> <b id="so"></b><input type="range" id="sq" min="1000" max="10000" step="500" value="4000"></div>
 <label class="f"><span>Weekly mowing<small>edges and leaves too</small></span><input type="checkbox" id="mow" checked></label>
 <div class="f" data-c="tree"><span>Trees to prune<small>from $180 each</small></span></div><div class="f" data-c="bed"><span>New flower beds<small>from $300 each</small></span></div><div class="f" data-c="veg"><span>Vegetable beds<small>from $240 each</small></span></div>
 <label class="f"><span>Hedge trim<small>from $95</small></span><input type="checkbox" id="hedge" checked></label><label class="f"><span>Stone patio<small>from $1,900</small></span><input type="checkbox" id="patio"></label></form></div></main>
-<footer class="w foot"><span><b data-name>Fernhill Gardens</b>, <span data-city>Sacramento</span></span><a href="tel:+19165550118">(916) 555-0118</a></footer>
+<footer class="base"><div><div class="l"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html">Gardens</a><a data-p href="price.html">Get a price</a></div><div class="r"><b data-name>Fernhill Gardens</b><span data-city>Sacramento</span><br><a class="tel" href="tel:+19165550118">(916) 555-0118</a></div></div></footer>
 <script src="../site.js"></script>
 <script>
 const C={tree:1,bed:1,veg:0},PR={tree:180,bed:300,veg:240},$=n=>"$"+n.toLocaleString("en-US"),NS="http://www.w3.org/2000/svg";

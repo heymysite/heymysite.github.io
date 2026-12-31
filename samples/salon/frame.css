@@ -1,0 +1,8 @@
+/* Header, footer and page layout of this site only. */
+@media(min-width:901px){body{padding-left:104px}.mast{min-height:40px}.mast::before{content:"";position:fixed;left:0;top:0;bottom:0;width:104px;background:#3B1638}
+.mast .b{position:fixed;left:0;bottom:34px;width:104px;height:46vh;writing-mode:vertical-rl;rotate:180deg;display:flex;align-items:center;font-size:clamp(1.5rem,3.6vh,2.1rem);color:#F4ECF5;text-shadow:none!important}
+.links{position:fixed;left:0;top:34px;width:104px;flex-direction:column;align-items:center;gap:26px;color:#E3D3E7;font-size:1.08rem}.links a{writing-mode:vertical-rl;rotate:180deg;padding:4px 10px}.links a:hover,.links a[aria-current]{color:#fff;border-right:3px solid #D9973A}}
+.top h1{left:0;right:0;bottom:auto;top:50%;translate:0 -50%;text-align:center}.st div{left:auto;right:max(4vw,30px);text-align:right}.st img{scale:-1 1}
+.base{background:#F4ECF5;padding:80px 20px 0;display:grid;justify-items:center}.base>div{width:min(460px,100%);background:#3B1638;color:#F4ECF5;border-radius:999px 999px 0 0;padding:130px 50px 60px;text-align:center}.base b{display:block;font:400 2.3rem/1.05 "Yeseva One",serif;margin-bottom:20px}.base p{margin-bottom:22px}.base .tel{font:400 1.6rem "Yeseva One",serif}
+@media(max-width:900px){.menu{background:#3B1638;color:#fff}.m-over .links{background:#3B1638;color:#F4ECF5;padding:40px 28px;gap:22px;font:400 2.7rem/1 "Yeseva One",serif}.st div{text-align:left}.st img{scale:1 1}.base>div{padding:110px 34px 50px}}
+@media(min-width:821px){.calm .stage>img{object-position:88% 100%}}

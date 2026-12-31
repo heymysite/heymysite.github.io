@@ -5,7 +5,7 @@
 <title>Fernhill Gardens</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <style>@font-face{font-family:"Gloock";src:url(../fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
-<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="garden.css">
 <style>
 .in{padding:26px 0 46px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px 60px;align-items:end}.in h1{font-size:clamp(2.9rem,7vw,6.6rem);line-height:.95}.in p{font-size:1.2rem;max-width:34ch}
 .story{height:760vh}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:#d9cfae}.stage>img,.stage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -15,12 +15,13 @@
 .st{display:none}.after{padding:100px 0;text-align:center}.after h2{font-size:clamp(2.2rem,5vw,4.2rem)}.after .go{margin-top:26px}
 @media(prefers-reduced-motion:reduce){.story{height:auto}}
 @media(max-width:900px){.in{grid-template-columns:1fr;padding:14px 0 30px}.c{left:12px;width:calc(100% - 24px);bottom:76px;padding:20px 22px}.c h2{font-size:2rem}.c p{font-size:1.08rem}#gb{left:50%;transform:translateX(-50%);bottom:14px;white-space:nowrap}#gb button{padding:10px 17px}.after{padding:70px 0}}
-</style></head><body>
-<div class="w nav"><a class="b" data-p href="./" data-name>Fernhill Gardens</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html" aria-current="page">Gardens</a><a data-p href="price.html" class="ask">Get a price</a></nav></div>
+</style><link rel="stylesheet" href="frame.css">
+</head><body>
+<div class="w"><header class="mast m-over m-all"><a class="b" data-p href="./" data-name>Fernhill Gardens</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html" aria-current=page>Gardens</a><a data-p href="price.html">Get a price</a></nav><a class="price" data-p href="price.html">Get a price</a></header></div>
 <main><section class="w in"><h1>It was dirt. Keep scrolling.</h1><p>Three yards we changed in <span data-city>Sacramento</span>, painted before and after.</p></section>
 <div class="story" id="story"><div class="stage" id="stage"><img id="pic" src="img/front-before.webp" width="1320" height="880" alt="Watercolor of the yard described on the card"><canvas id="gl" aria-hidden="true"></canvas><div class="c"><h2>Front yard</h2><p>Cracked brick, dry soil and nothing that wanted to live there.</p></div><div class="c"><h2>Front yard</h2><p>White roses, lavender and one small maple. The old bricks were cleaned and laid again.</p><b>Three days of work</b></div><div class="c"><h2>Back yard</h2><p>A muddy circle where a pool used to be.</p></div><div class="c"><h2>Back yard</h2><p>A stone patio in the same circle, climbing roses on the fence, and lights for the evening.</p><b>Eight days of work</b></div><div class="c"><h2>Side yard</h2><p>The place where the bucket lived.</p></div><div class="c"><h2>Side yard</h2><p>Stepping stones in thyme, ferns for the shade, and a white clematis to walk under.</p><b>Two days of work</b></div><div id="gb" role="group" aria-label="Yards"><button type="button" aria-pressed="false">Front yard</button><button type="button" aria-pressed="false">Back yard</button><button type="button" aria-pressed="false">Side yard</button></div></div></div>
 <section class="w after"><h2>Send us a photo of yours</h2><a class="go" data-p href="price.html">Get a price</a></section></main>
-<footer class="w foot"><span><b data-name>Fernhill Gardens</b>, <span data-city>Sacramento</span></span><a href="tel:+19165550118">(916) 555-0118</a></footer>
+<footer class="base"><div><div class="l"><a data-p href="services.html">Services</a><a data-p href="year.html">Your year</a><a data-p href="gardens.html">Gardens</a><a data-p href="price.html">Get a price</a></div><div class="r"><b data-name>Fernhill Gardens</b><span data-city>Sacramento</span><br><a class="tel" href="tel:+19165550118">(916) 555-0118</a></div></div></footer>
 <script src="../site.js"></script>
 <script>
 const FILES=["front","back","side"].flatMap(k=>[`img/${k}-before.webp`,`img/${k}-after.webp`]),cs=[...document.querySelectorAll(".c")],bt=[...gb.children];let cur=-1,live=false;

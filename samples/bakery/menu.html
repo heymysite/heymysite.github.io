@@ -19,10 +19,11 @@
 .all table{width:100%;border-collapse:collapse;font-size:1.15rem}.all td,.all th{text-align:left;padding:15px 16px 15px 0;border-bottom:2px solid #D9DBF4;vertical-align:middle}.all th{font-weight:700}.all td:last-child{text-align:right;font-weight:700;padding-right:0}.all img{width:78px;height:56px;object-fit:contain;display:block}.all .go{margin-top:36px}
 .calm .story{display:none}.calm .all{padding-top:40px}
 @media(max-width:760px){.it{width:min(84vw,46vh*var(--r));translate:-50% -62%}.say strong{display:none}.big{display:grid;white-space:normal;font-size:min(27vw,154vw/var(--n));align-items:start;padding-top:110px}.say{height:170px;bottom:20px}.say div{flex-direction:column;align-items:start;gap:8px}.all{padding:60px 0}.all td:nth-child(3),.all thead{display:none}.all td{padding-right:12px;font-size:1.05rem}.all img{width:58px;height:44px}}
-</style></head><body>
-<div class="story" id="story"><div class="stage" id="stage"><div class="big" id="big" aria-hidden="true"></div><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Blue Door Bakery</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="menu.html" aria-current=page>Menu</a><a data-p href="cakes.html">Cakes</a><a data-p href="night.html">Our morning</a><a data-p href="visit.html">Visit</a></nav></div></div><div id="its"></div><div class="w say" id="say"></div></div></div>
+</style><link rel="stylesheet" href="frame.css">
+</head><body>
+<div class="story" id="story"><div class="stage" id="stage"><div class="big" id="big" aria-hidden="true"></div><div class="w"><header class="mast m-row"><a class="b" data-p href="./" data-name>Blue Door Bakery</a><nav class="links" aria-label="Main"><a data-p href="menu.html" aria-current=page>Menu</a><a data-p href="cakes.html">Cakes</a><a data-p href="night.html">Our morning</a><a data-p href="visit.html">Visit</a></nav></header></div><div id="its"></div><div class="w say" id="say"></div></div></div>
 <main class="all"><div class="w"><h1>Everything on the shelf</h1><table><thead><tr><th colspan="2"></th><th>What is in it</th><th></th></tr></thead><tbody id="tb"></tbody></table><a class="go" data-p href="visit.html">Fill a bag to pick up</a></div></main>
-<footer class="w foot"><span><b data-name>Blue Door Bakery</b>, <span data-city>Newport</span></span><a href="tel:+14015550166">(401) 555-0166</a></footer>
+<footer class="base"><b data-name>Blue Door Bakery</b><p>12 Harbor Street, <span data-city>Newport</span><br>Tuesday to Saturday from 6 am, Sunday from 7<br><a class="tel" href="tel:+14015550166">(401) 555-0166</a></p></footer>
 <script src="../site.js"></script>
 <script>
 // Every item is sliced by the page scroll: two halves slide apart and the inside is behind them.

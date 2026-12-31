@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Still Hour Spa</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Karla";src:url(../fonts/karla.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Marcellus";src:url(../fonts/marcellus.woff2) format("woff2");font-weight:400;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="spa.css">
+<style>
+.story{height:760vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;color:#fff;background:#33382F}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage>.w{position:relative;z-index:4}.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#1b211b40,#0000 25%,#0000 45%,#1b211bc9);z-index:1}
+.st{position:absolute!important;left:0;right:0;margin-inline:auto;bottom:clamp(28px,8vh,80px);z-index:3}.st>div{position:absolute;left:0;bottom:0;width:min(62%,680px);opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.st .on{opacity:1;visibility:visible}.st h1,.st h2{font-size:clamp(2.8rem,6.6vw,6.4rem);line-height:1}.st p{font-size:1.2rem;margin-top:14px;max-width:38ch}.st .go{margin-top:20px}
+.ck{position:absolute;z-index:3;right:max(5vw,calc(50vw - 620px));bottom:clamp(28px,8vh,80px);width:clamp(110px,14vw,190px)}.ck svg{display:block;width:100%;height:auto;overflow:visible}
+.calm .story{height:auto}.calm .stage{position:static;height:auto}.calm .ck,.calm canvas{display:none}.calm .st,.calm .st>div{position:static!important;opacity:1;visibility:visible;width:auto;margin-bottom:0}.calm .st{width:auto;margin:0}.calm .st>div{min-height:80vh;display:flex;flex-direction:column;justify-content:end;align-items:start;padding:40px 5vw;background:linear-gradient(#0000 40%,#1b211bd0),var(--im) 50%/cover}
+@media(max-width:820px){.st>div{width:100%}.ck{bottom:auto;top:92px;width:92px}}
+</style></head><body>
+<div class="story" id="story"><div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas><div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Still Hour Spa</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="afternoon.html" aria-current=page>The long afternoon</a><a data-p href="treatments.html">Treatments</a><a data-p href="gift.html">Gift cards</a></nav></div></div><div class="w st" id="st"><div class="on" style="--im:url(img/sauna.webp)"><h1>Start warm</h1><p>Twenty minutes of cedar and hot stones. The ladle is yours.</p></div><div style="--im:url(img/pool.webp)"><h2>Then float</h2><p>The pool sits at 98 degrees. The bamboo does the talking.</p></div><div style="--im:url(img/room.webp)"><h2>Ninety slow minutes</h2><p>A full massage and a facial on the heated table. Most people fall asleep.</p></div><div style="--im:url(img/tea.webp)"><h2>Tea, no hurry</h2><p>By the window for as long as you like. $245 for the whole afternoon.</p><a class="go" href="tel:+16195550157">Reserve an afternoon</a></div></div>
+<div class="ck" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff"><circle cx="50" cy="50" r="48" stroke-opacity=".5"/><path id="ar" stroke-width="3" d="M50 2a48 48 0 0 1 0 96 48 48 0 0 1 0-96" pathLength="1" stroke-dasharray="0 1"/><path id="hh" d="M50 50V26" stroke-width="3" stroke-linecap="round"/><path id="mh" d="M50 50V12" stroke-width="1.6" stroke-linecap="round"/></svg></div></div></div>
+<footer class="w foot"><span><b data-name>Still Hour Spa</b>, <span data-city>San Diego</span></span><a href="tel:+16195550157">(619) 555-0157</a></footer>
+<script src="../site.js"></script>
+<script>
+// Four rooms, one clock. The rooms change the way steam does: it rolls in from below, hides everything and lifts.
+const F=`uniform float t,e,z0;vec3 im(sampler2D s,vec2 q){return texture2D(s,q).rgb;}void main(){float a=r.x/r.y;vec2 q=u-.5;if(a>1.5)q.y*=1.5/a;else q.x*=a/1.5;vec2 A0=q/(1.04+z0*.08)+.5,B0=q/(1.04+(z0-1.)*.08+.08)+.5;float f=fbm(vec2(q.x*2.6+t*.03,q.y*3.2+t*.12));float f2=fbm(vec2(q.x*5.-t*.05,q.y*6.+t*.2)+f);float m=smoothstep(.0,.30,e*1.7-(1.-u.y)*.8-f*.55);float v=sin(3.1416*clamp(e,0.,1.));vec3 o=mix(im(A,A0+(f2-.5)*.03*v),im(B,B0+(f2-.5)*.03*v),smoothstep(.35,.65,e+(f-.5)*.3));float d=v*smoothstep(.15,.75,f*.7+f2*.5+v*.35+u.y*.12)+smoothstep(.55,.95,f)*.16;o=mix(o,vec3(.93,.93,.89),clamp(d,0.,.97));gl_FragColor=vec4(o+m*0.,1.);}`;
+const T=[...st.children],plain=()=>{document.documentElement.classList.add("calm");cv.remove()};
+if(calm)plain();else paintStage(cv,["sauna","pool","room","tea"].map(k=>`img/${k}.webp`),F,["t","e","z0"]).then(d=>{if(!d)throw 0;pinned(story,stage,3.6,(p,t)=>{const i=Math.min(2,Math.floor(p)),e=p>=3?1:clamp((p-i-.45)/.5,0,1);d(i,i+1,{t:t%900,e,z0:p-i});const n=p>=3||e>.5?i+1:i;T.forEach((x,j)=>x.classList.toggle("on",j===n&&!(e>.3&&e<.7)));const m=p/3.6*180;ar.setAttribute("stroke-dasharray",`${m/180} 1`);mh.setAttribute("transform",`rotate(${m*6} 50 50)`);hh.setAttribute("transform",`rotate(${60+m/2} 50 50)`)})}).catch(plain);
+</script>
+<script src="../sample.js"></script>
+</body></html>

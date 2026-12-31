@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Thorn and Swallow Tattoo</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:"Pirata One";src:url(../fonts/pirata-one.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Spectral";src:url(../fonts/spectral-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Spectral";src:url(../fonts/spectral-600.woff2) format("woff2");font-weight:600;font-display:swap}</style>
+<link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="tattoo.css">
+<style>
+.tr{padding-bottom:70px}.tr h1{font-size:clamp(3rem,7.4vw,6.8rem);line-height:.9}
+.ar{position:relative;aspect-ratio:1536/760;margin:6px calc(50% - 50vw) 0;overflow:clip;touch-action:pan-y}.ar>img{position:absolute;left:0;top:-17.5%;width:100%;height:auto}.ar::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 45% 50%,#f9d6bf99,#0000)}
+#tt{position:absolute;left:32%;top:50%;width:13%;translate:-50% -50%;cursor:grab;touch-action:none;transform:rotate(var(--r,0deg)) scale(var(--s,1));border:0;background:none;padding:0}#tt:active{cursor:grabbing}#tt img{display:block;width:100%;height:auto;pointer-events:none;filter:brightness(0) invert(.3) sepia(1) saturate(6) hue-rotate(215deg);opacity:.72;transition:filter .5s,opacity .5s}#tt.ink img{filter:none;opacity:.93;-webkit-mask:linear-gradient(160deg,#000 calc(var(--v,1)*130% - 14%),#0000 calc(var(--v,1)*130%));mask:linear-gradient(160deg,#000 calc(var(--v,1)*130% - 14%),#0000 calc(var(--v,1)*130%))}
+@property --v{syntax:"<number>";inherits:true;initial-value:1}@media(prefers-reduced-motion:no-preference){#tt.ink{animation:iv 1.9s linear}}@keyframes iv{from{--v:0}to{--v:1}}
+.ct{display:grid;grid-template-columns:1.3fr 1fr;gap:26px 60px;align-items:start;margin-top:10px}.pk{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.pk button{border:2px solid var(--ink);background:none;border-radius:2px;aspect-ratio:.8;padding:7px}.pk button[aria-pressed=true]{background:#F7E3D6}.pk img{width:100%;height:100%;object-fit:contain;display:block}
+.ct label{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;margin-bottom:8px}.ct input{accent-color:var(--ink)}.bt{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:16px}.bt b{font:400 2.6rem/1 "Pirata One"}
+@media(max-width:820px){.ar{aspect-ratio:1/.86}.ar>img{width:190%;left:-14%;top:-28%}#tt{width:27%;left:44%}.ct{grid-template-columns:1fr}.pk{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<div class="w"><div class="nav"><a class="b" data-p href="./" data-name>Thorn and Swallow Tattoo</a><button class="menu" type="button" aria-expanded="false">Menu</button><nav class="links" aria-label="Main"><a data-p href="flash.html">Flash</a><a data-p href="try.html" aria-current=page>Try it on</a><a data-p href="first.html">First time</a></nav></div></div><main class="w tr"><h1>Where does it live?</h1><div class="ar" id="ar"><img src="img/arm.webp" width="1536" height="1024" alt="A bare forearm and open hand"><button type="button" id="tt" aria-label="Your design. Drag it, or use the arrow keys."><img id="ti" alt=""></button></div>
+<div class="ct"><div class="pk" id="pk"></div><div><label>Size <input type="range" id="sz" min=".55" max="1.75" step=".01" value="1"></label><label>Turn <input type="range" id="rt" min="-180" max="180" value="-12"></label><div class="bt"><b id="pr"></b><button class="go" type="button" id="nk">Ink it</button><a class="go" id="ask" href="tel:+15125550109">Text us this idea</a></div></div></div></main>
+<footer class="w foot"><span><b data-name>Thorn and Swallow Tattoo</b>, <span data-city>Austin</span></span><a href="tel:+15125550109">(512) 555-0109</a></footer>
+<script src="../site.js"></script>
+<script>
+const D=[["moth","Moth",180,"4 in","2 hours"],["dagger","Dagger and rose",220,"5 in","2.5 hours"],["snake","Coiled snake",200,"5 in","2 hours"],["moon","Sleeping moon",160,"3 in","1.5 hours"],["heart","Heart, in bloom",260,"5 in","3 hours"],["candle","Last candle",140,"4 in","1.5 hours"],["fern","Fern",120,"5 in","1 hour"],["eye","Watching eye",150,"3 in","1.5 hours"]];let c=Math.max(0,D.findIndex(d=>"#"+d[0]===location.hash)),x=innerWidth<=820?44:32,y=50;
+pk.innerHTML=D.map(d=>`<button type="button" aria-label="${d[1]}"><img src="img/${d[0]}.webp" alt=""></button>`).join("");
+const pos=()=>{tt.style.left=x+"%";tt.style.top=y+"%"},say=()=>{const d=D[c],s=+sz.value,p=Math.round(d[2]*(.55+.45*s*s)/10)*10;ti.src=`img/${d[0]}.webp`;tt.style.setProperty("--s",s);tt.style.setProperty("--r",rt.value+"deg");pr.textContent="$"+p;[...pk.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===c));ask.href="sms:+15125550109?body="+encodeURIComponent(`Hi! ${d[1]} on the forearm, about ${Math.round(parseInt(d[3])*s)} inches. Could we talk?`)},wet=()=>{tt.classList.remove("ink");nk.textContent="Ink it"};
+[...pk.children].forEach((b,i)=>b.onclick=()=>{c=i;wet();say()});sz.oninput=rt.oninput=()=>{say()};nk.onclick=()=>{if(tt.classList.contains("ink"))wet();else{tt.classList.add("ink");nk.textContent="Back to stencil"}};
+let g=null;tt.onpointerdown=e=>{g=[e.clientX,e.clientY,x,y];tt.setPointerCapture(e.pointerId);wet()};tt.onpointermove=e=>{if(!g)return;const r=ar.getBoundingClientRect();x=clamp(g[2]+(e.clientX-g[0])/r.width*100,4,96);y=clamp(g[3]+(e.clientY-g[1])/r.height*100,12,88);pos()};tt.onpointerup=tt.onpointercancel=()=>g=null;
+tt.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();x=clamp(x+k[0],4,96);y=clamp(y+k[1],12,88);pos()}};pos();say();
+</script>
+<script src="../sample.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+/* Shared by the Thorn and Swallow pages: skin, ink and one stencil violet. */
+:root{--skin:#EFC0A4;--ink:#152340;--st:#6B3FA0;--nav-bg:#152340;--nav-ink:#F7E3D6;--nav-on:#F7E3D6;--nav-on-ink:#152340;--nav-r:2px}
+body{background:var(--skin);color:var(--ink);font-family:Spectral,serif;font-size:20px}
+h1,h2,h3,.b{font-family:"Pirata One",serif;font-weight:400}.b{font-size:1.75rem}
+@media(max-width:900px){.nav>.b{font-size:1.45rem}}
+.go{display:inline-block;background:var(--ink);color:#F7E3D6;font-weight:600;text-decoration:none;padding:15px 28px;border-radius:2px;border:0}.go:hover{background:#000}

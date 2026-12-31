@@ -1,0 +1,5 @@
+/* Shared by the Still Hour pages: sand, stone and sage. */
+:root{--ink:#33382F;--sand:#EAE2D3;--sage:#8C9A7F;--nav-bg:#f4efe5d9;--nav-ink:#33382F;--nav-on:#5F6E54;--nav-on-ink:#fff;--nav-r:99px}
+body{background:var(--sand);color:var(--ink);font-family:Karla,sans-serif}
+h1,h2,h3,.b{font-family:Marcellus,serif;font-weight:400}.b{font-size:1.5rem}
+.go{display:inline-block;background:#4F5D45;color:#fff;font-weight:600;text-decoration:none;padding:16px 30px;border-radius:99px;border:0}.go:hover{background:#33382F}
